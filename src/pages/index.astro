@@ -1,0 +1,42 @@
+---
+// Page Title
+const pageTitle = "";
+
+// Layout
+import Layout from "@layouts/BaseLayout.astro";
+
+// Component
+import IndexFirstView from "@components/IndexFirstView.astro";
+import IndexAbout from "@components/IndexAbout.astro";
+import IndexSkills from "@components/IndexSkills.astro";
+import IndexWorks from "@components/IndexWorks.astro";
+
+// CSS
+import "@assets/styles/index.css";
+
+// 仮
+import Header from "@components/Header.astro";
+---
+
+<Layout title={pageTitle} fontTitle="true" fontWorksDeco="true">
+    <Header />
+
+    <main slot="main">
+        <IndexFirstView />
+        <IndexAbout />
+        <IndexSkills />
+        <IndexWorks />
+    </main>
+
+    <script>
+        import "@assets/scripts/script.js";
+        import "@assets/scripts/index.js";
+        import "@assets/scripts/work-title";
+        import "@assets/scripts/work.js"
+    </script>
+</Layout>
+
+<!-- 改善(アクセシビリティ対策)
+グラフ部分にtable、figure、figcaption、meterタグの使用を検討
+jsでアニメーション部分にprefers-reduced-motionやgsap.matchMedia()の使用を検討
+-->

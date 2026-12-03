@@ -1,0 +1,38 @@
+.main-footer {
+    color: var(--white);
+    background-color: rgb(46, 46, 46);
+    padding-block: 50px 20px;
+
+    .section_inner {
+        padding-block: 0;
+    }
+
+    .footer_container {
+        display: grid;
+        gap: 30px;
+    }
+
+    .footer_menu_nav {
+        width: 100%;
+
+        .footer_menu_list {
+            width: 100%;
+            display: grid;
+            place-items: center;
+            gap: 12px;
+
+            .footer_menu_child_main {
+                font-size: 1.5rem;
+            }
+            
+            .footer_menu_child_main_sub{
+                margin-left: 0.3rem;
+                font-size: 0.9rem;
+            }
+        }
+    }
+
+    .footer_Copyright{
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,142 @@
+section.works {
+    position: relative;
+    background-color: #424242;
+
+    .works_inner {
+        position: relative;
+        display: block;
+    }
+
+    .works_title {
+        color: var(--white);
+    }
+
+    .works_container {
+        width: 100%;
+        height: 100dvh;
+        margin-inline: var(--side-margin);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .works_arrow_box {
+        width: 100%;
+        display: grid;
+        place-items: center;
+
+        --box-margin: 40px;
+
+        &.over {
+            margin-bottom: var(--box-margin);
+        }
+
+        &.under {
+            margin-top: var(--box-margin);
+        }
+
+        .works_arrow {
+            align-self: center;
+            height: 3.5rem;
+            width: unset;
+            aspect-ratio: 1 / 1;
+            color: color-mix(in srgb, var(--white) 80%, transparent);
+
+            --ani-time: 1.2s;
+            --ani-timing: ease;
+            --ani-count: infinite;
+
+            &.works_arrow-up {
+                animation: arrow-up var(--ani-time) var(--ani-timing) var(--ani-count);
+            }
+
+            &.works_arrow-down {
+                animation: arrow-down var(--ani-time) var(--ani-timing) var(--ani-count);
+            }
+        }
+    }
+
+    .works_ul {
+        width: max-content;
+        height: fit-content;
+        display: flex;
+        padding: 40px 100px;
+        gap: 100px;
+        opacity: 1;
+        filter: blur(0);
+
+        .work_li {
+            width: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+            max-width: 900px;
+        }
+    }
+
+    .work_card {
+        width: 100%;
+        display: grid;
+        place-items: center;
+        padding: clamp(15px, 9.7183px + 1.4085vw, 30px);
+        background-color: color-mix(in srgb, var(--white) 80%, transparent);
+        border-radius: initial;
+
+        .work_link {
+            width: 100%;
+            padding-inline: 15px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 10px;
+
+            .work_category {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                .work_category_text {
+                    width: fit-content;
+                    padding: 4px 5px;
+                    font-size: clamp(0.6rem, 0.5296rem + 0.3005vw, 0.8rem);
+                    font-weight: 500;
+                    background-color: rgb(253, 238, 104);
+                    border-radius: 8px;
+                }
+
+                .work_category-icon {
+                    height: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
+                    width: unset;
+                }
+            }
+
+            .work_img {
+                width: 100%;
+                height: auto;
+            }
+
+            .work_title {
+                font-family: var(--font-sub1);
+                font-size: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
+            }
+        }
+    }
+}
+
+/* アニメーション */
+@keyframes arrow-up {
+    from {
+        transform: translateY(25%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrow-down {
+    from {
+        transform: translateY(-25%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}

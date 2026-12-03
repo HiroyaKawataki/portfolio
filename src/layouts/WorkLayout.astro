@@ -1,0 +1,138 @@
+---
+// Props
+const { frontmatter, id } = Astro.props;
+
+// Page Title
+const pageTitle = `Work -${frontmatter.title}-`;
+
+// Assets
+import { Brush, Code, Film, SixteenthNotes, Undo2 } from "@lucide/astro";
+import { Image } from "astro:assets";
+
+const categoryIcons: Record<string, typeof Brush> = {
+    design: Brush,
+    development: Code,
+    movie: Film,
+    music: SixteenthNotes,
+};
+
+// 重複を除き、対応するアイコンコンポーネントへ変換
+const uniqueCategories = Array.from(new Set<string>(frontmatter.category2));
+const icons = uniqueCategories.map((cat) => categoryIcons[cat] ?? Brush);
+
+// Layout
+import Layout from "@layouts/BaseLayout.astro";
+
+// CSS
+import "@assets/styles/work.css";
+---
+
+<Layout title={pageTitle}>
+    <header class="work-header">
+        <a href="/#works" class="work_back-btn" aria-label="worksへ戻る">
+            <Undo2 class:list={"work_back-btn_icon"} />
+            <span class="work_back-btn_text">work</span>
+        </a>
+    </header>
+
+    <main slot="main">
+        <section class="work_top" id="work-top">
+            <div class="section_inner">
+                <div class="work_top_head">
+                    <p class="work_title_sub over">work details</p>
+                    <h1 class="work_title">{frontmatter.title}</h1>
+                    <p class="work_title_sub under">{frontmatter.category1}</p>
+                    {icons.length > 0 && (
+                        <div class="work_category_icons">
+                            {icons.map((Icon) => (
+                                <Icon class="work_category_icon" />
+                            ))}
+                        </div>
+                    )}
+                </div>
+                <div slot="thumbnail" class="work_thumbnail_container">
+                    <Image
+                        src={frontmatter.thumbnail.url}
+                        alt={frontmatter.thumbnail.alt}
+                        class:list={"work_thumbnail"}
+                        transition:name=`work_${id}`
+                    />
+                </div>
+            </div>
+            <canvas class="section_bg work_bg"></canvas>
+        </section>
+        <div class="work_wapper">
+            <section class="work_description">
+                <div class="section_inner work_description_inner">
+                    <slot />
+                    <div class="description_cild">
+                        <h2 class="section_title work_technologies">
+                            Tools
+                            <span class="section_title_sub">-使用技術-</span>
+                        </h2>
+                        <div class="tools-list card fade-up">
+                            <ul slot="technologies" class="blur-reveal">
+                                {frontmatter.technologies.map(
+                                    (technology: string) => (
+                                        <li class="tools-list_child">
+                                            {technology}
+                                        </li>
+                                    ),
+                                )}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="description_cild">
+                        <h2 class="section_title">
+                            Duration
+                            <span class="section_title_sub">-製作期間-</span>
+                        </h2>
+                        <div class="description_cild_text card fade-up">
+                            <p class="blur-reveal">{frontmatter.duration}</p>
+                        </div>
+                    </div>
+                    <div class="description_cild">
+                        <h2 class="section_title">
+                            Gallery
+                            <span class="section_title_sub">-ギャラリー-</span>
+                        </h2>
+                        <ul class="description_cild_img_container">
+                            {frontmatter.gallery.map((item: any) => (
+                                <li class="gallery-item fade-up">
+                                    <Image
+                                        src={item.url}
+                                        alt={item.alt}
+                                        class:list={
+                                            "description_cild_img fade-up"
+                                        }
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <!-- <div class="description_cild">
+                        <button
+                            type="button"
+                            id="back-btn"
+                            class="description_cild_back-btn fade-up"
+                            data-astro-reload
+                        >
+                            <Undo2
+                                class:list={"description_cild_back-btn_icon"}
+                            />
+                            <span class="description_cild_back-btn_text">
+                                Back
+                            </span>
+                        </button>
+                    </div> -->
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        import "@assets/scripts/script.js";
+        import "@assets/scripts/index.js";
+        import "@assets/scripts/work-title";
+        import "@assets/scripts/work.js";
+    </script>
+</Layout>

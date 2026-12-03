@@ -1,0 +1,91 @@
+@layer reset, base, components, utilities;
+@import url("destyle.css") layer(reset);
+@import "./components/header.css" layer(components);
+@import "./components/footer.css" layer(components);
+
+@layer base {
+    :root {
+        /* color */
+        --white: #ffffff;
+        --black: #131313;
+        --glay: #dfdfdf;
+
+        --sub-color1: #f8f6f0;
+        --sub-color2: #efece9;
+
+        /* size */
+        --header-size: 5rem;
+        --vertical-margin: 40px;
+        --side-margin: clamp(20px, -47.9612px + 18.123vw, 300px);
+        --gap: 30px;
+    }
+
+    /* html {
+        scroll-behavior: smooth;
+    } */
+
+    body {
+        background-color: var(--white);
+        font: 400 1rem var(--font-main), sans-serif;
+        overflow-x: hidden;
+        color: var(--black);
+
+        main {
+            overflow-x: hidden;
+            section {
+                width: 100%;
+                background-color: var(--sub-color1);
+
+                &:nth-of-type(odd) {
+                    background-color: var(--sub-color2);
+                }
+            }
+        }
+    }
+}
+
+
+@layer components {
+    .section_inner {
+        padding: var(--vertical-margin) var(--side-margin);
+        width: 100%;
+        max-width: 2500px;
+        margin-inline: auto;
+        display: grid;
+        place-items: center;
+
+        .section_title {
+            padding-bottom: var(--vertical-margin);
+            width: 100%;
+            display: flex;
+            align-items: last baseline;
+            gap: 10px;
+            color: var(--black);
+            font-size: 2.5rem;
+            font-weight: 400;
+            text-align: center;
+
+            .section_title_sub {
+                font-size: 1rem;
+                white-space: nowrap;
+            }
+        }
+    }
+
+    .section_bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    .card {
+        padding: clamp(20px, 17.5728px + 0.6472vw, 30px) clamp(20px, 15.1456px + 1.2945vw, 40px);
+        border-radius: 15px;
+        background-color: var(--white);
+    }
+
+    .lucide {
+        aspect-ratio: 1/1;
+    }
+}

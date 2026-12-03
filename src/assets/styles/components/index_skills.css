@@ -1,0 +1,96 @@
+section.skills {
+    --stripe-color: rgba(173, 173, 173, 0.1);
+    --stripe-size: 20px;
+
+    background-image: repeating-linear-gradient(to right,
+            var(--stripe-color) 0,
+            var(--stripe-color) var(--stripe-size),
+            transparent var(--stripe-size),
+            transparent calc(var(--stripe-size)*2));
+
+    .skills_category_wapper {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--gap);
+
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .skills_category {
+            width: 100%;
+            display: grid;
+            place-items: center;
+            gap: 10px;
+            grid-auto-rows: max-content;
+
+            .skills_category_title {
+                font-family: var(--font-sub2);
+                font-size: 1.2rem;
+                font-weight: 400;
+
+                .skills_category_icon {
+                    height: 1.5rem;
+                    margin-right: 7px;
+                }
+            }
+
+            .skills_items {
+                width: 100%;
+                background-color: var(--white);
+                overflow: hidden;
+                display: grid;
+                gap: 15px;
+
+                .skills_item {
+                    font-weight: 400;
+
+                    .skills_meter_content {
+                        --bor-rad: 7px;
+
+                        height: 1rem;
+                        width: 100%;
+                        margin-top: 5px;
+                        background-color: #eee;
+                        border-radius: var(--bor-rad);
+                        overflow: hidden;
+
+                        .skills_meter {
+                            height: 100%;
+                            border-radius: var(--bor-rad);
+                        }
+                    }
+                }
+            }
+
+            .skills_meter {
+                background-color: var(--black);
+            }
+
+            &.cat_design {
+                .skills_meter {
+                    background-image: linear-gradient(90deg, #00d7ff 1%, #3896ff);
+                }
+            }
+
+            &.cat_development {
+                .skills_meter {
+                    background-image: linear-gradient(90deg, #ffa289 1%, #ff1cb5);
+                }
+            }
+
+            &.cat_motion {
+                .skills_meter {
+                    background-image: linear-gradient(90deg, #8cb9f5 1%, #6200e0);
+                }
+            }
+
+            &.cat_audio {
+                .skills_meter {
+                    background-image: linear-gradient(90deg, #d4ff3b, #00d967);
+                }
+            }
+        }
+    }
+}

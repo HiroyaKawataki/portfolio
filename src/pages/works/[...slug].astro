@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import WorkLayout from '@layouts/WorkLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('work');
+
+  console.log('取得した記事一覧:', posts);
+
+  return posts.map(entry => ({
+    params: { slug: entry.id }, props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<WorkLayout frontmatter={entry.data} id={entry.id}>
+  <Content />
+</WorkLayout>

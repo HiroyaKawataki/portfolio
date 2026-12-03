@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+
+import IndexAboutIntroduction from "@components/IndexAboutIntroduction.mdx";
+import IndexAboutProfile from "@components/IndexAboutProfile.mdx";
+import profileImg from "@assets/images/profile.png";
+---
+
+<section class="about" id="about">
+    <div class="section_inner">
+        <h2 class="section_title">
+            About
+            <p class="section_title_sub">-私について-</p>
+        </h2>
+        <div class="about_description_container">
+            <article class="about_description about_introduction card fade-up">
+                <div class="about_introduction_text">
+                    <IndexAboutIntroduction />
+                </div>
+            </article>
+            <article class="about_description about_profile card fade-up">
+                <div class="about_profile_inner blur-reveal">
+                    <div class="about_profile_img_container">
+                        <Image
+                            src={profileImg}
+                            alt="作者イメージ画像"
+                            class:list={"about_profile_img"}
+                        />
+                    </div>
+                    <div class="about_profile_text">
+                        <h3 class="about_profile_name">川瀧 弘也</h3>
+                        <div class="about_profile_details">
+                            <IndexAboutProfile />
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+    <canvas class="section_bg about_bg"></canvas>   
+</section>

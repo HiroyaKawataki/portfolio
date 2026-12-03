@@ -1,0 +1,4 @@
+@import "./components/index_first-view.css" layer(utilities);
+@import "./components/index_about.css" layer(utilities);
+@import "./components/index_skills.css" layer(utilities);
+@import "./components/index_works.css" layer(utilities);

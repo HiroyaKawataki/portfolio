@@ -1,0 +1,57 @@
+---
+import { X } from "@lucide/astro";
+---
+
+<dialog id="main-menu" class="main-menu_container is-animation">
+    <header class="main-menu_header">
+        <button id="main-menu_close" class="main-menu_colse_container">
+            <X stroke-width={1} class:list={"main-menu_close"} />
+        </button>
+    </header>
+    <div class="section_inner">
+        <nav class="main-menu_nav">
+            <ul class="main-menu_list">
+                <li class="main-menu_child">
+                    <a href="/#page-top" class="main-menu_child_link">
+                        <span class="main-menu_child_main">
+                            Top
+                        </span>
+                        <span class="main-menu_child_sub">
+                            -ページトップ-
+                        </span>
+                    </a>
+                </li>
+                <li class="main-menu_child">
+                    <a href="/#about" class="main-menu_child_link">
+                        <span class="main-menu_child_main">
+                            about
+                        </span>
+                        <span class="main-menu_child_sub">
+                            -私について-
+                        </span>
+                    </a>
+                </li>
+                <li class="main-menu_child" class="main-menu_child_link">
+                    <a href="/#skills" class="main-menu_child_link">
+                        <span class="main-menu_child_main">
+                            Skills
+                        </span>
+                        <span class="main-menu_child_sub">
+                            -習得技術-
+                        </span>
+                    </a>
+                </li>
+                <li class="main-menu_child">
+                    <a href="/#works" class="main-menu_child_link">
+                        <span class="main-menu_child_main">
+                            Works
+                        </span>
+                        <span class="main-menu_child_sub">
+                            -作品-
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</dialog>

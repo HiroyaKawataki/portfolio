@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import {
+    ArrowUp,
+    ArrowDown,
+} from "@lucide/astro";
+
+const works = (await getCollection("work")).sort(
+    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+import IndexWorkCard from "@components/IndexWorkCard.astro";
+---
+
+<section class="works" id="works">
+    <div class="section_inner works_inner">
+        <h2 class="section_title works_title">
+            Works
+            <p class="section_title_sub">-作品-</p>
+        </h2>
+        <div class="works_container">
+            <div class="works_arrow_box over">
+                <ArrowUp
+                    stroke-width={1}
+                    class:list={"works_arrow works_arrow-up is-reveal"}
+                />
+            </div>
+            <div class="decoration-works_box">
+                <ul class="works_ul is-reveal">
+                    {works.map((item) => (
+                        <IndexWorkCard item={item} />
+                    ))}
+                </ul>
+            </div>
+            <div class="works_arrow_box under">
+                <ArrowDown
+                    stroke-width={1}
+                    class:list={"works_arrow works_arrow-down is-reveal"}
+                />
+            </div>
+        </div>
+    </div>
+    <canvas class="section_bg works_bg"></canvas>
+</section>

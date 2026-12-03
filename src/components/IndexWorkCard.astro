@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    item: CollectionEntry<"work">;
+}
+
+const { data, id } = Astro.props.item;
+
+import { Image } from "astro:assets";
+import { Brush, Code, Film, SixteenthNotes } from "@lucide/astro";
+
+const categoryIcons: Record<string, typeof Brush> = {
+    design: Brush,
+    development: Code,
+    movie: Film,
+    music: SixteenthNotes,
+};
+
+// 重複を除き、対応するアイコンコンポーネントへ変換
+const uniqueCategories = Array.from(new Set<string>(data.category2));
+const icons = uniqueCategories.map((cat) => categoryIcons[cat] ?? Brush);
+---
+
+<li class="work_li">
+    <article class="work_card card">
+        <a href={`/works/${id}`} class="work_link">
+            <div class="work_category">
+                <p class="work_category_text">{data.category1}</p>
+                {icons.length > 0 && (
+                    <div class="work_category_icons">
+                        {icons.map((Icon) => (
+                            <Icon class="work_category_icon" />
+                        ))}
+                    </div>
+                )}
+            </div>
+            <Image
+                src={data.thumbnail.url}
+                alt={data.thumbnail.alt}
+                class:list={"work_img"}
+                transition:name={`work_${id}`}
+            />
+            <h3 class="work_title">{data.title}</h3>
+        </a>
+    </article>
+</li>

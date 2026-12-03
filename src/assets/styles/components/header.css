@@ -1,0 +1,120 @@
+.main-header {
+    position: fixed;
+    top: 5px;
+    right: 0;
+    height: var(--header-size);
+    display: flex;
+    align-items: center;
+    z-index: 9999;
+
+    @media (width >=960px) {
+        top: 10px;
+    }
+
+    .ham-menu_container {
+        height: 100%;
+        /* width: 100%; */
+        aspect-ratio: 1 / 1;
+        margin-right: 5px;
+        padding: 5px;
+        background-color: color-mix(in srgb, var(--white) 60%, transparent);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+
+        @media (width >=960px) {
+            margin-right: 10px;
+        }
+
+        .ham-menu_icon {
+            height: 85%;
+            width: unset;
+            margin-right: 3px;
+            aspect-ratio: 1/1;
+            color: var(--black);
+        }
+    }
+}
+
+.main-menu_container {
+    /* リセットCSS */
+    margin: 0;
+    padding: 0;
+    max-height: unset;
+    max-width: unset;
+    height: 100dvh;
+    width: 100%;
+    background-color: color-mix(in srgb, var(--white) 85%, transparent);
+
+    &[open] {
+        display: grid;
+        justify-items: center;
+        align-items: start;
+    }
+
+    .main-menu_header {
+        height: var(--header-size);
+        width: fit-content;
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        .main-menu_colse_container {
+            height: 100%;
+
+            .main-menu_close {
+                height: 85%;
+                width: unset;
+                margin-right: 3px;
+            }
+        }
+    }
+
+    &.is-animation {
+        translate: 100% 0;
+        transition: translate 0.2s ease,
+            overlay 0.2s allow-discrete,
+            display 0.2s allow-discrete;
+
+        &[open] {
+            translate: 0 0;
+
+            @starting-style {
+                translate: 100% 0;
+            }
+        }
+    }
+
+    .main-menu_nav {
+        margin-top: calc(var(--header-size) + 30px);
+        width: 100%;
+        display: grid;
+        place-items: center;
+
+        .main-menu_list {
+            width: fit-content;
+            display: grid;
+            gap: 20px;
+
+            .main-menu_child {
+                width: fit-content;
+
+                .main-menu_child_link {
+                    width: fit-content;
+                    display: flex;
+                    justify-content: flex-start;
+                    align-items: flex-end;
+                    gap: 10px;
+                }
+
+                .main-menu_child_main {
+                    font-size: 2.5rem;
+                }
+
+                .main-menu_child_sub {
+                    padding-bottom: 8px;
+                }
+            }
+        }
+    }
+}
