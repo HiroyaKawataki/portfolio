@@ -1,21 +1,18 @@
 .main-header {
+    --icon-margin: clamp(5px, 18.5211px - 0.939vw, 15px);
+
     position: fixed;
-    top: 5px;
+    top: var(--icon-margin);
     right: 0;
     height: var(--header-size);
     display: flex;
     align-items: center;
     z-index: 9999;
 
-    @media (width >=960px) {
-        top: 10px;
-    }
-
     .ham-menu_container {
         height: 100%;
-        /* width: 100%; */
         aspect-ratio: 1 / 1;
-        margin-right: 5px;
+        margin-right: var(--icon-margin);
         padding: 5px;
         background-color: color-mix(in srgb, var(--white) 60%, transparent);
         border-radius: 10px;
@@ -37,14 +34,13 @@
 }
 
 .main-menu_container {
-    /* リセットCSS */
     margin: 0;
     padding: 0;
     max-height: unset;
     max-width: unset;
     height: 100dvh;
     width: 100%;
-    background-color: color-mix(in srgb, var(--white) 85%, transparent);
+    background-color: color-mix(in srgb, var(--white) 95%, transparent);
 
     &[open] {
         display: grid;

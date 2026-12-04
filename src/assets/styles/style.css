@@ -14,21 +14,28 @@
         --sub-color2: #efece9;
 
         /* size */
-        --header-size: 5rem;
+        --header-size: clamp(3.8rem, 3.3775rem + 1.8028vw, 5rem);
         --vertical-margin: 40px;
         --side-margin: clamp(20px, -47.9612px + 18.123vw, 300px);
         --gap: 30px;
     }
 
-    /* html {
-        scroll-behavior: smooth;
-    } */
+    html {
+        /* scroll-behavior: smooth; */
+        :has(.main-menu_container[open]){
+            overflow: hidden;
+        }
+    }
 
     body {
         background-color: var(--white);
         font: 400 1rem var(--font-main), sans-serif;
         overflow-x: hidden;
         color: var(--black);
+
+        :has(.main-menu_container[open]){
+            overflow: hidden;
+        }
 
         main {
             overflow-x: hidden;

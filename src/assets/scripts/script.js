@@ -47,18 +47,6 @@ const commonJs = () => {
         });
     });
 
-    // 作品ページ戻るボタン
-
-    // const backBtn = document.getElementById("back-btn");
-
-    // backBtn?.addEventListener("click", () => {
-    //     if (history.length > 1) {
-    //         history.back();
-    //     } else {
-    //         location.href = "/";
-    //     }
-    // });
-
     // フェードアップ
     const fadeUp = ".fade-up";
 

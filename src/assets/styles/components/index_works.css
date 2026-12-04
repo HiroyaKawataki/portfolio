@@ -17,7 +17,7 @@ section.works {
         margin-inline: var(--side-margin);
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
     }
 
     .works_arrow_box {
@@ -25,14 +25,15 @@ section.works {
         display: grid;
         place-items: center;
 
-        --box-margin: 40px;
+        --arrows-margin:20px;
+        --works-gap: 40px;
 
         &.over {
-            margin-bottom: var(--box-margin);
+            margin-block: var(--arrows-margin) var(--works-gap);
         }
 
         &.under {
-            margin-top: var(--box-margin);
+            margin-block: var(--works-gap) var(--arrows-margin);
         }
 
         .works_arrow {
