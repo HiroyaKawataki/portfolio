@@ -61,7 +61,7 @@ section.works {
         height: fit-content;
         display: flex;
         padding: 40px 100px;
-        gap: 100px;
+        gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
         opacity: 1;
         filter: blur(0);
 
@@ -94,16 +94,23 @@ section.works {
 
                 .work_category_text {
                     width: fit-content;
-                    padding: 4px 5px;
-                    font-size: clamp(0.6rem, 0.5296rem + 0.3005vw, 0.8rem);
+                    padding: clamp(5px, 4.2958px + 0.1878vw, 7px) clamp(7px, 5.5915px + 0.3756vw, 11px);
+                    font-size: clamp(0.6rem, 0.4592rem + 0.6009vw, 1rem);
                     font-weight: 500;
                     background-color: rgb(253, 238, 104);
                     border-radius: 8px;
                 }
 
-                .work_category-icon {
-                    height: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
-                    width: unset;
+                .work_category_icons {
+                    display: flex;
+                    --gap: clamp(0px, -1.7606px + 0.4695vw, 5px);
+                    margin-left: var(--gap);
+                    gap: var(--gap);
+
+                    .work_category_icon {
+                        height: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
+                        width: unset;
+                    }
                 }
             }
 
