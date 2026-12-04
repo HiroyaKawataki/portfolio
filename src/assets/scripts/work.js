@@ -8,9 +8,6 @@ const workJs = async () => {
     const workBg = document.querySelector(".work_bg");
 
     if (workBg) {
-        const workSection = document.getElementById("work-top");
-        const workBgColor = getComputedStyle(workSection).backgroundColor;
-        workSection.style.setProperty("background-color", "initial");
         const itemColor = "#f0f0f0";
 
         // tsParticles読み込み待ち
@@ -63,11 +60,11 @@ const workJs = async () => {
                     },
                     "move": {
                         "enable": true,
-                        "speed": 2
+                        "speed": 1
                     }
                 },
                 "background": {
-                    "color": workBgColor
+                    "color": "#3a3a3a"
                 },
                 fullScreen: {
                     enable: false,

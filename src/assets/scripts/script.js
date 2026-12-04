@@ -62,7 +62,7 @@ const commonJs = () => {
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: element,
-                    start: "top 85%",
+                    start: "top 90%",
                     toggleActions: "play none none none",
                 },
             }
@@ -84,7 +84,7 @@ const commonJs = () => {
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: element,
-                    start: "top 85%",
+                    start: "top 90%",
                     toggleActions: "play none none none",
                 },
             }
@@ -102,7 +102,7 @@ const commonJs = () => {
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: element,
-                    start: "top 80%",
+                    start: "top 87%",
                     toggleActions: "play none none none",
                 },
             });

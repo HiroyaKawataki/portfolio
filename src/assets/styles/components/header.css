@@ -1,8 +1,6 @@
 .main-header {
-    --icon-margin: clamp(5px, 14.4648px - 0.6573vw, 12px);
-
     position: fixed;
-    top: var(--icon-margin);
+    top: var(--header-icon-margin);
     right: 0;
     height: var(--header-size);
     display: flex;
@@ -12,7 +10,7 @@
     .ham-menu_container {
         height: 100%;
         aspect-ratio: 1 / 1;
-        margin-right: var(--icon-margin);
+        margin-right: var(--header-icon-margin);
         padding: 5px;
         background-color: color-mix(in srgb, var(--white) 60%, transparent);
         border-radius: 10px;

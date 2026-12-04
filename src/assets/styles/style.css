@@ -15,6 +15,7 @@
 
         /* size */
         --header-size: clamp(3.8rem, 3.3775rem + 1.8028vw, 5rem);
+        --header-icon-margin: clamp(5px, 14.4648px - 0.6573vw, 12px);
         --vertical-margin: 40px;
         --side-margin: clamp(20px, -47.9612px + 18.123vw, 300px);
         --gap: 30px;
