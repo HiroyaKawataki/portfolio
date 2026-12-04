@@ -1,6 +1,7 @@
 section.works {
     position: relative;
-    background-color: #424242;
+    background-color: initial;
+    overflow: hidden;
 
     .works_inner {
         position: relative;

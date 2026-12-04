@@ -31,7 +31,7 @@ const commonJs = () => {
     // メインメニュー
     const headerMenuCloBtn = document.getElementById("main-menu_close");
 
-    headerMenuCloBtn.addEventListener("click", () => {
+    headerMenuCloBtn?.addEventListener("click", () => {
         headerMenu?.close();
     })
 

@@ -64,19 +64,6 @@ const indexJs = async () => {
                 fullScreen: {
                     enable: false,
                 },
-                "interactivity": {
-                    "events": {
-                        "onClick": {
-                            "enable": true,
-                            "mode": "push"
-                        }
-                    },
-                    "modes": {
-                        "push": {
-                            "quantity": 1
-                        }
-                    }
-                },
                 pauseOnOutsideViewport: true,
                 pauseOnBlur: true
             },
@@ -87,9 +74,6 @@ const indexJs = async () => {
     const worksBg = document.querySelector(".works_bg");
 
     if (worksBg) {
-        const worksSection = document.getElementById("works");
-        const worksBgColor = getComputedStyle(worksSection).backgroundColor;
-        worksSection.style.setProperty("background-color", "initial");
         const itemColor = "#f0f0f0";
 
         // tsParticles読み込み待ち
@@ -146,7 +130,7 @@ const indexJs = async () => {
                     }
                 },
                 "background": {
-                    "color": worksBgColor
+                    "color": "#424242"
                 },
                 fullScreen: {
                     enable: false,
