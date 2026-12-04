@@ -1,5 +1,5 @@
 .main-header {
-    --icon-margin: clamp(5px, 18.5211px - 0.939vw, 15px);
+    --icon-margin: clamp(5px, 14.4648px - 0.6573vw, 12px);
 
     position: fixed;
     top: var(--icon-margin);
@@ -18,7 +18,7 @@
         border-radius: 10px;
         display: grid;
         place-items: center;
-        
+
         .ham-menu_icon {
             height: 85%;
             width: unset;
