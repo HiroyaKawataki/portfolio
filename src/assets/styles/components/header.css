@@ -18,11 +18,7 @@
         border-radius: 10px;
         display: grid;
         place-items: center;
-
-        @media (width >=960px) {
-            margin-right: 10px;
-        }
-
+        
         .ham-menu_icon {
             height: 85%;
             width: unset;
