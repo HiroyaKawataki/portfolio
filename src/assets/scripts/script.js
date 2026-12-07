@@ -5,13 +5,16 @@ gsap.registerPlugin(ScrollTrigger);
 import { tsParticles } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 
-const initParticles = await loadSlim(tsParticles);
+const initParticles = (async () => {
+    await Promise.all([
+        loadBasic(tsParticles), // 円・移動・色・サイズ・透明度など
+        (async () => {
+            await loadSlim(tsParticles);
+        })(),
+    ]);
+})();
 
-const commonJs = async () => {
-    // ==========================================
-    // tsParticles
-    // ==========================================
-
+const initParticlesBg = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
     const worksBg = document.querySelector(".works_bg");
     const workBg = document.querySelector(".work_bg");
@@ -218,6 +221,12 @@ const commonJs = async () => {
             });
         }
     }
+}
+
+const commonJs = async () => {
+    // tsParticles背景
+    // 読み込みを待たずに先へ進む(待つと、後続の処理や index.js の ScrollTrigger と順番が入れ替わるため)
+    initParticlesBg().catch((error) => console.error(error));
 
     // View Transitiond時のScrollTriggerインスタンス蓄積対策
     ScrollTrigger.getAll().forEach(el => {
