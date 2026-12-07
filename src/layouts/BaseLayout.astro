@@ -28,6 +28,42 @@ if (title) {
     <meta name="generator" content={Astro.generator} />
     <title>{siteTitle}</title>
     <ClientRouter />
+    <!-- 【一時的なデバッグ用】URL に ?debug を付けたときだけ、エラーと tsParticles の状態を画面に表示する -->
+    <script is:inline>
+        if (location.search.includes("debug")) {
+            const t0 = performance.now();
+            const lines = [];
+            const add = (m) => lines.push(((performance.now() - t0) / 1000).toFixed(2) + "s " + m);
+            window.__dbg = add;
+            addEventListener("error", (e) => add("ERROR: " + e.message + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno));
+            addEventListener("unhandledrejection", (e) => add("REJECT: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason)));
+            const ce = console.error.bind(console);
+            console.error = (...a) => { add("console.error: " + a.map((x) => (x && x.stack) || String(x)).join(" ")); ce(...a); };
+            document.addEventListener("astro:page-load", () => add("astro:page-load"));
+            const render = () => {
+                let el = document.getElementById("__dbg");
+                if (!el) {
+                    if (!document.body) return;
+                    el = document.createElement("pre");
+                    el.id = "__dbg";
+                    el.style.cssText = "position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;z-index:2147483647;margin:0;padding:6px;background:rgba(0,0,0,.85);color:#0f0;font:10px/1.35 monospace;white-space:pre-wrap;word-break:break-all;pointer-events:auto";
+                    document.body.append(el);
+                }
+                const tsp = window.__tsp;
+                const items = tsp ? tsp.items.map((c) => {
+                    const cv = c.canvas && c.canvas.domElement;
+                    return "  " + String(c.id.description) + " started=" + c.started + " destroyed=" + c.destroyed + " paused=" + !c.animationStatus + " particles=" + (c.particles ? c.particles.count : "?") + " canvas=" + (cv ? cv.offsetWidth + "x" + cv.offsetHeight + " parent=" + (cv.parentElement && cv.parentElement.className) : "none");
+                }).join("\n") : "  (tsParticles 未初期化)";
+                const canvases = [...document.querySelectorAll("canvas")].map((c) => {
+                    const r = c.getBoundingClientRect();
+                    return "  ." + c.className.replace(/ /g, ".") + " " + Math.round(r.width) + "x" + Math.round(r.height) + " top=" + Math.round(r.top) + " bg=" + (c.style.backgroundColor || "-");
+                }).join("\n");
+                el.textContent = navigator.userAgent + "\nDPR=" + devicePixelRatio + " view=" + innerWidth + "x" + innerHeight + " scrollY=" + Math.round(scrollY)
+                    + "\n[tsParticles]\n" + items + "\n[canvas]\n" + canvases + "\n[log]\n" + lines.join("\n");
+            };
+            setInterval(render, 1000);
+        }
+    </script>
     <Font cssVariable="--font-main" />
     <Font cssVariable="--font-sub1" />
     <Font cssVariable="--font-sub2" />

@@ -11,11 +11,16 @@ import { loadExternalPushInteraction } from "@tsparticles/interaction-external-p
 // tsParticles 使用するプラグインだけを登録
 // (loadSlim は約30個のプラグインを登録し、読み込みが遅くなるため使わない)
 // top-level await にすると、このモジュールの評価とイベント登録が遅れるため Promise のまま保持する
+// 【一時的なデバッグ用】?debug 付きで開いたときだけ状態を画面に表示する(BaseLayout.astro 参照)
+const dbg = (msg) => window.__dbg?.(msg);
+if (window.__dbg) window.__tsp = tsParticles;
+
 const initParticles = (async () => {
     await Promise.all([
-        loadBasic(tsParticles), // 円・移動・色・サイズ・透明度など
+        loadBasic(tsParticles).then(() => dbg("loadBasic 完了")), // 円・移動・色・サイズ・透明度など
         (async () => {
             await loadInteractivityPlugin(tsParticles);
+            dbg("loadInteractivityPlugin 完了");
             await Promise.all([
                 loadParticlesLinksInteraction(tsParticles), // works / work の線
                 loadExternalPushInteraction(tsParticles), // ファーストビューのクリックで追加
@@ -34,10 +39,13 @@ const initParticlesBg = async () => {
 
     if (firstViewBg || worksBg || workBg) {
         // tsParticles読み込み待ち
+        dbg("プラグイン登録待ち");
         await initParticles
+        dbg("プラグイン登録完了");
 
         if (firstViewBg) {
             // ファーストビュー背景
+            dbg("first-view: load 開始");
             await tsParticles.load({
                 id: "first-view",
                 options: {
@@ -102,12 +110,14 @@ const initParticlesBg = async () => {
                     pauseOnBlur: true
                 },
             });
+            dbg("first-view: load 完了");
         }
 
         if (worksBg) {
             const itemColor = "#f0f0f0";
 
             // works背景
+            dbg("works: load 開始");
             await tsParticles.load({
                 id: "works",
                 options: {
@@ -167,12 +177,14 @@ const initParticlesBg = async () => {
                     pauseOnBlur: true
                 },
             });
+            dbg("works: load 完了");
         }
 
         if (workBg) {
             const itemColor = "#f0f0f0";
 
             // works背景
+            dbg("work-top: load 開始");
             await tsParticles.load({
                 id: "work-top",
                 options: {
@@ -232,6 +244,7 @@ const initParticlesBg = async () => {
                     pauseOnBlur: true
                 },
             });
+            dbg("work-top: load 完了");
         }
     }
 }
