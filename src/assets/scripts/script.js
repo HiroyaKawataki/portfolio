@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 gsap.registerPlugin(ScrollTrigger);
 
 import { tsParticles } from "@tsparticles/engine";
@@ -7,7 +8,7 @@ import { loadSlim } from "@tsparticles/slim";
 
 const initParticles = await loadSlim(tsParticles);
 
-const initParticlesBg = async () => {
+const commonJs = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
     const worksBg = document.querySelector(".works_bg");
     const workBg = document.querySelector(".work_bg");
@@ -214,12 +215,6 @@ const initParticlesBg = async () => {
             });
         }
     }
-}
-
-const commonJs = async () => {
-    // tsParticles背景
-    // 読み込みを待たずに先へ進む(待つと、後続の処理や index.js の ScrollTrigger と順番が入れ替わるため)
-    initParticlesBg().catch((error) => console.error(error));
 
     // View Transitiond時のScrollTriggerインスタンス蓄積対策
     ScrollTrigger.getAll().forEach(el => {
@@ -348,17 +343,3 @@ document.addEventListener("astro:page-load", () => {
     commonJs();
 });
 
-document.addEventListener("astro:after-swap", () => {
-    const head = document.querySelector(".work_top_head");
-
-    if (!head) return;
-
-    gsap.from(head.children, {
-        x: -30,
-        opacity: 0,
-        duration: 0.3,
-        delay: 0.2,
-        ease: "power2.out",
-        stagger: 0.09,
-    });
-});
