@@ -217,9 +217,9 @@ const commonJs = async () => {
     }
 
     // View Transitiond時のScrollTriggerインスタンス蓄積対策
-    ScrollTrigger.getAll().forEach(el => {
-        el.kill();
-    });
+    // ScrollTrigger.getAll().forEach(el => {
+    //     el.kill();
+    // });
 
     // ハンバーガーメニュー
     const headerMenu = document.getElementById('main-menu');
@@ -342,4 +342,3 @@ const commonJs = async () => {
 document.addEventListener("astro:page-load", () => {
     commonJs();
 });
-
