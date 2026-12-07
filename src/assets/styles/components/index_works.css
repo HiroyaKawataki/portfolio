@@ -8,25 +8,6 @@ section.works {
         display: block;
     }
 
-    /* 背景キャンバス
-       canvas は画面に固定(fixed)して常に画面1枚分の大きさにし、
-       親の clip-path でセクションからはみ出た部分を切り取る */
-    .works_bg_wrap {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        clip-path: inset(0);
-        pointer-events: none;
-
-        .works_bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100dvh;
-        }
-    }
-
     .works_title {
         color: var(--white);
     }
