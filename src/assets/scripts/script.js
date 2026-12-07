@@ -8,9 +8,7 @@ import { loadSlim } from "@tsparticles/slim";
 const initParticles = (async () => {
     await Promise.all([
         loadBasic(tsParticles), // 円・移動・色・サイズ・透明度など
-        (async () => {
-            await loadSlim(tsParticles);
-        })(),
+        loadSlim(tsParticles)
     ]);
 })();
 
