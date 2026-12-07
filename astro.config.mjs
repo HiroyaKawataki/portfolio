@@ -44,4 +44,24 @@ export default defineConfig({
     ],
 
     integrations: [mdx()],
+
+    vite: {
+        build: {
+            rolldownOptions: {
+                output: {
+                    codeSplitting: {
+                        groups: [
+                            {
+                                // tsParticles は各プラグインを使う直前に import() し、1つずつ順番に待つため、
+                                // 別ファイルに分かれていると通信の往復がプラグインの数だけ発生する。
+                                // 1つのファイルにまとめて、ページを開いた時点で全て読み込み済みにする。
+                                name: "tsparticles",
+                                test: /node_modules[\\/]@tsparticles[\\/]/,
+                            },
+                        ],
+                    },
+                },
+            },
+        },
+    },
 });

@@ -3,15 +3,31 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 import { tsParticles } from "@tsparticles/engine";
-import { loadSlim } from "@tsparticles/slim";
+import { loadBasic } from "@tsparticles/basic";
+import { loadInteractivityPlugin } from "@tsparticles/plugin-interactivity";
+import { loadParticlesLinksInteraction } from "@tsparticles/interaction-particles-links";
+import { loadExternalPushInteraction } from "@tsparticles/interaction-external-push";
 
-const initParticles = await loadSlim(tsParticles);
+// tsParticles 使用するプラグインだけを登録
+// (loadSlim は約30個のプラグインを登録し、読み込みが遅くなるため使わない)
+// top-level await にすると、このモジュールの評価とイベント登録が遅れるため Promise のまま保持する
+const initParticles = (async () => {
+    await Promise.all([
+        loadBasic(tsParticles), // 円・移動・色・サイズ・透明度など
+        (async () => {
+            await loadInteractivityPlugin(tsParticles);
+            await Promise.all([
+                loadParticlesLinksInteraction(tsParticles), // works / work の線
+                loadExternalPushInteraction(tsParticles), // ファーストビューのクリックで追加
+            ]);
+        })(),
+    ]);
+})();
 
-const commonJs = async () => {
-    // ==========================================
-    // tsParticles
-    // ==========================================
-
+// ==========================================
+// tsParticles 背景
+// ==========================================
+const initParticlesBg = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
     const worksBg = document.querySelector(".works_bg");
     const workBg = document.querySelector(".work_bg");
@@ -218,6 +234,12 @@ const commonJs = async () => {
             });
         }
     }
+}
+
+const commonJs = () => {
+    // tsParticles背景
+    // 読み込みを待たずに先へ進む(待つと、後続の処理や index.js の ScrollTrigger と順番が入れ替わるため)
+    initParticlesBg().catch((error) => console.error(error));
 
     // View Transitiond時のScrollTriggerインスタンス蓄積対策
     ScrollTrigger.getAll().forEach(el => {
