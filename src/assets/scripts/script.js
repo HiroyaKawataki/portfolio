@@ -1,9 +1,224 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 gsap.registerPlugin(ScrollTrigger);
 
-const commonJs = () => {
+import { tsParticles } from "@tsparticles/engine";
+import { loadSlim } from "@tsparticles/slim";
+
+const initParticles = await loadSlim(tsParticles);
+
+const commonJs = async () => {
+    // ==========================================
+    // tsParticles
+    // ==========================================
+
+    const firstViewBg = document.querySelector(".first-view_bg");
+    const worksBg = document.querySelector(".works_bg");
+    const workBg = document.querySelector(".work_bg");
+
+    if (firstViewBg || worksBg || workBg) {
+        // tsParticles読み込み待ち
+        await initParticles
+
+        if (firstViewBg) {
+            // ファーストビュー背景
+            await tsParticles.load({
+                id: "first-view",
+                options: {
+                    "key": "big",
+                    "name": "Big Particles",
+                    "interactivity": {
+                        "events": {
+                            "onClick": {
+                                "enable": true,
+                                "mode": "push"
+                            }
+                        },
+                        "modes": {
+                            "push": {
+                                "quantity": 1
+                            }
+                        }
+                    },
+                    "particles": {
+                        "number": {
+                            "value": 10
+                        },
+                        "paint": {
+                            "fill": {
+                                "color": {
+                                    "value": [
+                                        "#FF0000",
+                                        "#00FF00",
+                                        "#0000FF",
+                                    ]
+                                },
+                                "enable": true
+                            }
+                        },
+                        "shape": {
+                            "type": "circle"
+                        },
+                        "opacity": {
+                            "value": {
+                                "min": 0.7,
+                                "max": 0.9
+                            }
+                        },
+                        "size": {
+                            "value": {
+                                "min": 30,
+                                "max": 100
+                            },
+                        },
+                        "move": {
+                            "enable": true,
+                            "speed": 1,
+                        }
+                    },
+                    "poisson": {
+                        "enable": true
+                    },
+                    fullScreen: {
+                        enable: false,
+                    },
+                    pauseOnOutsideViewport: true,
+                    pauseOnBlur: true
+                },
+            });
+        }
+
+        if (worksBg) {
+            const itemColor = "#f0f0f0";
+
+            // works背景
+            await tsParticles.load({
+                id: "works",
+                options: {
+                    "key": "basic",
+                    "name": "Basic",
+                    "particles": {
+                        "number": {
+                            "value": 200,
+                            "density": {
+                                "enable": true
+                            }
+                        },
+                        "paint": {
+                            "fill": {
+                                "color": {
+                                    "value": itemColor,
+                                    "animation": {
+                                        "enable": true,
+                                        "speed": 20,
+                                        "sync": true
+                                    }
+                                },
+                                "enable": true
+                            }
+                        },
+                        "shape": {
+                            "type": "circle"
+                        },
+                        "opacity": {
+                            "value": 0.5
+                        },
+                        "size": {
+                            "value": {
+                                "min": 1,
+                                "max": 3
+                            }
+                        },
+                        "links": {
+                            "enable": true,
+                            "distance": 150,
+                            "color": itemColor,
+                            "opacity": 0.4,
+                            "width": 1
+                        },
+                        "move": {
+                            "enable": true,
+                            "speed": 2
+                        }
+                    },
+                    "background": {
+                        "color": "#424242"
+                    },
+                    fullScreen: {
+                        enable: false,
+                    },
+                    pauseOnOutsideViewport: true,
+                    pauseOnBlur: true
+                },
+            });
+        }
+
+        if (workBg) {
+            const itemColor = "#f0f0f0";
+
+            // works背景
+            await tsParticles.load({
+                id: "work-top",
+                options: {
+                    "key": "basic",
+                    "name": "Basic",
+                    "particles": {
+                        "number": {
+                            "value": 200,
+                            "density": {
+                                "enable": true
+                            }
+                        },
+                        "paint": {
+                            "fill": {
+                                "color": {
+                                    "value": itemColor,
+                                    "animation": {
+                                        "enable": true,
+                                        "speed": 20,
+                                        "sync": true
+                                    }
+                                },
+                                "enable": true
+                            }
+                        },
+                        "shape": {
+                            "type": "circle"
+                        },
+                        "opacity": {
+                            "value": 0.5
+                        },
+                        "size": {
+                            "value": {
+                                "min": 1,
+                                "max": 3
+                            }
+                        },
+                        "links": {
+                            "enable": true,
+                            "distance": 150,
+                            "color": itemColor,
+                            "opacity": 0.4,
+                            "width": 1
+                        },
+                        "move": {
+                            "enable": true,
+                            "speed": 1
+                        }
+                    },
+                    "background": {
+                        "color": "#3a3a3a"
+                    },
+                    fullScreen: {
+                        enable: false,
+                    },
+                    pauseOnOutsideViewport: true,
+                    pauseOnBlur: true
+                },
+            });
+        }
+    }
+
     // View Transitiond時のScrollTriggerインスタンス蓄積対策
     ScrollTrigger.getAll().forEach(el => {
         el.kill();
@@ -131,3 +346,17 @@ document.addEventListener("astro:page-load", () => {
     commonJs();
 });
 
+document.addEventListener("astro:after-swap", () => {
+    const head = document.querySelector(".work_top_head");
+
+    if (!head) return;
+
+    gsap.from(head.children, {
+        x: -30,
+        opacity: 0,
+        duration: 0.3,
+        delay: 0.2,
+        ease: "power2.out",
+        stagger: 0.09,
+    });
+});
