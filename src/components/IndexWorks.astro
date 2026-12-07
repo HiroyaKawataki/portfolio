@@ -39,5 +39,9 @@ import IndexWorkCard from "@components/IndexWorkCard.astro";
             </div>
         </div>
     </div>
-    <canvas class="section_bg works_bg"></canvas>
+    <!-- 背景キャンバスは画面サイズに固定し、works セクションの範囲だけ見せる
+         (セクション全体の大きさにすると、スマホでは GPU が扱える大きさを超えて描画されないため) -->
+    <div class="works_bg_wrap">
+        <canvas class="works_bg"></canvas>
+    </div>
 </section>
