@@ -5,12 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 import { tsParticles } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 
-const initParticles = (async () => {
-    await Promise.all([
-        loadBasic(tsParticles), // 円・移動・色・サイズ・透明度など
-        loadSlim(tsParticles)
-    ]);
-})();
+const initParticles = await loadSlim(tsParticles);
 
 const initParticlesBg = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
