@@ -1,11 +1,35 @@
 section.works {
     position: relative;
     background-color: initial;
-    overflow: hidden;
+    /* hiddenだとstickyが効かないためclip */
+    overflow: clip;
+
+    /* 横スクロールの寸法（--works-count はHTML側で作品数を渡す） */
+    --work-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+    --works-ul-gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
+    --works-ul-pad: 100px;
+    /* ulの横幅 ＝ 横スクロールに使う縦の距離（GSAPの end: +=worksUlWidth と同じ） */
+    --works-distance: calc(var(--works-count) * var(--work-li-w) + (var(--works-count) - 1) * var(--works-ul-gap) + var(--works-ul-pad) * 2);
 
     .works_inner {
         position: relative;
         display: block;
+    }
+
+    /* 縦に長い領域：この高さぶんスクロールする間、.works_sticky が画面に貼り付く */
+    .works_track {
+        height: calc(100svh + var(--works-distance));
+        view-timeline: --works-scroll block;
+    }
+
+    /* GSAPの pin の代わり */
+    .works_sticky {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        width: 100vw;
+        margin-inline: calc(50% - 50vw);
+        isolation: isolate;
     }
 
     .works_title {
@@ -13,8 +37,7 @@ section.works {
     }
 
     .works_container {
-        width: 100%;
-        height: 100dvh;
+        height: 100%;
         margin-inline: var(--side-margin);
         display: flex;
         flex-direction: column;
@@ -62,13 +85,13 @@ section.works {
         width: max-content;
         height: fit-content;
         display: flex;
-        padding: 40px 100px;
-        gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
+        padding: 40px var(--works-ul-pad);
+        gap: var(--works-ul-gap);
         opacity: 1;
         filter: blur(0);
 
         .work_li {
-            width: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+            width: var(--work-li-w);
             max-width: 900px;
         }
     }
@@ -126,6 +149,25 @@ section.works {
                 font-size: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
             }
         }
+    }
+}
+
+/* 横スクロール（スクロール連動アニメーション対応ブラウザのみ。未対応はJSで代替） */
+@supports (animation-timeline: view()) {
+    section.works .works_ul {
+        /* animation ショートハンドにまとめるとビルド時の圧縮で無効になるため、個別に指定 */
+        animation-name: works-scroll-x;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --works-scroll;
+        animation-range: contain 0% contain 100%;
+    }
+}
+
+@keyframes works-scroll-x {
+    to {
+        /* GSAPの xPercent と同じ終点：ulの幅 − カード1枚 − 70px だけ左へ */
+        translate: calc(-100% + var(--work-li-w) + 70px) 0;
     }
 }
 

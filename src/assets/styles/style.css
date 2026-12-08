@@ -39,7 +39,8 @@
         }
 
         main {
-            overflow-x: hidden;
+            /* hiddenだと子要素のstickyが効かないためclip */
+            overflow-x: clip;
             section {
                 width: 100%;
                 background-color: var(--sub-color1);

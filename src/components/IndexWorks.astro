@@ -11,33 +11,39 @@ const works = (await getCollection("work")).sort(
 import IndexWorkCard from "@components/IndexWorkCard.astro";
 ---
 
-<section class="works" id="works">
+<section class="works" id="works" style={`--works-count: ${works.length}`}>
     <div class="section_inner works_inner">
         <h2 class="section_title works_title">
             Works
             <p class="section_title_sub">-作品-</p>
         </h2>
-        <div class="works_container">
-            <div class="works_arrow_box over">
-                <ArrowUp
-                    stroke-width={1}
-                    class:list={"works_arrow works_arrow-up is-reveal"}
-                />
-            </div>
-            <div class="decoration-works_box">
-                <ul class="works_ul is-reveal">
-                    {works.map((item) => (
-                        <IndexWorkCard item={item} />
-                    ))}
-                </ul>
-            </div>
-            <div class="works_arrow_box under">
-                <ArrowDown
-                    stroke-width={1}
-                    class:list={"works_arrow works_arrow-down is-reveal"}
-                />
+        <!-- 横スクロールの距離ぶん縦に長い領域 -->
+        <div class="works_track">
+            <!-- 画面に貼り付く部分（GSAPのpinの代わり） -->
+            <div class="works_sticky">
+                <canvas class="section_bg works_bg"></canvas>
+                <div class="works_container">
+                    <div class="works_arrow_box over">
+                        <ArrowUp
+                            stroke-width={1}
+                            class:list={"works_arrow works_arrow-up is-reveal"}
+                        />
+                    </div>
+                    <div class="decoration-works_box">
+                        <ul class="works_ul is-reveal">
+                            {works.map((item) => (
+                                <IndexWorkCard item={item} />
+                            ))}
+                        </ul>
+                    </div>
+                    <div class="works_arrow_box under">
+                        <ArrowDown
+                            stroke-width={1}
+                            class:list={"works_arrow works_arrow-down is-reveal"}
+                        />
+                    </div>
+                </div>
             </div>
         </div>
-        <canvas class="section_bg works_bg"></canvas>
-    </div>   
+    </div>
 </section>
