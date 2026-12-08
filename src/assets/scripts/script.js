@@ -4,9 +4,20 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 import { tsParticles } from "@tsparticles/engine";
-import { loadSlim } from "@tsparticles/slim";
+// 使う機能だけを読み込む
+import { loadBasic } from "@tsparticles/basic"; // 円・移動・色・大きさ・透明度など基本機能
+import { loadInteractivityPlugin } from "@tsparticles/plugin-interactivity"; // 操作・つながり系の土台
+import { loadParticlesLinksInteraction } from "@tsparticles/interaction-particles-links"; // works背景の線（links）
+import { loadExternalPushInteraction } from "@tsparticles/interaction-external-push"; // ファーストビューのクリックで追加（push）
 
-const initParticles = await loadSlim(tsParticles);
+const initParticles = await (async () => {
+    await loadBasic(tsParticles);
+    await loadInteractivityPlugin(tsParticles); // links・pushより先に読み込む必要がある
+    await Promise.all([
+        loadParticlesLinksInteraction(tsParticles),
+        loadExternalPushInteraction(tsParticles),
+    ]);
+})();
 
 const commonJs = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
