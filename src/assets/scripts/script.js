@@ -75,7 +75,8 @@ const commonJs = async () => {
                         enable: false,
                     },
                     pauseOnOutsideViewport: true,
-                    pauseOnBlur: true
+                    pauseOnBlur: true,
+                    detectRetina: true
                 },
             });
         }
