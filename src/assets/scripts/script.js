@@ -127,8 +127,8 @@ const commonJs = async () => {
             fullScreen: {
                 enable: false,
             },
-            // pauseOnOutsideViewport: true,
-            // pauseOnBlur: true
+            pauseOnOutsideViewport: true,
+            pauseOnBlur: true
         }
 
         if (worksBg) {
