@@ -22,8 +22,6 @@ const commonJs = async () => {
             await tsParticles.load({
                 id: "first-view",
                 options: {
-                    "key": "big",
-                    "name": "Big Particles",
                     "interactivity": {
                         "events": {
                             "onClick": {
@@ -73,9 +71,6 @@ const commonJs = async () => {
                             "speed": 1,
                         }
                     },
-                    "poisson": {
-                        "enable": true
-                    },
                     fullScreen: {
                         enable: false,
                     },
@@ -85,133 +80,70 @@ const commonJs = async () => {
             });
         }
 
-        if (worksBg) {
-            const itemColor = "#f0f0f0";
+        const worksParticlesColor = "#f0f0f0";
+        const worksTsParticles = {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true
+                    }
+                },
+                "paint": {
+                    "fill": {
+                        "color": {
+                            "value": worksParticlesColor,
+                        },
+                        "enable": true
+                    }
+                },
+                "shape": {
+                    "type": "circle"
+                },
+                "opacity": {
+                    "value": 0.5
+                },
+                "size": {
+                    "value": {
+                        "min": 1,
+                        "max": 3
+                    }
+                },
+                "links": {
+                    "enable": true,
+                    "distance": 200,
+                    "color": worksParticlesColor,
+                    "opacity": 0.4,
+                    "width": 2
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1
+                }
+            },
+            "background": {
+                "color": "#3a3a3a"
+            },
+            fullScreen: {
+                enable: false,
+            },
+            // pauseOnOutsideViewport: true,
+            // pauseOnBlur: true
+        }
 
+        if (worksBg) {
             // works背景
             await tsParticles.load({
                 id: "works",
-                options: {
-                    "key": "basic",
-                    "name": "Basic",
-                    "particles": {
-                        "number": {
-                            "value": 200,
-                            "density": {
-                                "enable": true
-                            }
-                        },
-                        "paint": {
-                            "fill": {
-                                "color": {
-                                    "value": itemColor,
-                                    "animation": {
-                                        "enable": true,
-                                        "speed": 20,
-                                        "sync": true
-                                    }
-                                },
-                                "enable": true
-                            }
-                        },
-                        "shape": {
-                            "type": "circle"
-                        },
-                        "opacity": {
-                            "value": 0.5
-                        },
-                        "size": {
-                            "value": {
-                                "min": 1,
-                                "max": 3
-                            }
-                        },
-                        "links": {
-                            "enable": true,
-                            "distance": 150,
-                            "color": itemColor,
-                            "opacity": 0.4,
-                            "width": 1
-                        },
-                        "move": {
-                            "enable": true,
-                            "speed": 2
-                        }
-                    },
-                    "background": {
-                        "color": "#424242"
-                    },
-                    fullScreen: {
-                        enable: false,
-                    },
-                    pauseOnOutsideViewport: true,
-                    pauseOnBlur: true
-                },
+                options: worksTsParticles,
             });
         }
 
         if (workBg) {
-            const itemColor = "#f0f0f0";
-
-            // works背景
+            // work背景
             await tsParticles.load({
                 id: "work-top",
-                options: {
-                    "key": "basic",
-                    "name": "Basic",
-                    "particles": {
-                        "number": {
-                            "value": 200,
-                            "density": {
-                                "enable": true
-                            }
-                        },
-                        "paint": {
-                            "fill": {
-                                "color": {
-                                    "value": itemColor,
-                                    "animation": {
-                                        "enable": true,
-                                        "speed": 20,
-                                        "sync": true
-                                    }
-                                },
-                                "enable": true
-                            }
-                        },
-                        "shape": {
-                            "type": "circle"
-                        },
-                        "opacity": {
-                            "value": 0.5
-                        },
-                        "size": {
-                            "value": {
-                                "min": 1,
-                                "max": 3
-                            }
-                        },
-                        "links": {
-                            "enable": true,
-                            "distance": 150,
-                            "color": itemColor,
-                            "opacity": 0.4,
-                            "width": 1
-                        },
-                        "move": {
-                            "enable": true,
-                            "speed": 1
-                        }
-                    },
-                    "background": {
-                        "color": "#3a3a3a"
-                    },
-                    fullScreen: {
-                        enable: false,
-                    },
-                    pauseOnOutsideViewport: true,
-                    pauseOnBlur: true
-                },
+                options: worksTsParticles,
             });
         }
     }
