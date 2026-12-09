@@ -57,6 +57,11 @@ const indexJs = async () => {
         window.addEventListener("scroll", updateWorksState, { passive: true, signal });
         window.addEventListener("resize", updateWorksState, { signal });
         updateWorksState();
+
+        // 初期状態を描画してからトランジションを有効化（リロード時は最初から表示）
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            worksInner.classList.add("is-reveal-ready");
+        }));
     }
 }
 

@@ -16,21 +16,19 @@ const particlesReady = (async () => {
 
 // スクロールアニメーション
 // start: 要素の上端が画面上端から何%の位置に来たら再生するか
-// skipInViewport: 読み込み時にすでに画面内にある要素はアニメーションしない
+// 読み込み時（ページ途中でのリロードを含む）にすでに画面内・画面より上にある要素はアニメーションせずに表示する
 const scrollAnimations = [
-    { selector: ".fade-up", start: 90, skipInViewport: true },
-    { selector: ".section_title", start: 90, skipInViewport: true },
-    { selector: ".blur-reveal", start: 87, skipInViewport: false },
-    { selector: ".skills_meter", start: 88, skipInViewport: true },
+    { selector: ".fade-up", start: 90 },
+    { selector: ".section_title", start: 90 },
+    { selector: ".blur-reveal", start: 87 },
+    { selector: ".skills_meter", start: 88 },
 ];
 
 // ページ遷移ごとにスクロールイベントを解除するため
 let scrollAbortController;
 
-const isInViewport = (element) => {
-    const rect = element.getBoundingClientRect();
-    return rect.top < window.innerHeight && rect.bottom > 0;
-};
+// 画面内、または画面より上にある要素か
+const isInOrAboveViewport = (element) => element.getBoundingClientRect().top < window.innerHeight;
 
 const initScrollAnimations = () => {
     scrollAbortController?.abort();
@@ -38,9 +36,9 @@ const initScrollAnimations = () => {
     // 再生待ちの要素
     let pending = [];
 
-    scrollAnimations.forEach(({ selector, start, skipInViewport }) => {
+    scrollAnimations.forEach(({ selector, start }) => {
         document.querySelectorAll(selector).forEach((element) => {
-            if (skipInViewport && isInViewport(element)) return;
+            if (isInOrAboveViewport(element)) return;
 
             element.classList.add("js-anim");
             pending.push({ element, start });

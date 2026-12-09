@@ -76,6 +76,10 @@ section.works {
     .works_inner.js-reveal .is-reveal {
         opacity: 0;
         filter: blur(10px);
+    }
+
+    /* 読み込み直後はアニメーションさせず、初期表示後にトランジションを有効化 */
+    .works_inner.is-reveal-ready .is-reveal {
         transition:
             opacity 0.2s var(--ease-power2-out),
             filter 0.2s var(--ease-power2-out);
