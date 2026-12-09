@@ -2,6 +2,7 @@
 @import url("destyle.css") layer(reset);
 @import "./components/header.css" layer(components);
 @import "./components/footer.css" layer(components);
+@import "./components/animation.css" layer(utilities);
 
 @layer base {
     :root {

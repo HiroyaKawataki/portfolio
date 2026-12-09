@@ -73,6 +73,20 @@ section.works {
         }
     }
 
+    /* 横スクロール中だけ表示（JSが .js-reveal / .is-revealed を付与） */
+    .works_inner.js-reveal .is-reveal {
+        opacity: 0;
+        filter: blur(10px);
+        transition:
+            opacity 0.2s var(--ease-power2-out),
+            filter 0.2s var(--ease-power2-out);
+    }
+
+    .works_inner.js-reveal.is-revealed .is-reveal {
+        opacity: 1;
+        filter: blur(0);
+    }
+
     .work_card {
         width: 100%;
         display: grid;
