@@ -1,7 +1,18 @@
 import { tsParticles } from "@tsparticles/engine";
-import { loadSlim } from "@tsparticles/slim";
+// 使う機能だけを読み込む
+import { loadBasic } from "@tsparticles/basic";
+import { loadInteractivityPlugin } from "@tsparticles/plugin-interactivity";
+import { loadParticlesLinksInteraction } from "@tsparticles/interaction-particles-links";
+import { loadExternalPushInteraction } from "@tsparticles/interaction-external-push";
 
-const initParticles = await loadSlim(tsParticles);
+const particlesReady = (async () => {
+    await loadBasic(tsParticles);
+    await loadInteractivityPlugin(tsParticles);
+    await Promise.all([
+        loadParticlesLinksInteraction(tsParticles),
+        loadExternalPushInteraction(tsParticles),
+    ]);
+})();
 
 // スクロールアニメーション
 // start: 要素の上端が画面上端から何%の位置に来たら再生するか
@@ -78,7 +89,7 @@ const commonJs = async () => {
 
     if (firstViewBg || worksBg || workBg) {
         // tsParticles読み込み待ち
-        await initParticles
+        await particlesReady
 
         if (firstViewBg) {
             // ファーストビュー背景
@@ -185,7 +196,7 @@ const commonJs = async () => {
                 }
             },
             "background": {
-                "color": "#3a3a3a"
+                "color": "#424242"
             },
             fullScreen: {
                 enable: false,
@@ -210,11 +221,6 @@ const commonJs = async () => {
             });
         }
     }
-
-    // View Transitiond時のScrollTriggerインスタンス蓄積対策
-    // ScrollTrigger.getAll().forEach(el => {
-    //     el.kill();
-    // });
 
     // ハンバーガーメニュー
     const headerMenu = document.getElementById('main-menu');
