@@ -4,7 +4,6 @@ const { title, fontTitle = false, fontWorksDeco = false } = Astro.props;
 
 // Assets
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
 
 // Components
 import Header from "@components/Header.astro";
@@ -27,7 +26,6 @@ if (title) {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{siteTitle}</title>
-    <ClientRouter />
     <Font cssVariable="--font-main" />
     <Font cssVariable="--font-sub1" />
     <Font cssVariable="--font-sub2" />

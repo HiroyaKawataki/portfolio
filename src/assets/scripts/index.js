@@ -51,7 +51,5 @@ const indexJs = async () => {
     }
 }
 
-// view transition対策
-document.addEventListener("astro:page-load", () => {
-    indexJs();
-});
+// ページ間View Transitionではページごとに読み込み直されるため、そのまま実行
+indexJs();

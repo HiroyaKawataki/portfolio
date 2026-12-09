@@ -277,6 +277,5 @@ const commonJs = async () => {
     });
 }
 
-document.addEventListener("astro:page-load", () => {
-    commonJs();
-});
+// ページ間View Transitionではページごとに読み込み直されるため、そのまま実行
+commonJs();

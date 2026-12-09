@@ -3,6 +3,13 @@
 @import "./components/header.css" layer(components);
 @import "./components/footer.css" layer(components);
 
+/* ページ間View Transition（視差効果を減らす設定のユーザーには適用しない） */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
 @layer base {
     :root {
         /* color */
