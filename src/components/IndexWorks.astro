@@ -11,13 +11,14 @@ import IndexWorkCard from "@components/IndexWorkCard.astro";
     <!-- tsParticlesは既存のstyle(width/height)を上書きしないので、ここで画面高さに固定する -->
     <canvas class="section_bg works_bg" style="width: 100%; height: 100lvh;"></canvas>
     <div class="section_inner works_inner">
-        <h2 class="section_title works_title">
-            Works
-            <p class="section_title_sub">-作品-</p>
-        </h2>
         <!-- スクロール駆動アニメーション対応ブラウザでは、このトラックの高さ分だけ横スクロールする -->
         <div class="works_track">
+            <!-- 横スクロール中はタイトルごと画面に固定する -->
             <div class="works_container">
+                <h2 class="section_title works_title">
+                    Works
+                    <p class="section_title_sub">-作品-</p>
+                </h2>
                 <div class="decoration-works_box">
                     <ul class="works_ul is-reveal">
                         {works.map((item) => (

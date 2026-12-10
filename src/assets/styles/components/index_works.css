@@ -25,19 +25,22 @@ section.works {
     .works_inner {
         position: relative;
         display: block;
+        /* タイトルは固定部分(.works_container)の中で上の余白を持つ */
+        padding-top: 0;
     }
 
-    .works_title {
-        color: var(--white);
-    }
-
+    /* 固定部分: 上にタイトル、残りの高さの中央にカード */
     .works_container {
         width: 100%;
         height: 100svh;
-        margin-inline: var(--side-margin);
         display: flex;
         flex-direction: column;
-        justify-content: center;
+    }
+
+    .works_title {
+        flex: none;
+        padding-top: var(--vertical-margin);
+        color: var(--white);
     }
 
     .works_track {
@@ -47,14 +50,20 @@ section.works {
 
     /* 未対応ブラウザ: 普通の横スクロール */
     .decoration-works_box {
-        /* .works_containerは左右余白2つ分右にずれているので、画面左端から画面幅いっぱいに広げる */
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        /* 左右余白の分だけ左に出して、画面左端から画面幅いっぱいに広げる */
         width: 100vw;
-        margin-left: calc(var(--side-margin) * -2);
+        margin-left: calc(var(--side-margin) * -1);
         overflow-x: auto;
         overscroll-behavior-x: contain;
     }
 
     .works_ul {
+        /* .decoration-works_box(flex)の中で縮まないように */
+        flex: none;
         width: max-content;
         height: fit-content;
         display: flex;
@@ -105,7 +114,8 @@ section.works {
 
         .decoration-works_box {
             width: auto;
-            margin-left: 0;
+            /* カードの開始位置を左右余白1つ分右に */
+            margin-left: var(--side-margin);
             overflow-x: visible;
         }
 

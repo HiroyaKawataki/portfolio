@@ -44,4 +44,20 @@ export default defineConfig({
     ],
 
     integrations: [mdx()],
+
+    vite: {
+        build: {
+            rolldownOptions: {
+                output: {
+                    codeSplitting: {
+                        // tsParticlesは機能ごとのファイルを順番に読み込むため、
+                        // 1つにまとめて読み込みの往復回数を減らす(スマホ回線での表示を速くする)
+                        groups: [
+                            { name: 'tsparticles', test: /node_modules[\\/]@tsparticles[\\/]/ },
+                        ],
+                    },
+                },
+            },
+        },
+    },
 });
