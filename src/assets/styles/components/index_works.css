@@ -3,7 +3,7 @@ section.works {
     background-color: initial;
     /* hiddenだとスクロールコンテナになりstickyが効かないためclip */
     overflow: clip;
-
+    
     /* カード幅・間隔(横スクロール量の計算にも使う) */
     --work-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
     --works-gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
