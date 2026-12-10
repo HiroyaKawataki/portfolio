@@ -39,7 +39,7 @@ const icons = uniqueCategories.map((cat) => categoryIcons[cat] ?? Brush);
                 src={data.thumbnail.url}
                 alt={data.thumbnail.alt}
                 class:list={"work_img"}
-                data-vt-work={id}
+                style={`view-transition-name: work-${id}`}
             />
             <h3 class="work_title">{data.title}</h3>
         </a>

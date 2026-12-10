@@ -55,7 +55,7 @@ import "@assets/styles/work.css";
                         src={frontmatter.thumbnail.url}
                         alt={frontmatter.thumbnail.alt}
                         class:list={"work_thumbnail"}
-                        data-vt-work={id}
+                        style={`view-transition-name: work-${id}`}
                     />
                 </div>
             </div>
