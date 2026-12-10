@@ -1,8 +1,7 @@
-const indexJs = () => {
-    const worksTrack = document.querySelector(".works_track");
-    const worksContainer = document.querySelector(".works_container");
-    if (!worksTrack || !worksContainer) return;
+const worksTrack = document.querySelector(".works_track");
+const worksContainer = document.querySelector(".works_container");
 
+if (worksTrack && worksContainer) {
     // 横スクロール自体はCSS(sticky + スクロール駆動アニメーション)で実装
     // カード(.is-reveal)は範囲内にある間だけ表示(見た目と動きはCSS)
     // 横スクロールアニメーション中はトラックが画面に張り付いている間、
@@ -37,5 +36,3 @@ const indexJs = () => {
     reducedMotionQuery.addEventListener("change", requestUpdate);
     update();
 }
-
-indexJs();
