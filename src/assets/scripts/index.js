@@ -4,7 +4,7 @@ const indexJs = () => {
     if (!worksTrack || !worksContainer) return;
 
     // 横スクロール自体はCSS(sticky + スクロール駆動アニメーション)で実装
-    // カード・矢印(.is-reveal)は範囲内にある間だけ表示(見た目と動きはCSS)
+    // カード(.is-reveal)は範囲内にある間だけ表示(見た目と動きはCSS)
     // 横スクロールアニメーション中はトラックが画面に張り付いている間、
     // 普通の横スクロール(未対応ブラウザ・視差効果を減らす設定)では画面中央にかかっている間
     const supportsScrollTimeline = CSS.supports("animation-timeline: view()");

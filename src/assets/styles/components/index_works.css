@@ -34,48 +34,7 @@ section.works {
         margin-inline: var(--side-margin);
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .works_arrow_box {
-        width: 100%;
-        display: grid;
-        place-items: center;
-
-        --arrows-margin:20px;
-        --works-gap: 40px;
-
-        &.over {
-            margin-block: var(--arrows-margin) var(--works-gap);
-        }
-
-        &.under {
-            margin-block: var(--works-gap) var(--arrows-margin);
-        }
-
-        .works_arrow {
-            align-self: center;
-            height: 3.5rem;
-            width: unset;
-            aspect-ratio: 1 / 1;
-            color: color-mix(in srgb, var(--white) 80%, transparent);
-
-            --ani-time: 1.2s;
-            --ani-timing: ease;
-            --ani-count: infinite;
-
-            &.works_arrow-up {
-                @media (prefers-reduced-motion: no-preference) {
-                    animation: arrow-up var(--ani-time) var(--ani-timing) var(--ani-count);
-                }
-            }
-
-            &.works_arrow-down {
-                @media (prefers-reduced-motion: no-preference) {
-                    animation: arrow-down var(--ani-time) var(--ani-timing) var(--ani-count);
-                }
-            }
-        }
+        justify-content: center;
     }
 
     .works_track {
@@ -92,11 +51,6 @@ section.works {
         overscroll-behavior-x: contain;
     }
 
-    /* 普通の横スクロールの時は縦スクロールで動かないので矢印を隠す(カードの縦位置は保つ) */
-    .works_arrow {
-        visibility: hidden;
-    }
-
     .works_ul {
         width: max-content;
         height: fit-content;
@@ -111,7 +65,7 @@ section.works {
         }
     }
 
-    /* カード・矢印の表示切り替え(index.jsが範囲内でis-revealedを付与) */
+    /* カードの表示切り替え(index.jsが範囲内でis-revealedを付与) */
     .js-reveal-toggle .is-reveal {
         opacity: 0;
         filter: blur(10px);
@@ -135,10 +89,6 @@ section.works {
        (視差効果を減らす設定の時は普通の横スクロールのまま) */
     @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        .works_arrow {
-            visibility: visible;
-        }
-
         .works_track {
             /* 横スクロール量(ul幅)ぶん縦方向の余白を確保 */
             height: calc(100svh + var(--works-ul-w));
@@ -236,22 +186,3 @@ section.works {
     }
 }
 
-@keyframes arrow-up {
-    from {
-        transform: translateY(25%);
-    }
-
-    to {
-        transform: translateY(0);
-    }
-}
-
-@keyframes arrow-down {
-    from {
-        transform: translateY(-25%);
-    }
-
-    to {
-        transform: translateY(0);
-    }
-}
