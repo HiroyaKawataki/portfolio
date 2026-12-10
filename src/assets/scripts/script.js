@@ -14,6 +14,9 @@ const particlesReady = (async () => {
     ]);
 })();
 
+// 視差効果を減らす設定(背景パーティクルの移動を止める)
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const commonJs = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
     const worksBg = document.querySelector(".works_bg");
@@ -73,7 +76,7 @@ const commonJs = async () => {
                             },
                         },
                         "move": {
-                            "enable": true,
+                            "enable": !prefersReducedMotion,
                             "speed": 1,
                         }
                     },
@@ -123,7 +126,7 @@ const commonJs = async () => {
                     "width": 2
                 },
                 "move": {
-                    "enable": true,
+                    "enable": !prefersReducedMotion,
                     "speed": 1
                 }
             },

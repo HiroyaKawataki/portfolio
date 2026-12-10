@@ -65,11 +65,15 @@ section.works {
             --ani-count: infinite;
 
             &.works_arrow-up {
-                animation: arrow-up var(--ani-time) var(--ani-timing) var(--ani-count);
+                @media (prefers-reduced-motion: no-preference) {
+                    animation: arrow-up var(--ani-time) var(--ani-timing) var(--ani-count);
+                }
             }
 
             &.works_arrow-down {
-                animation: arrow-down var(--ani-time) var(--ani-timing) var(--ani-count);
+                @media (prefers-reduced-motion: no-preference) {
+                    animation: arrow-down var(--ani-time) var(--ani-timing) var(--ani-count);
+                }
             }
         }
     }
@@ -88,11 +92,9 @@ section.works {
         overscroll-behavior-x: contain;
     }
 
-    /* 未対応ブラウザでは縦スクロールで動かないので矢印を隠す(カードの縦位置は保つ) */
-    @supports not (animation-timeline: view()) {
-        .works_arrow {
-            visibility: hidden;
-        }
+    /* 普通の横スクロールの時は縦スクロールで動かないので矢印を隠す(カードの縦位置は保つ) */
+    .works_arrow {
+        visibility: hidden;
     }
 
     .works_ul {
@@ -121,8 +123,22 @@ section.works {
         filter: none;
     }
 
-    /* 対応ブラウザ: sticky + スクロール駆動アニメーション */
+    @media (prefers-reduced-motion: reduce) {
+        .js-reveal-toggle .is-reveal {
+            opacity: 1;
+            filter: none;
+            transition: none;
+        }
+    }
+
+    /* 対応ブラウザ: sticky + スクロール駆動アニメーション
+       (視差効果を減らす設定の時は普通の横スクロールのまま) */
     @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .works_arrow {
+            visibility: visible;
+        }
+
         .works_track {
             /* 横スクロール量(ul幅)ぶん縦方向の余白を確保 */
             height: calc(100svh + var(--works-ul-w));
@@ -149,6 +165,7 @@ section.works {
             /* トラックが画面に張り付いている間だけ進行 */
             animation-range: contain 0% contain 100%;
         }
+    }
     }
 
     .work_card {

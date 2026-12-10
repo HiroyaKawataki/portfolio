@@ -73,6 +73,11 @@
                 translate: 100% 0;
             }
         }
+
+        /* 視差効果を減らす設定の時はスライドさせない */
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
     }
 
     .main-menu_nav {
@@ -102,10 +107,12 @@
                         clip-path 0.3s var(--ease-power1-out) 0.1s;
 
                     /* メニューを開いた時のテキストアニメーション */
-                    @starting-style {
-                        filter: blur(10px);
-                        opacity: 0;
-                        clip-path: inset(0 100% 0 0);
+                    @media (prefers-reduced-motion: no-preference) {
+                        @starting-style {
+                            filter: blur(10px);
+                            opacity: 0;
+                            clip-path: inset(0 100% 0 0);
+                        }
                     }
                 }
 

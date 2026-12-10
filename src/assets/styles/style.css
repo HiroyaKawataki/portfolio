@@ -118,25 +118,28 @@
     --ease-power2-out: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-/* 表示前(transitionなしで即座に隠す) */
-.js-reveal:not(.is-inview) {
-    &.fade-up {
-        opacity: 0;
-        translate: 0 30px;
-    }
+/* 表示前(transitionなしで即座に隠す)
+   視差効果を減らす設定の時は隠さない(=アニメーションしない) */
+@media (prefers-reduced-motion: no-preference) {
+    .js-reveal:not(.is-inview) {
+        &.fade-up {
+            opacity: 0;
+            translate: 0 30px;
+        }
 
-    &.section_title {
-        opacity: 0;
-        translate: -30px 0;
-    }
+        &.section_title {
+            opacity: 0;
+            translate: -30px 0;
+        }
 
-    &.blur-reveal {
-        opacity: 0;
-        filter: blur(10px);
-    }
+        &.blur-reveal {
+            opacity: 0;
+            filter: blur(10px);
+        }
 
-    &.skills_meter {
-        clip-path: inset(0 100% 0 0);
+        &.skills_meter {
+            clip-path: inset(0 100% 0 0);
+        }
     }
 }
 
