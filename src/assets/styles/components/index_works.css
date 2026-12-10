@@ -11,12 +11,15 @@ section.works {
     /* ul全体の幅 = カード幅 × 枚数 + 間隔 × (枚数 - 1) + 左右padding */
     --works-ul-w: calc(var(--work-li-w) * var(--works-count, 1) + var(--works-gap) * (var(--works-count, 1) - 1) + var(--works-ul-padding-inline) * 2);
 
-    /* 背景: 常に画面に追従させ、セクションの見えている部分を覆う */
+    /* 背景: 常に画面に追従させ、セクションの見えている部分を覆う
+       高さ(IndexWorks.astroのstyle属性)とmargin-bottomは同じ単位にして、場所を取らないようにする
+       lvh(アドレスバーが隠れた時の大きい方の高さ)にすると、アドレスバーが隠れても画面全体を覆え、
+       アドレスバーの出入りでサイズも変わらない(パーティクルの描き直しが起きない) */
     .works_bg {
         display: block;
         position: sticky;
         top: 0;
-        margin-bottom: -100svh;
+        margin-bottom: -100lvh;
     }
 
     .works_inner {
