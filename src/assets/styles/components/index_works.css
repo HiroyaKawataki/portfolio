@@ -1,7 +1,23 @@
 section.works {
     position: relative;
     background-color: initial;
-    overflow: hidden;
+    /* hiddenだとスクロールコンテナになりstickyが効かないためclip */
+    overflow: clip;
+
+    /* カード幅・間隔(横スクロール量の計算にも使う) */
+    --work-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+    --works-gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
+    --works-ul-padding-inline: 100px;
+    /* ul全体の幅 = カード幅 × 枚数 + 間隔 × (枚数 - 1) + 左右padding */
+    --works-ul-w: calc(var(--work-li-w) * var(--works-count, 1) + var(--works-gap) * (var(--works-count, 1) - 1) + var(--works-ul-padding-inline) * 2);
+
+    /* 背景: 常に画面に追従させ、セクションの見えている部分を覆う */
+    .works_bg {
+        display: block;
+        position: sticky;
+        top: 0;
+        margin-bottom: -100svh;
+    }
 
     .works_inner {
         position: relative;
@@ -58,17 +74,61 @@ section.works {
         }
     }
 
+    .works_track {
+        /* 親(.section_inner)のplace-items: centerで内容幅まで広がらないように */
+        width: 100%;
+    }
+
+    /* 未対応ブラウザ: 普通の横スクロール */
+    .decoration-works_box {
+        /* .works_containerは左右余白2つ分右にずれているので、画面左端から画面幅いっぱいに広げる */
+        width: 100vw;
+        margin-left: calc(var(--side-margin) * -2);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
     .works_ul {
         width: max-content;
         height: fit-content;
         display: flex;
-        padding: 40px 100px;
-        gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
+        padding: 40px var(--works-ul-padding-inline);
+        gap: var(--works-gap);
         opacity: 1;
 
         .work_li {
-            width: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+            width: var(--work-li-w);
             max-width: 900px;
+        }
+    }
+
+    /* 対応ブラウザ: sticky + スクロール駆動アニメーション */
+    @supports (animation-timeline: view()) {
+        .works_track {
+            /* 横スクロール量(ul幅)ぶん縦方向の余白を確保 */
+            height: calc(100svh + var(--works-ul-w));
+            view-timeline: --works-track block;
+        }
+
+        .works_container {
+            position: sticky;
+            top: 0;
+        }
+
+        .decoration-works_box {
+            width: auto;
+            margin-left: 0;
+            overflow-x: visible;
+        }
+
+        .works_ul {
+            /* animationショートハンドにするとビルド時にtimelineと誤って結合されるため個別指定 */
+            animation-name: works-slide;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: --works-track;
+            /* トラックが画面に張り付いている間だけ進行 */
+            animation-range: contain 0% contain 100%;
         }
     }
 
@@ -129,6 +189,17 @@ section.works {
 }
 
 /* アニメーション */
+@keyframes works-slide {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        /* 最後のカードが左端付近に来るまで移動 */
+        translate: calc(-100% + var(--work-li-w) + 70px) 0;
+    }
+}
+
 @keyframes arrow-up {
     from {
         transform: translateY(25%);

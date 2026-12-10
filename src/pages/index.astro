@@ -19,6 +19,8 @@ import Header from "@components/Header.astro";
 ---
 
 <Layout title={pageTitle} fontTitle="true" fontWorksDeco="true">
+    <!-- 詳細ページから戻る遷移で、カード画像が読み込まれるまで最初の描画を待つ -->
+    <link slot="head" rel="expect" href="#works-cards-end" blocking="render" />
     <Header />
 
     <main slot="main">

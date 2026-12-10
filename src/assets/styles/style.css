@@ -3,6 +3,17 @@
 @import "./components/header.css" layer(components);
 @import "./components/footer.css" layer(components);
 
+/* ブラウザ標準のView Transition API(ページ間遷移) */
+@view-transition {
+    navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}
+
 @layer base {
     :root {
         /* color */
@@ -39,7 +50,8 @@
         }
 
         main {
-            overflow-x: hidden;
+            /* hiddenだとスクロールコンテナになりsticky(Works)が効かないためclip */
+            overflow-x: clip;
             section {
                 width: 100%;
                 background-color: var(--sub-color1);

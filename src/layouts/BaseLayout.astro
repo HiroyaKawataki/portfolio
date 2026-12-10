@@ -4,7 +4,6 @@ const { title, fontTitle = false, fontWorksDeco = false } = Astro.props;
 
 // Assets
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
 
 // Components
 import Header from "@components/Header.astro";
@@ -27,7 +26,50 @@ if (title) {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{siteTitle}</title>
-    <ClientRouter />
+    <slot name="head" />
+    <script is:inline>
+        // ブラウザ標準のView Transition API(クロスドキュメント)
+        // 一覧のカード画像と詳細ページのサムネイルを、遷移する作品だけ同じview-transition-nameにして繋ぐ
+        (() => {
+            const workId = (url) => {
+                if (!url) return null;
+                const match = new URL(url, location.href).pathname.match(/\/works\/([^/]+)\/?$/);
+                return match ? decodeURIComponent(match[1]) : null;
+            };
+
+            const nameWorkImage = (url, viewTransition) => {
+                const ids = [workId(url), workId(location.href)].filter(Boolean);
+                for (const id of ids) {
+                    const el = document.querySelector(`[data-vt-work="${CSS.escape(id)}"]`);
+                    if (!el) continue;
+                    el.style.viewTransitionName = `work-${CSS.escape(id)}`;
+                    viewTransition.finished.finally(() => {
+                        el.style.viewTransitionName = "";
+                    });
+                    return;
+                }
+            };
+
+            // Navigation API未対応ブラウザ用に、最後にクリックしたリンクを覚えておく
+            let lastClickedHref = null;
+            addEventListener("click", (e) => {
+                const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
+                if (link) lastClickedHref = link.href;
+            }, true);
+
+            // 旧ページ: 遷移直前
+            addEventListener("pageswap", (e) => {
+                if (!e.viewTransition) return;
+                nameWorkImage(e.activation?.entry?.url ?? lastClickedHref, e.viewTransition);
+            });
+
+            // 新ページ: 最初の描画直前
+            addEventListener("pagereveal", (e) => {
+                if (!e.viewTransition) return;
+                nameWorkImage(window.navigation?.activation?.from?.url ?? document.referrer, e.viewTransition);
+            });
+        })();
+    </script>
     <Font cssVariable="--font-main" />
     <Font cssVariable="--font-sub1" />
     <Font cssVariable="--font-sub2" />

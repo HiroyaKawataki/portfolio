@@ -277,6 +277,4 @@ const commonJs = async () => {
     });
 }
 
-document.addEventListener("astro:page-load", () => {
-    commonJs();
-});
+commonJs();
