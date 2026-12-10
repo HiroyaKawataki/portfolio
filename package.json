@@ -21,7 +21,6 @@
     "@tsparticles/interaction-particles-links": "^4.6.0",
     "@tsparticles/plugin-interactivity": "^4.6.0",
     "astro": "^7.4.12",
-    "destyle.css": "^4.0.1",
-    "gsap": "^3.15.0"
+    "destyle.css": "^4.0.1"
   }
 }

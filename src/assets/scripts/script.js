@@ -1,8 +1,3 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
 import { tsParticles } from "@tsparticles/engine";
 // 使う機能だけを読み込む
 import { loadBasic } from "@tsparticles/basic";
@@ -160,22 +155,12 @@ const commonJs = async () => {
     }
 
     // ハンバーガーメニュー
+    // メニュー内リンクの表示アニメーションはCSS(@starting-style)で実装
     const headerMenu = document.getElementById('main-menu');
     const headerMenuOpBtn = document.getElementById('main-menu_open');
 
     headerMenuOpBtn?.addEventListener("click", () => {
         headerMenu?.showModal();
-
-        // メインメニューテキストアニメーション
-        const el = document.querySelectorAll(".main-menu_child_link");
-
-        gsap.from(el, {
-            filter: "blur(10px)",
-            opacity: 0,
-            clipPath: "inset(0 100% 0 0)",
-            duration: 0.3,
-            delay: 0.1
-        });
     });
 
     // メインメニュー
@@ -197,84 +182,40 @@ const commonJs = async () => {
         });
     });
 
-    // フェードアップ
-    const fadeUp = ".fade-up";
+    // スクロールで表示されるアニメーション(1回だけ再生)
+    // 見た目と動きはCSS(.js-reveal / .is-inview)で定義
+    const revealTargets = [
+        // [セレクタ, 発火位置(画面上端から%), 読み込み時に画面内なら再生しない]
+        [".fade-up", 90, true], // フェードアップ
+        [".section_title", 90, true], // スライドイン
+        [".blur-reveal", 87, false], // テキストフェードイン
+        [".skills_meter", 88, true], // 横グラフアニメーション
+    ];
 
-    gsap.utils.toArray(fadeUp).forEach((element) => {
-        if (ScrollTrigger.isInViewport(element)) return;
-
-        gsap.from(
-            element,
-            {
-                y: 30,
-                opacity: 0,
-                duration: 0.5,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: element,
-                    start: "top 90%",
-                    toggleActions: "play none none none",
-                },
-            }
-        );
-    });
-
-    // スライドイン
-    const slideIn = ".section_title";
-
-    gsap.utils.toArray(slideIn).forEach((element) => {
-        if (ScrollTrigger.isInViewport(element)) return;
-
-        gsap.from(
-            element,
-            {
-                x: -30,
-                opacity: 0,
-                duration: 0.3,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: element,
-                    start: "top 90%",
-                    toggleActions: "play none none none",
-                },
-            }
-        );
-    });
-
-    // テキストフェードイン
-    gsap.utils.toArray(".blur-reveal").forEach((element) => {
-        gsap.from(element,
-            {
-                opacity: 0,
-                filter: "blur(10px)",
-                y: 0,
-                duration: 0.4,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: element,
-                    start: "top 87%",
-                    toggleActions: "play none none none",
-                },
+    revealTargets.forEach(([selector, startPercent, skipIfInViewport]) => {
+        // 監視範囲を「画面上方向へ十分広く ～ 発火位置」にして、
+        // 一気にスクロールして通り過ぎた要素も表示されるようにする
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-inview");
+                observer.unobserve(entry.target);
             });
-    });
+        }, { rootMargin: `100000px 0px -${100 - startPercent}% 0px` });
 
-    // 横グラフアニメーション
-    const meterBar = ".skills_meter";
+        document.querySelectorAll(selector).forEach((element) => {
+            if (skipIfInViewport && isInViewport(element)) return;
 
-    gsap.utils.toArray(meterBar).forEach((element) => {
-        if (ScrollTrigger.isInViewport(element)) return;
-
-        gsap.from(element, {
-            clipPath: "inset(0 100% 0 0)",
-            duration: 0.5,
-            ease: "power2",
-            scrollTrigger: {
-                trigger: element,
-                start: "top 88%",
-                toggleActions: "play none none none",
-            },
+            element.classList.add("js-reveal");
+            observer.observe(element);
         });
     });
+}
+
+// 要素の一部でも画面内にあるか
+const isInViewport = (element) => {
+    const rect = element.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
 }
 
 commonJs();

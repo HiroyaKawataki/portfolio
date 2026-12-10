@@ -109,6 +109,18 @@ section.works {
         }
     }
 
+    /* カード・矢印の表示切り替え(index.jsが範囲内でis-revealedを付与) */
+    .js-reveal-toggle .is-reveal {
+        opacity: 0;
+        filter: blur(10px);
+        transition: opacity 0.2s var(--ease-power2-out), filter 0.2s var(--ease-power2-out);
+    }
+
+    .js-reveal-toggle.is-revealed .is-reveal {
+        opacity: 1;
+        filter: none;
+    }
+
     /* 対応ブラウザ: sticky + スクロール駆動アニメーション */
     @supports (animation-timeline: view()) {
         .works_track {

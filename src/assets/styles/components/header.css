@@ -95,6 +95,18 @@
                     justify-content: flex-start;
                     align-items: flex-end;
                     gap: 10px;
+                    /* noneとは補間できないのでinsetで指定 */
+                    clip-path: inset(0);
+                    transition: filter 0.3s var(--ease-power1-out) 0.1s,
+                        opacity 0.3s var(--ease-power1-out) 0.1s,
+                        clip-path 0.3s var(--ease-power1-out) 0.1s;
+
+                    /* メニューを開いた時のテキストアニメーション */
+                    @starting-style {
+                        filter: blur(10px);
+                        opacity: 0;
+                        clip-path: inset(0 100% 0 0);
+                    }
                 }
 
                 .main-menu_child_main {
