@@ -88,6 +88,13 @@ section.works {
         overscroll-behavior-x: contain;
     }
 
+    /* 未対応ブラウザでは縦スクロールで動かないので矢印を隠す(カードの縦位置は保つ) */
+    @supports not (animation-timeline: view()) {
+        .works_arrow {
+            visibility: hidden;
+        }
+    }
+
     .works_ul {
         width: max-content;
         height: fit-content;
