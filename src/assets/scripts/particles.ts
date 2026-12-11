@@ -1,4 +1,4 @@
-import { tsParticles } from "@tsparticles/engine";
+import { tsParticles, type ISourceOptions } from "@tsparticles/engine";
 // 使う機能だけを読み込む
 import { loadBasic } from "@tsparticles/basic";
 import { loadInteractivityPlugin } from "@tsparticles/plugin-interactivity";
@@ -25,7 +25,7 @@ export const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: 
 // 暗い背景(一覧ページのWorksと作品ページ上部)で共通の設定
 // 色や数を変えるときはここだけ直せば両方に反映される
 const worksParticlesColor = "#f0f0f0";
-export const worksTsParticles = {
+export const worksTsParticles: ISourceOptions = {
     // 親要素(セクション)を監視対象にして、pauseOnOutsideViewportで画面外の時に停止させる
     // (既定の"window"だと監視対象がdocumentになり、画面外でも停止しない)
     "interactivity": {

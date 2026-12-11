@@ -1,6 +1,6 @@
 // ハンバーガーメニュー
 // メニュー内リンクの表示アニメーションはCSS(@starting-style)で実装
-const headerMenu = document.getElementById('main-menu');
+const headerMenu = document.querySelector<HTMLDialogElement>("#main-menu");
 const headerMenuOpBtn = document.getElementById('main-menu_open');
 
 headerMenuOpBtn?.addEventListener("click", () => {
@@ -27,14 +27,14 @@ headerMenuList.forEach((el) => {
 });
 
 // 要素の一部でも画面内にあるか
-const isInViewport = (element) => {
+const isInViewport = (element: Element) => {
     const rect = element.getBoundingClientRect();
     return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
 };
 
 // スクロールで表示されるアニメーション(1回だけ再生)
 // 見た目と動きはCSS(.js-reveal / .is-inview)で定義
-const revealTargets = [
+const revealTargets: [selector: string, startPercent: number, skipIfInViewport: boolean][] = [
     // [セレクタ, 発火位置(画面上端から%), 読み込み時に画面内なら再生しない]
     [".fade-up", 90, true], // フェードアップ
     [".section_title", 90, true], // スライドイン

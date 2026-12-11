@@ -1,4 +1,5 @@
-import { tsParticles, particlesReady, prefersReducedMotion, worksTsParticles } from "./particles.js";
+import type { Container } from "@tsparticles/engine";
+import { tsParticles, particlesReady, prefersReducedMotion, worksTsParticles } from "./particles";
 
 // ファーストビューのパーティクルの数(画面幅で決める。読み込み時に判定)
 // 428px以下: 6個 / 960px以下: 10個 / それより大きい: 14個
@@ -10,7 +11,7 @@ const firstViewParticleCount =
 // ファーストビューはsticky(画面上部に張り付き、後のセクションが上に重なる)で常に画面内にあるため、
 // tsParticlesのpauseOnOutsideViewportでは止まらない。
 // section.aboutが画面最上部に到達したら(ファーストビューが完全に隠れたら)停止し、戻ったら再開する
-const pauseWhenAboutReachesTop = (container) => {
+const pauseWhenAboutReachesTop = (container: Container | undefined) => {
     const about = document.querySelector("section.about");
     if (!container || !about) return;
 
