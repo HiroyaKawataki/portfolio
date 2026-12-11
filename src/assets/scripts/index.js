@@ -151,4 +151,37 @@ if (worksTrack && worksContainer) {
     window.addEventListener("resize", requestUpdate);
     reducedMotionQuery.addEventListener("change", requestUpdate);
     update();
+
+    // 横スクロールアニメーション中(トラックが画面に張り付いている間)は、
+    // 横方向のホイール操作(トラックパッドの左右スワイプ・Shift+ホイール)も縦スクロールに変換して受け付ける
+    // (横の動きは縦スクロール量で進むため、横の移動量をそのまま縦に足せば同じ向きに進む)
+    const LINE_HEIGHT = 16;
+    const onWheel = (event) => {
+        if (!supportsScrollTimeline || reducedMotionQuery.matches) return;
+        // 縦の動きの方が大きい時は普通の縦スクロールに任せる
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+
+        const viewportHeight = window.innerHeight;
+        const track = worksTrack.getBoundingClientRect();
+        // 張り付いている間だけ(張り付く前・後は何もしない)
+        if (track.top > 0 || track.bottom < viewportHeight) return;
+
+        // deltaModeが行単位・ページ単位の時はpxに直す
+        const unit = event.deltaMode === 1 ? LINE_HEIGHT : event.deltaMode === 2 ? viewportHeight : 1;
+        const delta = event.deltaX * unit;
+
+        // 張り付いている範囲内に収める(横スクロールで張り付きの外まで縦に動かさない)
+        const remainingForward = track.bottom - viewportHeight; // 右(先)へ進める残り
+        const remainingBackward = -track.top; // 左(前)へ戻れる残り
+        const amount = Math.max(-remainingBackward, Math.min(remainingForward, delta));
+        // 端まで来ていたらブラウザの標準動作に任せる
+        if (amount === 0) return;
+
+        event.preventDefault();
+        // html の scroll-behavior: smooth を効かせると操作に遅れるので即時に動かす
+        window.scrollBy({ top: amount, behavior: "instant" });
+    };
+
+    // preventDefaultするのでpassive: false
+    window.addEventListener("wheel", onWheel, { passive: false });
 }
