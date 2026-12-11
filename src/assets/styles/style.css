@@ -33,10 +33,10 @@
     }
 
     html {
-        /* scroll-behavior: smooth; */
-        :has(.main-menu_container[open]){
+        scroll-behavior: smooth;
+        /* :has(.main-menu_container[open]){
             overflow: hidden;
-        }
+        } */
     }
 
     body {
