@@ -17,6 +17,26 @@ const particlesReady = (async () => {
 // 視差効果を減らす設定(背景パーティクルの移動を止める)
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ファーストビューはsticky(画面上部に張り付き、後のセクションが上に重なる)で常に画面内にあるため、
+// tsParticlesのpauseOnOutsideViewportでは止まらない。
+// section.aboutが画面最上部に到達したら(ファーストビューが完全に隠れたら)停止し、戻ったら再開する
+const pauseWhenAboutReachesTop = (container) => {
+    const about = document.querySelector("section.about");
+    if (!container || !about) return;
+
+    // 監視範囲を「画面上方向へ十分広く ～ 画面の最上部」にして、
+    // aboutの上端が画面最上部より上にある間(一気にスクロールして通り過ぎた後も)を判定する
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+            container.pause();
+        } else {
+            container.play();
+        }
+    }, { rootMargin: "100000px 0px -100% 0px" });
+
+    observer.observe(about);
+};
+
 // 背景パーティクル(読み込みを待つ処理はこの関数内だけにして、他の処理を待たせない)
 const initParticles = async () => {
     const firstViewBg = document.querySelector(".first-view_bg");
@@ -29,7 +49,7 @@ const initParticles = async () => {
 
         if (firstViewBg) {
             // ファーストビュー背景
-            await tsParticles.load({
+            const firstViewParticles = await tsParticles.load({
                 id: "first-view",
                 options: {
                     "interactivity": {
@@ -88,6 +108,8 @@ const initParticles = async () => {
                     pauseOnBlur: true
                 },
             });
+
+            pauseWhenAboutReachesTop(firstViewParticles);
         }
 
         const worksParticlesColor = "#f0f0f0";
