@@ -42,7 +42,10 @@
 
     .work_top {
         position: relative;
-        background-color: initial;
+        /* パーティクルが動き出すまでの間も白文字が読めるよう、パーティクルの背景と同じ色に */
+        background-color: #424242;
+        /* 背景(z-index: -1のcanvas)をこのセクションの背景より手前に描くため */
+        isolation: isolate;
 
         .work_top_head {
             --title-sub-size: clamp(1rem, 0.9648rem + 0.1502vw, 1.1rem);

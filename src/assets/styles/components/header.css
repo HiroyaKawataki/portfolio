@@ -109,9 +109,15 @@
                     /* メニューを開いた時のテキストアニメーション */
                     @media (prefers-reduced-motion: no-preference) {
                         @starting-style {
-                            filter: blur(10px);
                             opacity: 0;
                             clip-path: inset(0 100% 0 0);
+                        }
+
+                        /* ブラーはPC表示(960px以上)のみ */
+                        @media (width >= 960px) {
+                            @starting-style {
+                                filter: blur(10px);
+                            }
                         }
                     }
                 }

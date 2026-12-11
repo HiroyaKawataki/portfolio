@@ -80,8 +80,12 @@ section.works {
     /* カードの表示切り替え(index.jsが範囲内でis-revealedを付与) */
     .js-reveal-toggle .is-reveal {
         opacity: 0;
-        filter: blur(10px);
         transition: opacity 0.2s var(--ease-power2-out), filter 0.2s var(--ease-power2-out);
+
+        /* ブラーはPC表示(960px以上)のみ。スマホ表示はopacityだけ */
+        @media (width >= 960px) {
+            filter: blur(10px);
+        }
     }
 
     .js-reveal-toggle.is-revealed .is-reveal {

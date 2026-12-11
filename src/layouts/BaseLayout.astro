@@ -27,8 +27,8 @@ if (title) {
         <style is:inline>
             @layer reset, base, components, utilities;
         </style>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+        <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.ico`} />
         <title>{siteTitle}</title>
         <slot name="head" />
         <Font cssVariable="--font-main" />

@@ -133,7 +133,11 @@
 
         &.blur-reveal {
             opacity: 0;
-            filter: blur(10px);
+
+            /* ブラーはPC表示(960px以上)のみ。スマホ表示はopacityだけ */
+            @media (width >= 960px) {
+                filter: blur(10px);
+            }
         }
 
         &.skills_meter {
