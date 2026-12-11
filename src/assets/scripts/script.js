@@ -17,8 +17,12 @@ const particlesReady = (async () => {
 // 視差効果を減らす設定(背景パーティクルの移動を止める)
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// スマホ表示(960px未満)。ファーストビューのパーティクルの数を減らす(読み込み時に判定)
-const isSmallScreen = window.matchMedia("(max-width: 959.98px)").matches;
+// ファーストビューのパーティクルの数(画面幅で決める。読み込み時に判定)
+// 428px以下: 6個 / 960px以下: 10個 / それより大きい: 14個
+const firstViewParticleCount =
+    window.matchMedia("(max-width: 428px)").matches ? 6
+    : window.matchMedia("(max-width: 960px)").matches ? 10
+    : 14;
 
 // ファーストビューはsticky(画面上部に張り付き、後のセクションが上に重なる)で常に画面内にあるため、
 // tsParticlesのpauseOnOutsideViewportでは止まらない。
@@ -70,7 +74,7 @@ const initParticles = async () => {
                     },
                     "particles": {
                         "number": {
-                            "value": isSmallScreen ? 6 : 10
+                            "value": firstViewParticleCount
                         },
                         "paint": {
                             "fill": {
