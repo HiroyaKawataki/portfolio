@@ -24,13 +24,6 @@ export default defineConfig({
         },
         {
             provider: fontProviders.google(),
-            name: 'Inter',
-            cssVariable: '--font-works-decoration',
-            weights: ["400"],
-            styles: ["italic"],
-        },
-        {
-            provider: fontProviders.google(),
             name: 'Zen Kaku Gothic Antique',
             cssVariable: '--font-sub1',
             weights: ["400"],
