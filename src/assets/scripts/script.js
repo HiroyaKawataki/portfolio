@@ -114,6 +114,11 @@ const initParticles = async () => {
 
         const worksParticlesColor = "#f0f0f0";
         const worksTsParticles = {
+            // 親要素(セクション)を監視対象にして、pauseOnOutsideViewportで画面外の時に停止させる
+            // (既定の"window"だと監視対象がdocumentになり、画面外でも停止しない)
+            "interactivity": {
+                "detectsOn": "parent"
+            },
             "particles": {
                 "number": {
                     "value": 80,
