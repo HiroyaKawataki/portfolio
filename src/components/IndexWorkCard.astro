@@ -24,7 +24,7 @@ const icons = uniqueCategories.map((cat) => categoryIcons[cat] ?? Brush);
 
 <li class="work_li">
     <article class="work_card card">
-        <a href={`${import.meta.env.BASE_URL}/works/${id}`} class="work_link">
+        <a href={`${import.meta.env.BASE_URL}/work-${id}`} class="work_link">
             <div class="work_category">
                 <p class="work_category_text">{data.category1}</p>
                 {icons.length > 0 && (
