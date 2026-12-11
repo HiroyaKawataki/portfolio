@@ -1,4 +1,4 @@
-import { tsParticles, particlesReady, worksTsParticles } from "./particles.js";
+import { tsParticles, particlesReady, worksTsParticles } from "./particles";
 
 // 作品ページ上部の背景パーティクル
 const initParticles = async () => {
