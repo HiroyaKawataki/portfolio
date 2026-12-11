@@ -17,6 +17,9 @@ const particlesReady = (async () => {
 // 視差効果を減らす設定(背景パーティクルの移動を止める)
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// スマホ表示(960px未満)。ファーストビューのパーティクルの数を減らす(読み込み時に判定)
+const isSmallScreen = window.matchMedia("(max-width: 959.98px)").matches;
+
 // ファーストビューはsticky(画面上部に張り付き、後のセクションが上に重なる)で常に画面内にあるため、
 // tsParticlesのpauseOnOutsideViewportでは止まらない。
 // section.aboutが画面最上部に到達したら(ファーストビューが完全に隠れたら)停止し、戻ったら再開する
@@ -67,7 +70,7 @@ const initParticles = async () => {
                     },
                     "particles": {
                         "number": {
-                            "value": 10
+                            "value": isSmallScreen ? 6 : 10
                         },
                         "paint": {
                             "fill": {
@@ -104,6 +107,8 @@ const initParticles = async () => {
                     fullScreen: {
                         enable: false,
                     },
+                    // 画面の解像度に合わせず等倍で描く(描き直すピクセル数を減らして軽くする。見た目の大きさは同じ)
+                    detectRetina: false,
                     pauseOnOutsideViewport: true,
                     pauseOnBlur: true
                 },
@@ -164,6 +169,8 @@ const initParticles = async () => {
             fullScreen: {
                 enable: false,
             },
+            // 画面の解像度に合わせず等倍で描く(描き直すピクセル数を減らして軽くする。見た目の大きさは同じ)
+            detectRetina: false,
             pauseOnOutsideViewport: true,
             pauseOnBlur: true
         }
