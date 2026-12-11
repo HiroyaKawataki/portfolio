@@ -20,7 +20,6 @@
         .ham-menu_icon {
             height: 85%;
             width: unset;
-            margin-right: 3px;
             aspect-ratio: 1/1;
             color: var(--black);
         }

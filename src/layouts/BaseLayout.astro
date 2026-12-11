@@ -22,17 +22,20 @@ if (title) {
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
+        <style is:inline>
+            @layer reset, base, components, utilities;
+        </style>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
         <title>{siteTitle}</title>
         <slot name="head" />
         <Font cssVariable="--font-main" />
         <Font cssVariable="--font-sub1" />
         <Font cssVariable="--font-sub2" />
-        {fontTitle&& <Font cssVariable="--font-title" />}
-        {fontWorksDeco&& <Font cssVariable="--font-works-decoration" />}
+        {fontTitle && <Font cssVariable="--font-title" />}
+        {fontWorksDeco && <Font cssVariable="--font-works-decoration" />}
     </head>
     <body id="page-top">
         <!-- <Header /> -->
