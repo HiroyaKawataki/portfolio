@@ -15,24 +15,31 @@ export default defineConfig({
             provider: fontProviders.google(),
             name: 'M PLUS 2',
             cssVariable: '--font-main',
-            weights: ["100 900"],
+            // 本文400、カテゴリ・作品ページの小見出し500、作品ページのタイトル600
+            weights: ["400 600"],
+            styles: ["normal"],
         },
         {
             provider: fontProviders.google(),
             name: 'Michroma',
             cssVariable: '--font-title',
+            // ファーストビューのタイトルのみ(400の通常体だけ)
+            styles: ["normal"],
         },
         {
             provider: fontProviders.google(),
             name: 'Zen Kaku Gothic Antique',
             cssVariable: '--font-sub1',
             weights: ["400"],
+            styles: ["normal"],
         },
         {
             provider: fontProviders.google(),
             name: 'Noto Sans JP',
             cssVariable: '--font-sub2',
-            weights: ["100 900"],
+            // Skillsのカテゴリ見出しのみ
+            weights: ["400"],
+            styles: ["normal"],
         },
     ],
 

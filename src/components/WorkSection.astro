@@ -1,0 +1,20 @@
+---
+// 作品ページの説明ブロック(見出し + 中身)。中身はslotで渡す
+import SectionTitle from "@components/SectionTitle.astro";
+
+interface Props {
+    title: string;
+    sub: string;
+    // ブロック全体に追加するclass(任意)
+    class?: string;
+    // 見出しに追加するclass(任意)
+    titleClass?: string;
+}
+
+const { title, sub, class: className, titleClass } = Astro.props;
+---
+
+<div class:list={["description_cild", className]}>
+    <SectionTitle title={title} sub={sub} class={titleClass} />
+    <slot />
+</div>

@@ -3,15 +3,13 @@ import { Image } from "astro:assets";
 
 import IndexAboutIntroduction from "@components/IndexAboutIntroduction.mdx";
 import IndexAboutProfile from "@components/IndexAboutProfile.mdx";
+import SectionTitle from "@components/SectionTitle.astro";
 import profileImg from "@assets/images/profile.png";
 ---
 
 <section class="about" id="about">
     <div class="section_inner">
-        <h2 class="section_title">
-            About
-            <p class="section_title_sub">-私について-</p>
-        </h2>
+        <SectionTitle title="About" sub="私について" />
         <div class="about_description_container">
             <article class="about_description about_introduction card fade-up">
                 <div class="about_introduction_text">
@@ -37,5 +35,4 @@ import profileImg from "@assets/images/profile.png";
             </article>
         </div>
     </div>
-    <canvas class="section_bg about_bg"></canvas>   
 </section>

@@ -6,19 +6,10 @@ const { frontmatter, id } = Astro.props;
 const pageTitle = `Work -${frontmatter.title}-`;
 
 // Assets
-import { Brush, Code, Film, SixteenthNotes, Undo2 } from "@lucide/astro";
+import { Undo2 } from "@lucide/astro";
+import CategoryIcons from "@components/CategoryIcons.astro";
+import WorkSection from "@components/WorkSection.astro";
 import { Image } from "astro:assets";
-
-const categoryIcons: Record<string, typeof Brush> = {
-    design: Brush,
-    development: Code,
-    movie: Film,
-    music: SixteenthNotes,
-};
-
-// 重複を除き、対応するアイコンコンポーネントへ変換
-const uniqueCategories = Array.from(new Set<string>(frontmatter.category2));
-const icons = uniqueCategories.map((cat) => categoryIcons[cat] ?? Brush);
 
 // Layout
 import Layout from "@layouts/BaseLayout.astro";
@@ -42,13 +33,7 @@ import "@assets/styles/work.css";
                     <p class="work_title_sub over">work details</p>
                     <h1 class="work_title">{frontmatter.title}</h1>
                     <p class="work_title_sub under">{frontmatter.category1}</p>
-                    {icons.length > 0 && (
-                        <div class="work_category_icons">
-                            {icons.map((Icon) => (
-                                <Icon class="work_category_icon" />
-                            ))}
-                        </div>
-                    )}
+                    <CategoryIcons categories={frontmatter.category2} />
                 </div>
                 <div slot="thumbnail" class="work_thumbnail_container">
                     <Image
@@ -59,19 +44,15 @@ import "@assets/styles/work.css";
                     />
                 </div>
             </div>
-            <canvas class="section_bg work_bg"></canvas>
+            <canvas aria-hidden="true" class="section_bg work_bg"></canvas>
         </section>
         <div class="work_wapper">
             <section class="work_description">
                 <div class="section_inner work_description_inner">
                     <slot />
-                    <div class="description_cild">
-                        <h2 class="section_title work_technologies">
-                            Tools
-                            <span class="section_title_sub">-使用技術-</span>
-                        </h2>
+                    <WorkSection title="Tools" sub="使用技術" titleClass="work_technologies">
                         <div class="tools-list card fade-up">
-                            <ul slot="technologies" class="blur-reveal">
+                            <ul class="blur-reveal">
                                 {frontmatter.technologies.map(
                                     (technology: string) => (
                                         <li class="tools-list_child">
@@ -81,21 +62,13 @@ import "@assets/styles/work.css";
                                 )}
                             </ul>
                         </div>
-                    </div>
-                    <div class="description_cild">
-                        <h2 class="section_title">
-                            Duration
-                            <span class="section_title_sub">-製作期間-</span>
-                        </h2>
+                    </WorkSection>
+                    <WorkSection title="Duration" sub="製作期間">
                         <div class="description_cild_text card fade-up">
                             <p class="blur-reveal">{frontmatter.duration}</p>
                         </div>
-                    </div>
-                    <div class="description_cild">
-                        <h2 class="section_title">
-                            Gallery
-                            <span class="section_title_sub">-ギャラリー-</span>
-                        </h2>
+                    </WorkSection>
+                    <WorkSection title="Gallery" sub="ギャラリー">
                         <ul class="description_cild_img_container">
                             {frontmatter.gallery.map((item: any) => (
                                 <li class="gallery-item fade-up">
@@ -109,7 +82,7 @@ import "@assets/styles/work.css";
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </WorkSection>
                 </div>
             </section>
         </div>

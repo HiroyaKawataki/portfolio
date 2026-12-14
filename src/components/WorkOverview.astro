@@ -1,11 +1,11 @@
-<div class="description_cild overview">
-    <h2 class="section_title">
-        Overview
-        <span class="section_title_sub">-概要-</span>
-    </h2>
+---
+import WorkSection from "@components/WorkSection.astro";
+---
+
+<WorkSection title="Overview" sub="概要" class="overview">
     <div class="description_cild_text card fade-up">
-        <div slot="overview" class="blur-reveal">
+        <div class="blur-reveal">
             <slot />
         </div>
     </div>
-</div>
+</WorkSection>

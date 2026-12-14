@@ -1,48 +1,20 @@
+---
+import { siteSections } from "../data/siteSections";
+---
+
 <footer class="main-footer">
     <div class="section_inner">
         <div class="footer_container">
-            <nav class="footer_menu_nav">
+            <nav class="footer_menu_nav" aria-label="フッターメニュー">
                 <ul class="footer_menu_list">
-                    <li class="footer_menu_child">
-                        <a href=`${import.meta.env.BASE_URL}/#page-top` class="footer_menu_child_link">
-                            <span class="footer_menu_child_main">
-                                Top
-                            </span>
-                            <span class="footer_menu_child_main_sub">
-                                -ページトップ-
-                            </span>
-                        </a>
-                    </li>
-                    <li class="footer_menu_child">
-                        <a href=`${import.meta.env.BASE_URL}/#about` class="footer_menu_child_link">
-                            <span class="footer_menu_child_main">
-                                about
-                            </span>
-                            <span class="footer_menu_child_main_sub">
-                                -私について-
-                            </span>
-                        </a>
-                    </li>
-                    <li class="footer_menu_child" class="footer_menu_child_link">
-                        <a href=`${import.meta.env.BASE_URL}/#skills` class="footer_menu_child_link">
-                            <span class="footer_menu_child_main">
-                                Skills
-                            </span>
-                            <span class="footer_menu_child_main_sub">
-                                -習得技術-
-                            </span>
-                        </a>
-                    </li>
-                    <li class="footer_menu_child">
-                        <a href=`${import.meta.env.BASE_URL}/#works` class="footer_menu_child_link">
-                            <span class="footer_menu_child_main">
-                                Works
-                            </span>
-                            <span class="footer_menu_child_main_sub">
-                                -作品-
-                            </span>
-                        </a>
-                    </li>
+                    {siteSections.map(({ id, main, sub }) => (
+                        <li class="footer_menu_child">
+                            <a href={`${import.meta.env.BASE_URL}/#${id}`} class="footer_menu_child_link">
+                                <span class="footer_menu_child_main">{main}</span>
+                                <span class="footer_menu_child_main_sub">-{sub}-</span>
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </nav>
             <div class="footer_Copyright">©2026 Hiroya Kawataki</div>

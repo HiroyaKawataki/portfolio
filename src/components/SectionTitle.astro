@@ -1,0 +1,17 @@
+---
+// セクションの見出し(英語の見出し + 日本語の副題)
+// 例: <SectionTitle title="About" sub="私について" /> → 「About -私について-」
+interface Props {
+    title: string;
+    sub: string;
+    // 見出しに追加するclass(任意)
+    class?: string;
+}
+
+const { title, sub, class: className } = Astro.props;
+---
+
+<h2 class:list={["section_title", className]}>
+    {title}
+    <span class="section_title_sub">-{sub}-</span>
+</h2>
