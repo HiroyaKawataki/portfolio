@@ -39,9 +39,10 @@ if (title) {
     </head>
     <body id="page-top">
         <!-- <Header /> -->
+        <!-- ヘッダー等(名前なしのslot)はTabキーの順番がフッターより先になるよう、mainより前に置く -->
+        <slot />
         <slot name="main" />
         <Footer />
         <HeaderMenu />
-        <slot />
     </body>
 </html>
