@@ -23,6 +23,8 @@ import CategoryIcons from "@components/CategoryIcons.astro";
                 alt={data.thumbnail.alt}
                 class:list={"works_img"}
                 style={`view-transition-name: works-${id}`}
+                widths={[400, 800, 1200, 1600]}
+                sizes="(max-width: 480px) 340px, (max-width: 960px) 600px, 800px"
             />
             <h3 class="works_card_title">{data.title}</h3>
         </a>

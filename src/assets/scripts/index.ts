@@ -2,9 +2,10 @@ import type { Container } from "@tsparticles/engine";
 import { tsParticles, particlesReady, prefersReducedMotion, worksTsParticles } from "./particles";
 
 // ファーストビューのパーティクルの数(画面幅で決める。読み込み時に判定)
-// 428px以下: 6個 / 960px以下: 10個 / それより大きい: 14個
+// 480px以下: 6個 / 960px以下: 10個 / それより大きい: 14個
+// (スマホの縦向きは480px以下に収める。Firefoxは端末によって画面幅を430px台と計算することがあるため、428pxより余裕を持たせる)
 const firstViewParticleCount =
-    window.matchMedia("(max-width: 428px)").matches ? 6
+    window.matchMedia("(max-width: 480px)").matches ? 6
     : window.matchMedia("(max-width: 960px)").matches ? 10
     : 14;
 
@@ -43,6 +44,8 @@ const initParticles = async () => {
             id: "first-view",
             options: {
                 "interactivity": {
+                    // タップ・クリックで増やすのはファーストビューの中だけ(既定の"window"だとページのどこを押しても増える)
+                    "detectsOn": "parent",
                     "events": {
                         "onClick": {
                             "enable": true,
@@ -57,7 +60,12 @@ const initParticles = async () => {
                 },
                 "particles": {
                     "number": {
-                        "value": firstViewParticleCount
+                        "value": firstViewParticleCount,
+                        // 押して増やせるのは最初の数の2倍まで。超えたら古いものから消す
+                        "limit": {
+                            "mode": "delete",
+                            "value": firstViewParticleCount * 2
+                        }
                     },
                     "paint": {
                         "fill": {

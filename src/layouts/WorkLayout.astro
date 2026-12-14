@@ -41,6 +41,10 @@ import "@assets/styles/work.css";
                         alt={frontmatter.thumbnail.alt}
                         class:list={"work_thumbnail"}
                         style={`view-transition-name: works-${id}`}
+                        widths={[640, 980, 1500, 1960]}
+                        sizes="(max-width: 1000px) 100vw, 980px"
+                        loading="eager"
+                        fetchpriority="high"
                     />
                 </div>
             </div>
@@ -75,6 +79,8 @@ import "@assets/styles/work.css";
                                     <Image
                                         src={item.url}
                                         alt={item.alt}
+                                        widths={[640, 1280, 1920, 2560]}
+                                        sizes="100vw"
                                         class:list={
                                             "description_cild_img fade-up"
                                         }
