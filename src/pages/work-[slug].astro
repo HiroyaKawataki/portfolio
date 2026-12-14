@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import WorkLayout from '@layouts/WorkLayout.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('work');
+  const posts = await getCollection('works');
 
   return posts.map(entry => ({
     params: { slug: entry.id }, props: { entry },

@@ -1,7 +1,7 @@
 ---
 import { Brush, Code, Film, SixteenthNotes } from "@lucide/astro";
 import SectionTitle from "@components/SectionTitle.astro";
-import SkillMeter from "@components/IndexSkillMeter.astro";
+import IndexSkillsMeter from "@components/IndexSkillsMeter.astro";
 
 // スキルの一覧。levelはメーターの割合(0〜100)
 // classNameはカテゴリごとのメーターの色(index_skills.css)に対応
@@ -67,7 +67,7 @@ const skillCategories = [
                     </h3>
                     <ul class="skills_items blur-reveal">
                         {skills.map(({ name, level }) => (
-                            <SkillMeter name={name} level={level} />
+                            <IndexSkillsMeter name={name} level={level} />
                         ))}
                     </ul>
                 </div>
