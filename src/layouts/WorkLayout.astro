@@ -6,22 +6,9 @@ const { frontmatter, id } = Astro.props;
 const pageTitle = `Work -${frontmatter.title}-`;
 
 // Assets
-import { Brush, Code, Film, SixteenthNotes, Undo2 } from "@lucide/astro";
+import { Undo2 } from "@lucide/astro";
+import CategoryIcons from "@components/CategoryIcons.astro";
 import { Image } from "astro:assets";
-
-// アイコンと名前(読み上げ・マウスを乗せた時の表示に使う)
-const categoryIcons: Record<string, { Icon: typeof Brush; label: string }> = {
-    design: { Icon: Brush, label: "デザイン" },
-    development: { Icon: Code, label: "開発" },
-    movie: { Icon: Film, label: "映像" },
-    music: { Icon: SixteenthNotes, label: "音楽" },
-};
-
-// 重複を除き、対応するアイコンコンポーネントと名前へ変換
-const uniqueCategories = Array.from(new Set<string>(frontmatter.category2));
-const icons = uniqueCategories.map(
-    (cat) => categoryIcons[cat] ?? { Icon: Brush, label: cat },
-);
 
 // Layout
 import Layout from "@layouts/BaseLayout.astro";
@@ -45,15 +32,7 @@ import "@assets/styles/work.css";
                     <p class="work_title_sub over">work details</p>
                     <h1 class="work_title">{frontmatter.title}</h1>
                     <p class="work_title_sub under">{frontmatter.category1}</p>
-                    {icons.length > 0 && (
-                        <div class="work_category_icons">
-                            {icons.map(({ Icon, label }) => (
-                                <Icon class="work_category_icon" role="img" aria-label={label}>
-                                    <title>{label}</title>
-                                </Icon>
-                            ))}
-                        </div>
-                    )}
+                    <CategoryIcons categories={frontmatter.category2} />
                 </div>
                 <div slot="thumbnail" class="work_thumbnail_container">
                     <Image
