@@ -8,6 +8,7 @@ const pageTitle = `Work -${frontmatter.title}-`;
 // Assets
 import { Undo2 } from "@lucide/astro";
 import CategoryIcons from "@components/CategoryIcons.astro";
+import WorkSection from "@components/WorkSection.astro";
 import { Image } from "astro:assets";
 
 // Layout
@@ -49,13 +50,9 @@ import "@assets/styles/work.css";
             <section class="work_description">
                 <div class="section_inner work_description_inner">
                     <slot />
-                    <div class="description_cild">
-                        <h2 class="section_title work_technologies">
-                            Tools
-                            <span class="section_title_sub">-使用技術-</span>
-                        </h2>
+                    <WorkSection title="Tools" sub="使用技術" titleClass="work_technologies">
                         <div class="tools-list card fade-up">
-                            <ul slot="technologies" class="blur-reveal">
+                            <ul class="blur-reveal">
                                 {frontmatter.technologies.map(
                                     (technology: string) => (
                                         <li class="tools-list_child">
@@ -65,21 +62,13 @@ import "@assets/styles/work.css";
                                 )}
                             </ul>
                         </div>
-                    </div>
-                    <div class="description_cild">
-                        <h2 class="section_title">
-                            Duration
-                            <span class="section_title_sub">-製作期間-</span>
-                        </h2>
+                    </WorkSection>
+                    <WorkSection title="Duration" sub="製作期間">
                         <div class="description_cild_text card fade-up">
                             <p class="blur-reveal">{frontmatter.duration}</p>
                         </div>
-                    </div>
-                    <div class="description_cild">
-                        <h2 class="section_title">
-                            Gallery
-                            <span class="section_title_sub">-ギャラリー-</span>
-                        </h2>
+                    </WorkSection>
+                    <WorkSection title="Gallery" sub="ギャラリー">
                         <ul class="description_cild_img_container">
                             {frontmatter.gallery.map((item: any) => (
                                 <li class="gallery-item fade-up">
@@ -93,7 +82,7 @@ import "@assets/styles/work.css";
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </WorkSection>
                 </div>
             </section>
         </div>

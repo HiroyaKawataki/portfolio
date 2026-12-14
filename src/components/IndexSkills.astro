@@ -1,155 +1,77 @@
 ---
 import { Brush, Code, Film, SixteenthNotes } from "@lucide/astro";
+import SectionTitle from "@components/SectionTitle.astro";
+import SkillMeter from "@components/SkillMeter.astro";
+
+// スキルの一覧。levelはメーターの割合(0〜100)
+// classNameはカテゴリごとのメーターの色(index_skills.css)に対応
+const skillCategories = [
+    {
+        className: "cat_design",
+        Icon: Brush,
+        title: "Design",
+        skills: [
+            { name: "figma", level: 80 },
+            { name: "Photoshop", level: 50 },
+            { name: "illustrator", level: 50 },
+            { name: "Affinity", level: 80 },
+        ],
+    },
+    {
+        className: "cat_development",
+        Icon: Code,
+        title: "Development",
+        skills: [
+            { name: "HTML/CSS", level: 100 },
+            { name: "Sass", level: 90 },
+            { name: "JavaScript", level: 80 },
+            { name: "GSAP", level: 60 },
+            { name: "PHP", level: 80 },
+            { name: "WordPress", level: 85 },
+            { name: "Astro", level: 60 },
+        ],
+    },
+    {
+        className: "cat_motion",
+        Icon: Film,
+        title: "Motion & Video",
+        skills: [
+            { name: "Premiere pro", level: 65 },
+            { name: "After Effects", level: 65 },
+            { name: "Davinci Resolve", level: 80 },
+            { name: "Cavalry", level: 30 },
+        ],
+    },
+    {
+        className: "cat_audio",
+        Icon: SixteenthNotes,
+        title: "Audio & Music",
+        skills: [
+            { name: "Fender Studio Pro", level: 100 },
+            { name: "Cubase", level: 60 },
+            { name: "RX", level: 90 },
+        ],
+    },
+];
 ---
 
 <section class="skills" id="skills">
     <div class="section_inner">
-        <h2 class="section_title">
-            Skills
-            <span class="section_title_sub">-習得技術-</span>
-        </h2>
+        <SectionTitle title="Skills" sub="習得技術" />
         <div class="skills_category_wapper">
-            <div class="skills_category card fade-up cat_design">
-                <h3 class="skills_category_title blur-reveal">
-                    <Brush class:list={"skills_category_icon"} />
-                    Design
-                </h3>
-                <ul class="skills_items blur-reveal">
-                    <li class="skills_item">
-                        figma
-                        <div class="skills_meter_content" role="meter" aria-label="figma習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="80%">
-                            <div class="skills_meter" style="width: 80%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Photoshop
-                        <div class="skills_meter_content" role="meter" aria-label="Photoshop習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%">
-                            <div class="skills_meter" style="width: 50%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        illustrator
-                        <div class="skills_meter_content" role="meter" aria-label="illustrator習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%">
-                            <div class="skills_meter" style="width: 50%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Affinity
-                        <div class="skills_meter_content" role="meter" aria-label="Affinity習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="80%">
-                            <div class="skills_meter" style="width: 80%;"></div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skills_category card fade-up cat_development">
-                <h3 class="skills_category_title blur-reveal">
-                    <Code class:list={"skills_category_icon"} />
-                    Development
-                </h3>
-                <ul class="skills_items blur-reveal">
-                    <li class="skills_item">
-                        HTML/CSS
-                        <div class="skills_meter_content" role="meter" aria-label="HTML/CSS習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%">
-                            <div class="skills_meter" style="width: 100%;">
-                            </div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Sass
-                        <div class="skills_meter_content" role="meter" aria-label="Sass習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-valuetext="90%">
-                            <div class="skills_meter" style="width: 90%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        JavaScript
-                        <div class="skills_meter_content" role="meter" aria-label="JavaScript習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="80%">
-                            <div class="skills_meter" style="width: 80%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        GSAP
-                        <div class="skills_meter_content" role="meter" aria-label="GSAP習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%">
-                            <div class="skills_meter" style="width: 60%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        PHP
-                        <div class="skills_meter_content" role="meter" aria-label="PHP習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="80%">
-                            <div class="skills_meter" style="width: 80%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        WordPress<div class="skills_meter_content" role="meter" aria-label="WordPress習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-valuetext="85%">
-                            <div class="skills_meter" style="width: 85%;">
-                            </div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Astro<div class="skills_meter_content" role="meter" aria-label="Astro習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%">
-                            <div class="skills_meter" style="width: 60%;"></div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skills_category card fade-up cat_motion">
-                <h3 class="skills_category_title blur-reveal">
-                    <Film class:list={"skills_category_icon"} />
-                    Motion & Video
-                </h3>
-                <ul class="skills_items blur-reveal">
-                    <li class="skills_item">
-                        Premiere pro
-                        <div class="skills_meter_content" role="meter" aria-label="Premiere pro習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-valuetext="65%">
-                            <div class="skills_meter" style="width: 65%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        After Effects
-                        <div class="skills_meter_content" role="meter" aria-label="After Effects習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-valuetext="65%">
-                            <div class="skills_meter" style="width: 65%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Davinci Resolve
-                        <div class="skills_meter_content" role="meter" aria-label="Davinci Resolve習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="80%">
-                            <div class="skills_meter" style="width: 80%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Cavalry
-                        <div class="skills_meter_content" role="meter" aria-label="Cavalry習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30%">
-                            <div class="skills_meter" style="width: 30%;"></div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="skills_category card fade-up cat_audio">
-                <h3 class="skills_category_title blur-reveal">
-                    <SixteenthNotes class:list={"skills_category_icon"} />
-                    Audio & Music
-                </h3>
-                <ul class="skills_items blur-reveal">
-                    <li class="skills_item">
-                        Fender Studio Pro
-                        <div class="skills_meter_content" role="meter" aria-label="Fender Studio Pro習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%">
-                            <div class="skills_meter" style="width: 100%;">
-                            </div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        Cubase
-                        <div class="skills_meter_content" role="meter" aria-label="Cubase習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%">
-                            <div class="skills_meter" style="width: 60%;"></div>
-                        </div>
-                    </li>
-                    <li class="skills_item">
-                        RX
-                        <div class="skills_meter_content" role="meter" aria-label="RX習得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-valuetext="90%">
-                            <div class="skills_meter" style="width: 90%;"></div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+            {skillCategories.map(({ className, Icon, title, skills }) => (
+                <div class:list={["skills_category card fade-up", className]}>
+                    <h3 class="skills_category_title blur-reveal">
+                        <Icon class:list={"skills_category_icon"} />
+                        {title}
+                    </h3>
+                    <ul class="skills_items blur-reveal">
+                        {skills.map(({ name, level }) => (
+                            <SkillMeter name={name} level={level} />
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </div>
     </div>
 </section>

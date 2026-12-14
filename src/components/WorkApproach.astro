@@ -1,11 +1,11 @@
-<div class="description_cild approach">
-    <h2 class="section_title">
-        Approach
-        <span class="section_title_sub">-考慮した点-</span>
-    </h2>
+---
+import WorkSection from "@components/WorkSection.astro";
+---
+
+<WorkSection title="Approach" sub="考慮した点" class="approach">
     <div class="description_cild_text card fade-up">
-        <div slot="approach" class="blur-reveal">
+        <div class="blur-reveal">
             <slot />
         </div>
     </div>
-</div>
+</WorkSection>
