@@ -38,7 +38,7 @@ if (title) {
         {fontTitle && <Font cssVariable="--font-title" preload={[{ subset: "latin", style: "normal" }]} />}
     </head>
     <body id="page-top">
-        <Header />
+        <Header type="open" />
         <!-- ヘッダー等(名前なしのslot)はTabキーの順番がフッターより先になるよう、mainより前に置く -->
         <slot />
         <slot name="main" />

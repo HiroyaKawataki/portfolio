@@ -1,3 +1,4 @@
+/* 右上のメニューボタン(Header.astro)。開くボタンとメニュー内の閉じるボタンで共通 */
 .main-header {
     position: fixed;
     top: var(--header-icon-margin);
@@ -7,7 +8,7 @@
     align-items: center;
     z-index: 9999;
 
-    .ham-menu_container {
+    .main-header_btn {
         height: 100%;
         aspect-ratio: 1 / 1;
         margin-right: var(--header-icon-margin);
@@ -17,7 +18,12 @@
         display: grid;
         place-items: center;
 
-        .ham-menu_icon {
+        /* 閉じるボタン(☓)は背景なし */
+        &.is-close {
+            background-color: transparent;
+        }
+
+        .main-header_icon {
             height: 85%;
             width: unset;
             aspect-ratio: 1/1;
@@ -40,24 +46,6 @@
         justify-items: center;
         align-items: start;
         overscroll-behavior: contain;
-    }
-
-    .main-menu_header {
-        height: var(--header-size);
-        width: fit-content;
-        position: absolute;
-        top: 0;
-        right: 0;
-
-        .main-menu_colse_container {
-            height: 100%;
-
-            .main-menu_close {
-                height: 85%;
-                width: unset;
-                margin-right: 3px;
-            }
-        }
     }
 
     &.is-animation {

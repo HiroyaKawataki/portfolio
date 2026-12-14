@@ -1,9 +1,19 @@
 ---
-import { Menu } from "@lucide/astro";
+// 右上のメニューボタンを置くheader
+// ページ上の「開く」(ハンバーガー)と、メニュー内の「閉じる」(☓)で共通にして、位置と大きさを揃える
+import { Menu, X } from "@lucide/astro";
+
+interface Props {
+    // "open": ハンバーガーアイコン(メニューを開く) / "close": ☓アイコン(メニューを閉じる、背景は透明)
+    type?: "open" | "close";
+}
+
+const { type = "open" } = Astro.props;
+const Icon = type === "open" ? Menu : X;
 ---
 
 <header class="main-header">
-    <button type="button" id="main-menu_open" class="ham-menu_container">
-        <Menu stroke-width={1} class:list={"ham-menu_icon"} />
+    <button type="button" id={`main-menu_${type}`} class:list={["main-header_btn", { "is-close": type === "close" }]}>
+        <Icon stroke-width={1} class:list={"main-header_icon"} />
     </button>
 </header>
