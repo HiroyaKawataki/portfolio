@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
-    item: CollectionEntry<"work">;
+    item: CollectionEntry<"works">;
 }
 
 const { data, id } = Astro.props.item;
@@ -11,20 +11,20 @@ import { Image } from "astro:assets";
 import CategoryIcons from "@components/CategoryIcons.astro";
 ---
 
-<li class="work_li">
-    <article class="work_card card">
-        <a href={`${import.meta.env.BASE_URL}/work-${id}`} class="work_link">
-            <div class="work_category">
-                <p class="work_category_text">{data.category1}</p>
+<li class="works_li">
+    <article class="works_card card">
+        <a href={`${import.meta.env.BASE_URL}/work-${id}`} class="works_link">
+            <div class="works_category">
+                <p class="works_category_text">{data.category1}</p>
                 <CategoryIcons categories={data.category2} />
             </div>
             <Image
                 src={data.thumbnail.url}
                 alt={data.thumbnail.alt}
-                class:list={"work_img"}
-                style={`view-transition-name: work-${id}`}
+                class:list={"works_img"}
+                style={`view-transition-name: works-${id}`}
             />
-            <h3 class="work_title">{data.title}</h3>
+            <h3 class="works_card_title">{data.title}</h3>
         </a>
     </article>
 </li>

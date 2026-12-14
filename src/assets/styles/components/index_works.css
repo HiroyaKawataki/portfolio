@@ -5,11 +5,11 @@ section.works {
     overflow: clip;
     
     /* カード幅・間隔(横スクロール量の計算にも使う) */
-    --work-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+    --works-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
     --works-gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
     --works-ul-padding-inline: 100px;
     /* ul全体の幅 = カード幅 × 枚数 + 間隔 × (枚数 - 1) + 左右padding */
-    --works-ul-w: calc(var(--work-li-w) * var(--works-count, 1) + var(--works-gap) * (var(--works-count, 1) - 1) + var(--works-ul-padding-inline) * 2);
+    --works-ul-w: calc(var(--works-li-w) * var(--works-count, 1) + var(--works-gap) * (var(--works-count, 1) - 1) + var(--works-ul-padding-inline) * 2);
 
     /* 背景: 常に画面に追従させ、セクションの見えている部分を覆う
        高さ(IndexWorks.astroのstyle属性)とmargin-bottomは同じ単位にして、場所を取らないようにする
@@ -71,8 +71,8 @@ section.works {
         gap: var(--works-gap);
         opacity: 1;
 
-        .work_li {
-            width: var(--work-li-w);
+        .works_li {
+            width: var(--works-li-w);
             max-width: 900px;
         }
     }
@@ -135,7 +135,7 @@ section.works {
     }
     }
 
-    .work_card {
+    .works_card {
         width: 100%;
         display: grid;
         place-items: center;
@@ -143,20 +143,20 @@ section.works {
         background-color: color-mix(in srgb, var(--white) 80%, transparent);
         border-radius: initial;
 
-        .work_link {
+        .works_link {
             width: 100%;
             padding-inline: 15px;
             display: grid;
             grid-template-rows: auto 1fr auto;
             gap: 10px;
 
-            .work_category {
+            .works_category {
                 width: 100%;
                 display: flex;
                 align-items: center;
                 gap: 6px;
 
-                .work_category_text {
+                .works_category_text {
                     width: fit-content;
                     padding: clamp(5px, 4.2958px + 0.1878vw, 7px) clamp(7px, 5.5915px + 0.3756vw, 11px);
                     font-size: clamp(0.6rem, 0.4592rem + 0.6009vw, 1rem);
@@ -178,12 +178,12 @@ section.works {
                 }
             }
 
-            .work_img {
+            .works_img {
                 width: 100%;
                 height: auto;
             }
 
-            .work_title {
+            .works_card_title {
                 font-family: var(--font-sub1);
                 font-size: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
             }
@@ -199,7 +199,7 @@ section.works {
 
     to {
         /* 最後のカードが左端付近に来るまで移動 */
-        translate: calc(-100% + var(--work-li-w) + 70px) 0;
+        translate: calc(-100% + var(--works-li-w) + 70px) 0;
     }
 }
 
