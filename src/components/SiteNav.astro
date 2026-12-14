@@ -1,0 +1,32 @@
+---
+// トップページの各セクションへのリンク(ヘッダーメニューとフッターで共通)
+// セクションを増やす・名前を変える時はここだけ直せば両方に反映される
+interface Props {
+    // 読み上げ用のナビゲーションの名前
+    label: string;
+    // classの頭に付ける名前(ヘッダーメニューは"main-menu"、フッターは"footer_menu")
+    classPrefix: string;
+}
+
+const { label, classPrefix } = Astro.props;
+
+const sections = [
+    { id: "page-top", main: "Top", sub: "ページトップ" },
+    { id: "about", main: "about", sub: "私について" },
+    { id: "skills", main: "Skills", sub: "習得技術" },
+    { id: "works", main: "Works", sub: "作品" },
+];
+---
+
+<nav class={`${classPrefix}_nav`} aria-label={label}>
+    <ul class={`${classPrefix}_list`}>
+        {sections.map(({ id, main, sub }) => (
+            <li class={`${classPrefix}_child`}>
+                <a href={`${import.meta.env.BASE_URL}/#${id}`} class={`${classPrefix}_child_link`} data-no-transition>
+                    <span class={`${classPrefix}_child_main`}>{main}</span>
+                    <span class={`${classPrefix}_child_sub`}>-{sub}-</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+</nav>
