@@ -8,7 +8,14 @@ section.first-view {
     place-items: center;
     overflow-x: hidden;
 
+    /* タップを受け取る範囲(canvasの親)をファーストビュー全体に広げる */
+    .section_inner {
+        height: 100%;
+    }
+
     .site-title {
+        /* タイトルの上を押しても、パーティクルが押した位置に出るように(タップは後ろの.section_innerが受け取る) */
+        pointer-events: none;
         color: var(--black);
         font-family: var(--font-title);
         font-size: 2.8rem;
@@ -21,4 +28,10 @@ section.first-view {
             font-size: 2.0rem;
         }
     }
+}
+
+/* ファーストビュー(z-index: -1)がmainの後ろに隠れてタップが届かないため、
+   mainの中で重なりを完結させる。見た目の重なり順は変わらない */
+main:has(> .first-view) {
+    isolation: isolate;
 }
