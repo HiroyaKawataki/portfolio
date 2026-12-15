@@ -31,7 +31,8 @@ if (title) {
         <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.ico`} />
         <title>{siteTitle}</title>
         <slot name="head" />
-        <Font cssVariable="--font-main" />
+        <!-- 本文のフォント。英数字(latin)のファイルを先読みして、最初の表示に間に合わせる -->
+        <Font cssVariable="--font-main" preload={[{ subset: "latin", style: "normal" }]} />
         <Font cssVariable="--font-sub1" />
         <Font cssVariable="--font-sub2" />
         <!-- ファーストビューのタイトル用。英字・通常体だけなのでlatinの通常体ファイルを先読みして、最初の描画に間に合わせる -->
