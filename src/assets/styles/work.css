@@ -116,6 +116,35 @@
             overflow: hidden;
         }
 
+        /* トップページのWorksセクションへ戻るボタン(ページの一番下)
+           作品ページ上部と同じ濃いグレーの横長ボタン */
+        .work_back-link {
+            margin-top: 20px;
+            padding: 18px 20px;
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border-radius: 10px;
+            background-color: #424242;
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+
+            .work_back-link_icon {
+                height: 1.4em;
+                width: unset;
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    background-color: var(--black);
+                }
+            }
+        }
+
         .description_cild {
             width: 100%;
             display: grid;

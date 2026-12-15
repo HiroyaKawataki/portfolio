@@ -43,6 +43,17 @@ section.works {
         color: var(--white);
     }
 
+    /* 作品一覧の上下の矢印: 縦スクロールで動くことを示す
+       普通の横スクロールの時は向きが合わないので隠す(下の@supports内で表示) */
+    .works_scroll-arrow {
+        display: none;
+        flex: none;
+        align-self: center;
+        height: clamp(1.8rem, 1.5183rem + 1.2019vw, 2.6rem);
+        width: unset;
+        color: var(--white);
+    }
+
     .works_track {
         /* 親(.section_inner)のplace-items: centerで内容幅まで広がらないように */
         width: 100%;
@@ -114,6 +125,19 @@ section.works {
         .works_container {
             position: sticky;
             top: 0;
+        }
+
+        .works_scroll-arrow {
+            display: block;
+            animation: works-arrow-nudge 1.6s var(--ease-power1-out) infinite;
+        }
+
+        .works_scroll-arrow-up {
+            --nudge: -6px;
+        }
+
+        .works_scroll-arrow-down {
+            --nudge: 6px;
         }
 
         .decoration-works_box {
@@ -203,3 +227,13 @@ section.works {
     }
 }
 
+/* 作品一覧の上下の矢印: それぞれの向きへ軽く動く */
+@keyframes works-arrow-nudge {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 var(--nudge);
+    }
+}
