@@ -1,6 +1,6 @@
 .main-footer {
     color: var(--white);
-    background-color: rgb(46, 46, 46);
+    background-color: var(--sub-color3);
     padding-block: 50px 20px;
 
     .section_inner {
