@@ -5,17 +5,22 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 未完了・決まっていること
 
-- PR #6(`claude/work`)に、戻るボタン、Works の矢印、M PLUS 2 の先読み、`CLAUDE.md`、この `WORKLOG.md` をまとめて入れた。マージは持ち主が行う。マージ後は最新の `main` を `claude/work` に取り込んでから次の作業をする
-- `claude/claude-md` ブランチの内容は PR #6 に取り込んだので、PR #6 のマージ後は消してよい
+- PR #6 はマージ済み。今は `claude/work` で Works の矢印をカードに寄せる変更の PR(PR #7)を出している。マージは持ち主が行う。マージ後は最新の `main` を `claude/work` に取り込んでから次の作業をする
+- `claude/claude-md` ブランチは PR #6 のマージで不要になったので消してよい
 - 古いブランチ: `main` と `claude/work` 以外は消す。消すのは持ち主が GitHub で行う(Claude からの削除は GitHub への接続で拒否された)。`main` に入っていない変更がある 3 本(`ccr-89f45bb6-1rcsz8`、`ccr-6d553d22-d8pqgj`、`claude/cool-cray-djyrm3`)も、内容は別のブランチで実装済みなので消してよい
 - OGP は持ち主があとでアイコンと一緒に追加する
 - ヘッダーのボタンは今後変えるので、アクセシビリティの手直し(ハンバーガーボタンの名前など)はまだしていない
 - 作品の `portfolio copy` 〜 `portfolio copy 4` は仮のデータ
-- ブラウザで未確認: PR #4 のモバイル Firefox でのパーティクル数、PR #5 のタップで増える動き、PR #6 の戻るボタンと Works の矢印の見た目(背の低い画面で矢印とカードが近づきすぎないか)
+- ブラウザで未確認: PR #4 のモバイル Firefox でのパーティクル数、PR #5 のタップで増える動き、PR #6 の戻るボタン、PR #7 で寄せた Works の矢印の位置(背の低い画面で矢印とカードが詰まりすぎないか)
 
 ## 2026-12-15
 
-### PR #6 作品ページの戻るボタン、Works の矢印、M PLUS 2 の先読み(`claude/work`)
+### PR #7 Works の上下の矢印を作品カードのすぐ近くに寄せる(`claude/work`)
+- 持ち主の `main` の更新(711730d、文章と戻るボタンの修正)を先に `claude/work` に取り込んだ
+- `index_works.css`(横に動くアニメーションが有効な時だけ): `.decoration-works_box` を `flex: none` にしてカードの高さにし、上の矢印に `margin-top: auto`、下の矢印に `margin-bottom: auto`。上の矢印・カード・下の矢印をひとまとまりにして、タイトルの下の残りの高さの中央に置いた
+- 矢印とカードの間には、まだ `.works_ul` の上下の余白(40px)が残っている。もっと寄せるならここを減らす
+
+### PR #6 作品ページの戻るボタン、Works の矢印、M PLUS 2 の先読み(マージ済み)
 - `WorkLayout.astro` / `work.css`: 作品ページの一番下(フッターの上)に「Worksへ戻る」ボタン。濃いグレー(`#424242`)の横長ボタンで、Lucide の `Undo2` 付き。リンク先は `/#works`。白いピル型・見出し風リンクの案もあったが、持ち主が濃いグレーを選んだ
 - `IndexWorks.astro` / `index_works.css`: 作品一覧の上に `ChevronUp`、下に `ChevronDown`(`aria-hidden`)。縦スクロールで横に動くアニメーションが有効な時だけ表示し、それぞれの向きへ 6px 揺れる。普通の横スクロールになる時(未対応ブラウザ、動きを減らす設定)は向きが合わないので隠す。持ち主の指定で上下の矢印にした
 - `BaseLayout.astro`: M PLUS 2 の latin のファイルを `preload`。日本語のファイルは Google Fonts の CSS で目印のコメントがなく、そのまま全部読み込まれる(必要な文字の分だけ)。日本語は先読みしない
