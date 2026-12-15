@@ -132,15 +132,20 @@ section.works {
             animation: works-arrow-nudge 1.6s var(--ease-power1-out) infinite;
         }
 
+        /* 上の矢印・カード・下の矢印をひとまとまりにして、タイトルの下の残りの高さの中央に置く */
         .works_scroll-arrow-up {
             --nudge: -6px;
+            margin-top: auto;
         }
 
         .works_scroll-arrow-down {
             --nudge: 6px;
+            margin-bottom: auto;
         }
 
         .decoration-works_box {
+            /* 伸ばさずにカードの高さにして、上下の矢印をカードのすぐ近くに置く */
+            flex: none;
             width: auto;
             /* カードの開始位置を左右余白1つ分右に */
             margin-left: var(--side-margin);
