@@ -6,7 +6,7 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 ## 未完了・決まっていること
 
 - `CLAUDE.md` と この `WORKLOG.md` は `claude/claude-md` ブランチにある。PR は持ち主の指示待ち
-- 古いブランチ: マージ済みの 7 本は持ち主が GitHub で削除する(Claude からの削除は GitHub への接続で拒否された)。`main` に入っていない変更がある 3 本(`ccr-89f45bb6-1rcsz8`、`ccr-6d553d22-d8pqgj`、`claude/cool-cray-djyrm3`)は、消すかどうか持ち主の返事待ち
+- 古いブランチ: `main` と `claude/claude-md` 以外は消す。消すのは持ち主が GitHub で行う(Claude からの削除は GitHub への接続で拒否された)。`main` に入っていない変更がある 3 本(`ccr-89f45bb6-1rcsz8`、`ccr-6d553d22-d8pqgj`、`claude/cool-cray-djyrm3`)も、内容は別のブランチで実装済みなので消してよい
 - OGP は持ち主があとでアイコンと一緒に追加する
 - ヘッダーのボタンは今後変えるので、アクセシビリティの手直し(ハンバーガーボタンの名前など)はまだしていない
 - 作品の `portfolio copy` 〜 `portfolio copy 4` は仮のデータ
