@@ -5,16 +5,23 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 未完了・決まっていること
 
-- `CLAUDE.md` と この `WORKLOG.md` は `claude/claude-md` ブランチにある。PR は持ち主の指示待ち
-- 古いブランチ: `main` と `claude/claude-md` 以外は消す。消すのは持ち主が GitHub で行う(Claude からの削除は GitHub への接続で拒否された)。`main` に入っていない変更がある 3 本(`ccr-89f45bb6-1rcsz8`、`ccr-6d553d22-d8pqgj`、`claude/cool-cray-djyrm3`)も、内容は別のブランチで実装済みなので消してよい
+- PR #6(`claude/work`)に、戻るボタン、Works の矢印、M PLUS 2 の先読み、`CLAUDE.md`、この `WORKLOG.md` をまとめて入れた。マージは持ち主が行う。マージ後は最新の `main` を `claude/work` に取り込んでから次の作業をする
+- `claude/claude-md` ブランチの内容は PR #6 に取り込んだので、PR #6 のマージ後は消してよい
+- 古いブランチ: `main` と `claude/work` 以外は消す。消すのは持ち主が GitHub で行う(Claude からの削除は GitHub への接続で拒否された)。`main` に入っていない変更がある 3 本(`ccr-89f45bb6-1rcsz8`、`ccr-6d553d22-d8pqgj`、`claude/cool-cray-djyrm3`)も、内容は別のブランチで実装済みなので消してよい
 - OGP は持ち主があとでアイコンと一緒に追加する
 - ヘッダーのボタンは今後変えるので、アクセシビリティの手直し(ハンバーガーボタンの名前など)はまだしていない
 - 作品の `portfolio copy` 〜 `portfolio copy 4` は仮のデータ
-- ブラウザで未確認: PR #4 のモバイル Firefox でのパーティクル数、PR #5 のタップで増える動き
+- ブラウザで未確認: PR #4 のモバイル Firefox でのパーティクル数、PR #5 のタップで増える動き、PR #6 の戻るボタンと Works の矢印の見た目(背の低い画面で矢印とカードが近づきすぎないか)
 
 ## 2026-12-15
 
-### CLAUDE.md と作業記録を作成(`claude/claude-md`、PR 未作成)
+### PR #6 作品ページの戻るボタン、Works の矢印、M PLUS 2 の先読み(`claude/work`)
+- `WorkLayout.astro` / `work.css`: 作品ページの一番下(フッターの上)に「Worksへ戻る」ボタン。濃いグレー(`#424242`)の横長ボタンで、Lucide の `Undo2` 付き。リンク先は `/#works`。白いピル型・見出し風リンクの案もあったが、持ち主が濃いグレーを選んだ
+- `IndexWorks.astro` / `index_works.css`: 作品一覧の上に `ChevronUp`、下に `ChevronDown`(`aria-hidden`)。縦スクロールで横に動くアニメーションが有効な時だけ表示し、それぞれの向きへ 6px 揺れる。普通の横スクロールになる時(未対応ブラウザ、動きを減らす設定)は向きが合わないので隠す。持ち主の指定で上下の矢印にした
+- `BaseLayout.astro`: M PLUS 2 の latin のファイルを `preload`。日本語のファイルは Google Fonts の CSS で目印のコメントがなく、そのまま全部読み込まれる(必要な文字の分だけ)。日本語は先読みしない
+- 注意: 最初「日本語は読み込まれていない」と推測して伝えたが誤りだった。フォントの話は Google Fonts の実際の CSS を見てから判断する
+
+### CLAUDE.md と作業記録を作成(PR #6 に取り込み)
 - `CLAUDE.md`: コマンド、公開の流れ、フォルダ構成、名前の決まり、共通の部品、CSS のレイヤー、作業の決まり(作業ブランチは `claude/work` の 1 本など)。`AGENTS.md` を読み込む
 - `WORKLOG.md`(このファイル)を追加
 
