@@ -89,6 +89,11 @@ import "@assets/styles/work.css";
                             ))}
                         </ul>
                     </WorkSection>
+                    <!-- ページの一番下(フッターの上)に置く、トップページのWorksセクションへ戻るボタン -->
+                    <a href={`${import.meta.env.BASE_URL}/#works`} class="work_back-link fade-up">
+                        <Undo2 class:list={"work_back-link_icon"} aria-hidden="true" />
+                        <span class="work_back-link_text">Worksへ戻る</span>
+                    </a>
                 </div>
             </section>
         </div>

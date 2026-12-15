@@ -116,6 +116,32 @@
             overflow: hidden;
         }
 
+        /* トップページのWorksセクションへ戻るボタン(ページの一番下) */
+        .work_back-link {
+            margin-top: 20px;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 999px;
+            background-color: var(--white);
+            color: var(--black);
+            font-size: 1.1rem;
+            transition: background-color 0.3s, color 0.3s;
+
+            .work_back-link_icon {
+                height: 1.4em;
+                width: unset;
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    background-color: var(--black);
+                    color: var(--white);
+                }
+            }
+        }
+
         .description_cild {
             width: 100%;
             display: grid;
