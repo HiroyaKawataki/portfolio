@@ -5,7 +5,32 @@ section.works {
     overflow: clip;
     
     /* カード幅・間隔(横スクロール量の計算にも使う) */
-    --works-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+    --works-li-w-base: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+
+    /* カードの中の大きさ(下の、カードの高さを抑える計算にも使う) */
+    --works-card-padding: clamp(15px, 9.7183px + 1.4085vw, 30px);
+    --works-category-font: clamp(0.6rem, 0.4592rem + 0.6009vw, 1rem);
+    --works-category-padding-y: clamp(5px, 4.2958px + 0.1878vw, 7px);
+    --works-icon-h: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
+    --works-card-title-font: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
+
+    --works-li-w: var(--works-li-w-base);
+
+    /* スマホ横向き: カードの高さを最大60svhにする
+       カードに直接max-heightを付けると画像の比率や横に動く量がずれるので、幅の側で抑える */
+    @media (orientation: landscape) and (height <= 500px) {
+        --works-card-max-h: 60svh;
+        /* カードの画像以外の高さ = 上下の余白 + カテゴリの行 + タイトルの行 + 間隔2つ(10px)。文字の行の高さは1.5で見積もり */
+        --works-card-other-h: calc(var(--works-card-padding) * 2 + max(var(--works-icon-h), var(--works-category-font) * 1.5 + var(--works-category-padding-y) * 2) + var(--works-card-title-font) * 1.5 + 10px * 2);
+        /* 残りの高さに収まる画像(16:9)の幅に、カードの左右の余白と.works_linkの左右の余白(15px)を足す。元の幅より大きくはしない */
+        --works-li-w: min(var(--works-li-w-base), (var(--works-card-max-h) - var(--works-card-other-h)) * 16 / 9 + var(--works-card-padding) * 2 + 15px * 2);
+
+        /* 計算に合わせて、画像は16:9に揃える(違う比率の画像は中央で切り抜く) */
+        .works_img {
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+    }
     --works-gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
     --works-ul-padding-inline: 100px;
     /* ul全体の幅 = カード幅 × 枚数 + 間隔 × (枚数 - 1) + 左右padding */
@@ -194,7 +219,7 @@ section.works {
         width: 100%;
         display: grid;
         place-items: center;
-        padding: clamp(15px, 9.7183px + 1.4085vw, 30px);
+        padding: var(--works-card-padding);
         background-color: color-mix(in srgb, var(--white) 80%, transparent);
         border-radius: initial;
 
@@ -213,8 +238,8 @@ section.works {
 
                 .works_category_text {
                     width: fit-content;
-                    padding: clamp(5px, 4.2958px + 0.1878vw, 7px) clamp(7px, 5.5915px + 0.3756vw, 11px);
-                    font-size: clamp(0.6rem, 0.4592rem + 0.6009vw, 1rem);
+                    padding: var(--works-category-padding-y) clamp(7px, 5.5915px + 0.3756vw, 11px);
+                    font-size: var(--works-category-font);
                     font-weight: 500;
                     background-color: rgb(253, 238, 104);
                     border-radius: 8px;
@@ -227,7 +252,7 @@ section.works {
                     gap: var(--gap);
 
                     .work_category_icon {
-                        height: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
+                        height: var(--works-icon-h);
                         width: unset;
                     }
                 }
@@ -240,7 +265,7 @@ section.works {
 
             .works_card_title {
                 font-family: var(--font-sub1);
-                font-size: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
+                font-size: var(--works-card-title-font);
             }
         }
     }
