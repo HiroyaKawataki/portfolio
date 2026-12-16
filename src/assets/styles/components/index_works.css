@@ -152,9 +152,19 @@ section.works {
             top: 0;
         }
 
+        /* 矢印は、Worksが画面に固定されて横に動いている間だけ表示する
+           1つ目: 時間で上下に揺れる。2つ目: カードと同じスクロール連動で、動いている間だけ不透明にする
+           (animationショートハンドだとtimelineが消えるため個別指定) */
         .works_scroll-arrow {
             display: block;
-            animation: works-arrow-nudge 1.6s var(--ease-power1-out) infinite;
+            opacity: 0;
+            animation-name: works-arrow-nudge, works-arrow-show;
+            animation-duration: 1.6s, auto;
+            animation-timing-function: var(--ease-power1-out), linear;
+            animation-iteration-count: infinite, 1;
+            animation-fill-mode: none, none;
+            animation-timeline: auto, --works-track;
+            animation-range: normal, contain 0% contain 100%;
         }
 
         /* 上の矢印・カード・下の矢印をひとまとまりにして、タイトルの下の残りの高さの中央に置く */
@@ -210,6 +220,11 @@ section.works {
             .works_ul {
                 /* 見出しが画面の外に出て、カードが固定されてから横に動き出す */
                 animation-range: contain var(--works-title-h) contain 100%;
+            }
+
+            .works_scroll-arrow {
+                /* 矢印もカードが横に動き出してから表示する */
+                animation-range: normal, contain var(--works-title-h) contain 100%;
             }
         }
     }
@@ -280,6 +295,17 @@ section.works {
     to {
         /* 最後のカードが左端付近に来るまで移動 */
         translate: calc(-100% + var(--works-li-w) + 70px) 0;
+    }
+}
+
+/* 作品一覧の上下の矢印: 横に動いている間だけ表示(始まりと終わりは少しずつ出し入れする) */
+@keyframes works-arrow-show {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    3%, 97% {
+        opacity: 1;
     }
 }
 
