@@ -45,13 +45,14 @@
         overflow-x: hidden;
         color: var(--black);
 
-        :has(.main-menu_container[open]){
+        :has(.main-menu_container[open]) {
             overflow: hidden;
         }
 
         main {
             /* hiddenだとスクロールコンテナになりsticky(Works)が効かないためclip */
             overflow-x: clip;
+
             section {
                 width: 100%;
                 background-color: var(--sub-color1);
@@ -84,10 +85,13 @@
             font-size: 2.5rem;
             font-weight: 400;
             text-align: center;
+            line-height: 0.7;
+
 
             .section_title_sub {
                 font-size: 1rem;
                 white-space: nowrap;
+                line-height: 1;
             }
         }
     }
@@ -136,7 +140,7 @@
             opacity: 0;
 
             /* ブラーはPC表示(960px以上)のみ。スマホ表示はopacityだけ */
-            @media (width >= 960px) {
+            @media (width >=960px) {
                 filter: blur(10px);
             }
         }
