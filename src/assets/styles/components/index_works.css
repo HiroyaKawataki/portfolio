@@ -161,6 +161,32 @@ section.works {
             /* トラックが画面に張り付いている間だけ進行 */
             animation-range: contain 0% contain 100%;
         }
+
+        /* スマホ横向き: 画面の高さが低いので、見出しは普通に上へ流して画面の外に出し、
+           見出しより下(矢印とカード)だけを画面に固定する */
+        @media (orientation: landscape) and (height <= 500px) {
+            /* 見出しの高さ(上下の余白 + 文字の分)。固定する位置と横に動き出す位置をこの分ずらす */
+            --works-title-h: calc(var(--vertical-margin) * 2 + 2.5rem);
+
+            .works_title {
+                height: var(--works-title-h);
+            }
+
+            .works_track {
+                height: calc(100svh + var(--works-title-h) + var(--works-ul-w));
+            }
+
+            .works_container {
+                /* 見出しの高さの分だけ上にはみ出した位置で固定し、残りの高さを画面いっぱいにする */
+                top: calc(var(--works-title-h) * -1);
+                height: calc(100svh + var(--works-title-h));
+            }
+
+            .works_ul {
+                /* 見出しが画面の外に出て、カードが固定されてから横に動き出す */
+                animation-range: contain var(--works-title-h) contain 100%;
+            }
+        }
     }
     }
 
