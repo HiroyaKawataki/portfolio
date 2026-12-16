@@ -234,6 +234,8 @@ section.works {
             width: 100%;
             padding-inline: 15px;
             display: grid;
+            /* 列の幅をカードの幅に固定する(タイトルを1行にしても、長いタイトルで列が広がらないように) */
+            grid-template-columns: minmax(0, 1fr);
             grid-template-rows: auto 1fr auto;
             gap: 10px;
 
@@ -273,6 +275,10 @@ section.works {
             .works_card_title {
                 font-family: var(--font-sub1);
                 font-size: var(--works-card-title-font);
+                /* 1行に収まらない時は改行せず、末尾を「...」にする */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
         }
     }
