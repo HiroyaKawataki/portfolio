@@ -16,14 +16,15 @@ section.works {
 
     --works-li-w: var(--works-li-w-base);
 
-    /* スマホ横向き: カードの高さを最大60svhにする
-       カードに直接max-heightを付けると画像の比率や横に動く量がずれるので、幅の側で抑える */
+    /* スマホ横向き: .works_liの幅を20remにする(お試し)
+       横に動く量もこの幅から計算されるので、幅は.works_liに直接書かずに変数で変える */
     @media (orientation: landscape) and (height <= 500px) {
+        --works-li-w: 20rem;
+        /* 前の案: カードの高さを最大60svhにする幅の計算。戻す時は上の1行と入れ替える
         --works-card-max-h: 60svh;
-        /* カードの画像以外の高さ = 上下の余白 + カテゴリの行 + タイトルの行 + 間隔2つ(10px)。文字の行の高さは1.5で見積もり */
         --works-card-other-h: calc(var(--works-card-padding) * 2 + max(var(--works-icon-h), var(--works-category-font) * 1.5 + var(--works-category-padding-y) * 2) + var(--works-card-title-font) * 1.5 + 10px * 2);
-        /* 残りの高さに収まる画像(16:9)の幅に、カードの左右の余白と.works_linkの左右の余白(15px)を足す。元の幅より大きくはしない */
         --works-li-w: min(var(--works-li-w-base), (var(--works-card-max-h) - var(--works-card-other-h)) * 16 / 9 + var(--works-card-padding) * 2 + 15px * 2);
+        */
 
         /* 計算に合わせて、画像は16:9に揃える(違う比率の画像は中央で切り抜く) */
         .works_img {
