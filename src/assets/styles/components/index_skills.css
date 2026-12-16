@@ -8,7 +8,7 @@ section.skills {
             transparent var(--stripe-size),
             transparent calc(var(--stripe-size)*2));
 
-    .skills_category_wapper {
+    .skills_category_wrapper {
         width: 100%;
         display: grid;
         grid-template-columns: 1fr;

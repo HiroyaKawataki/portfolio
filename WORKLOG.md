@@ -5,17 +5,38 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 未完了・決まっていること
 
-- 作業用ブランチは `claude/top_works`(2026-12-16 に持ち主が指定)。`claude/work` は今は使っていない。持ち主に頼まれた時は、確かめたうえで `main` に直接プッシュする
+- 作業用ブランチは `claude`(2026-12-16 に持ち主が指定)。`claude/top_works` と `claude/work` は今は使っていない。持ち主に頼まれた時は、確かめたうえで `main` に直接プッシュする
 - PR #7 まではマージ済み。2026-12-16 のスマホ横向きの修正(0cc6b96)は、実機でカードが小さすぎたため持ち主の指示で CSS を元に戻した。余白は持ち主が自分で調整する
 - `claude/claude-md` ブランチは PR #6 のマージで不要になったので消してよい
 - 古いブランチ: `main` と作業用ブランチ以外は消す(`claude/work` を残すかは持ち主が決める)。消すのは持ち主が GitHub で行う(Claude からの削除は GitHub への接続で拒否された)。`main` に入っていない変更がある 3 本(`ccr-89f45bb6-1rcsz8`、`ccr-6d553d22-d8pqgj`、`claude/cool-cray-djyrm3`)も、内容は別のブランチで実装済みなので消してよい
 - OGP は持ち主があとでアイコンと一緒に追加する
-- ヘッダーのボタンは今後変えるので、アクセシビリティの手直し(ハンバーガーボタンの名前など)はまだしていない
+- ヘッダーは今後変える予定。メニューの開閉ボタンとメニューの dialog には、2026-12-16 に読み上げ用の名前を付けた
+- メニューを開いた時に裏のページがスクロールしない対策は、持ち主がほかの部分で行っている(style.css の `:has` の記述は消した)
 - 作品の `portfolio copy` 〜 `portfolio copy 4` は仮のデータ
 - ブラウザで未確認: PR #4 のモバイル Firefox でのパーティクル数、PR #5 のタップで増える動き、PR #6 の戻るボタン、PR #7 で寄せた Works の矢印の位置、2026-12-16 のスマホ横向きで見出しが上へ流れる動きとカードの高さ 60svh、Works の矢印の出し入れ、カードのタイトルの省略、スマホ横向きの `.works_li` 20rem
 - 要確認: スマホを横にすると Works のカードの下が画面からはみ出す(持ち主が余白を調整中)。高さ 700px 前後までの横長の画面(小さめのノートパソコンなど)でも、計算上ははみ出しそう
 
+- 明日以降に持ち主とやること(2026-12-16 のサイトの見直しから):
+  - 作品カードのリンクで名前が 2 回読まれる(`IndexWorksCard.astro`): カードの画像だけ `alt=""` にする
+  - ページの説明文(meta description)がない(`BaseLayout.astro`): ページごとに 1 文入れる
+  - MDX の `<br/>` で余白を作っている(`IndexAboutIntroduction.mdx`、`portfolio.mdx`): CSS の margin に置き換える
+  - ページタイトルの「||」が「縦線縦線」と読まれることがある(`BaseLayout.astro`): 「|」1 本か「-」にする
+  - ギャラリーの画像が 2 回フェードする(`WorkLayout.astro`): li と img の両方に `fade-up` が付いている
+  - メニューの開閉を HTML の `commandfor="main-menu"` と `command="show-modal"` / `command="close"` にして、`script.ts` の開閉の処理を消す(2026 年 1 月時点で主要ブラウザが対応。リンクを押した時に閉じる処理は JS のまま)
+  - 使っていないコメントを消す: `index.astro` の Header、`index_works.css` の 60svh の計算(20rem に決まった)
+
 ## 2026-12-16
+
+### サイトの見直しから 1、2、5、7 と綴りを直す(`claude`、未プッシュ)
+- 持ち主の依頼: 見直しの 1(メニューのボタンの名前)、2(Tab で移った Works のカードが見えない)、5(大文字のタイトル)、7(スムーズスクロール)と綴りを直す。3(メニューを開いた時の裏のスクロール)はほかで対策しているので記述を消す。残りは記録しておく。新しく `claude` ブランチを作ってプッシュする
+- 1: `Header.astro` のボタンに `aria-label`(「メニューを開く」「メニューを閉じる」)、`HeaderMenu.astro` の dialog に `aria-label="メニュー"`
+- 2: `index.ts` に、カードにキーボードでフォーカスが来た時(`:focus-visible` の時だけ)、そのカードが 1 枚目の位置に来るところまで縦にスクロールする処理を足した。横スクロールのアニメーション中だけ動く。スマホ横向きは見出しの分だけ動き出しが遅いので、`.works_container` の `top` から計算している
+- 3: `style.css` の `body` の中の `:has(.main-menu_container[open])` と、`html` のコメントアウトした同じ記述を消した
+- 5: `IndexFirstView.astro` のタイトルを「Hiroya Kawataki」と書き、`.site-title` に `text-transform: uppercase`。副題の Portfolio は `text-transform: none` で今のまま
+- 7: `html` の `scroll-behavior: smooth` を `prefers-reduced-motion: no-preference` の中に入れた
+- 綴り: `description_cild` → `description_child`、`work_wapper` → `work_wrapper`、`skills_category_wapper` → `skills_category_wrapper`、`--glay` → `--gray`、`--line-gap-harf` → `--line-gap-half`、BaseLayout のコメントの Porps → Props
+- 作業用ブランチを `claude` に変えたので、CLAUDE.md の作業用ブランチの記述も直した
+
 
 ### スマホ横向きで Works の `.works_li` の幅を 20rem にする(お試し、2026-12-16 に `main` へプッシュ)
 - 持ち主の依頼: スマホ横画面サイズの時だけ `.works_li` の幅を試しに 20rem にする

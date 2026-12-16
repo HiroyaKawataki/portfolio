@@ -44,7 +44,7 @@ import "@assets/styles/work.css";
             </div>
             <canvas aria-hidden="true" class="section_bg work_bg"></canvas>
         </section>
-        <div class="work_wapper">
+        <div class="work_wrapper">
             <section class="work_description">
                 <div class="section_inner work_description_inner">
                     <slot />
@@ -62,12 +62,12 @@ import "@assets/styles/work.css";
                         </div>
                     </WorkSection>
                     <WorkSection title="Duration" sub="製作期間">
-                        <div class="description_cild_text card fade-up">
+                        <div class="description_child_text card fade-up">
                             <p class="blur-reveal">{frontmatter.duration}</p>
                         </div>
                     </WorkSection>
                     <WorkSection title="Gallery" sub="ギャラリー">
-                        <ul class="description_cild_img_container">
+                        <ul class="description_child_img_container">
                             {frontmatter.gallery.map((item: any) => (
                                 <li class="gallery-item fade-up">
                                     <Image
@@ -76,7 +76,7 @@ import "@assets/styles/work.css";
                                         widths={[640, 1280, 1920, 2560]}
                                         sizes="100vw"
                                         class:list={
-                                            "description_cild_img fade-up"
+                                            "description_child_img fade-up"
                                         }
                                     />
                                 </li>

@@ -18,7 +18,7 @@
         /* color */
         --white: #ffffff;
         --black: #131313;
-        --glay: #dfdfdf;
+        --gray: #dfdfdf;
 
         --sub-color1: #f8f6f0;
         --sub-color2: #efece9;
@@ -32,11 +32,11 @@
         --gap: 30px;
     }
 
-    html {
-        scroll-behavior: smooth;
-        /* :has(.main-menu_container[open]){
-            overflow: hidden;
-        } */
+    /* ページ内リンクのスムーズスクロール。視差効果を減らす設定の時は一瞬で移動する */
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
     }
 
     body {
@@ -44,10 +44,6 @@
         font: 400 1rem var(--font-main), sans-serif;
         overflow-x: hidden;
         color: var(--black);
-
-        :has(.main-menu_container[open]) {
-            overflow: hidden;
-        }
 
         main {
             /* hiddenだとスクロールコンテナになりsticky(Works)が効かないためclip */

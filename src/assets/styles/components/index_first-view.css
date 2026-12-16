@@ -21,9 +21,12 @@ section.first-view {
         font-size: 2.8rem;
         font-weight: 400;
         text-align: center;
+        text-transform: uppercase;
 
         .site-title_sub{
             display: block;
+            /* 副題(Portfolio)は書いたとおりの大文字・小文字で表示する */
+            text-transform: none;
             margin-top: 20px;
             font-size: 2.0rem;
         }

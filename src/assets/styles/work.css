@@ -1,8 +1,8 @@
 @layer utilities {
-    .work_wapper {
+    .work_wrapper {
         width: 100%;
         min-height: 100vh;
-        background-color: var(--glay);
+        background-color: var(--gray);
         overflow-x: hidden;
     }
 
@@ -146,12 +146,12 @@
             }
         }
 
-        .description_cild {
+        .description_child {
             width: 100%;
             display: grid;
             place-items: center;
 
-            .description_cild_text {
+            .description_child_text {
                 width: 100%;
                 font-family: var(--font-sub1)
             }
@@ -160,12 +160,12 @@
                 width: 100%;
             }
 
-            .description_cild_img_container {
+            .description_child_img_container {
                 width: 100%;
                 display: grid;
                 outline: none;
 
-                .description_cild_img {
+                .description_child_img {
                     width: 100%;
                     height: auto;
                 }
