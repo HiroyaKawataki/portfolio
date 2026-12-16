@@ -25,9 +25,9 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ### Works の上下の矢印を、横に動いている間だけ表示する(`claude/top_works`、未プッシュ)
 - 持ち主の依頼: `.works_scroll-arrow` を横スクロールのアニメーション中以外は非表示にする。出し入れはスクロールに連動させず transition で
-- `index_works.css`(横に動くアニメーションが有効な時): 矢印の基本を `opacity: 0` にして `transition: opacity 0.3s`、`.works_container` に `is-revealed` が付いている時だけ `opacity: 1`。上下に揺れるアニメーションはそのまま
-- `is-revealed` はカードの表示切り替え用に `index.ts` が付けているもの(トラックの上端が画面の上端以上・下端が画面の下端以上の間)。矢印もこれに合わせた
-- 経緯: 最初はスクロール連動のアニメーションで出し入れ → 持ち主の希望で transition に → 矢印専用の判定(`is-sliding`)を `index.ts` に足したが、持ち主の希望で消して `is-revealed` に揃えた
+- `IndexWorks.astro`: 上下の矢印に、カードの一覧(`.works_ul`)と同じ `is-reveal` クラスを付けた。`.works_container` に `is-revealed` が付いている間(index.ts がトラックが画面に張り付いている間に付ける)だけ表示され、出し入れはカードと同じ transition(opacity 0.2s、PC 表示ではブラーも)
+- `index_works.css`: 矢印専用の opacity と transition の指定は消した。上下に揺れるアニメーションはそのまま
+- 経緯: スクロール連動のアニメーション → transition と矢印専用の判定(`is-sliding`) → `.works_container.is-revealed` に合わせる → 持ち主の希望で矢印に `is-reveal` を付ける形にした。`index.ts` は変えていない
 - スマホ横向きでは、見出しが上へ出ていく間(約 110px のスクロール)から矢印とカードが表示される。それ以外の画面では固定と同時に表示される
 - 普通の横スクロールになる時(未対応ブラウザ、動きを減らす設定)は、もともと矢印を隠している
 

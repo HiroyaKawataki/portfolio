@@ -18,8 +18,8 @@ import { ChevronUp, ChevronDown } from "@lucide/astro";
             <!-- 横スクロール中はタイトルごと画面に固定する -->
             <div class="works_container">
                 <SectionTitle title="Works" sub="作品" class="works_title" />
-                <!-- 縦スクロールで作品一覧が動くことを示す矢印(横スクロールのアニメーションが動く時だけ表示) -->
-                <ChevronUp class:list={"works_scroll-arrow works_scroll-arrow-up"} aria-hidden="true" />
+                <!-- 縦スクロールで作品一覧が動くことを示す矢印(横スクロールのアニメーションが動く時だけ表示。出し入れはカードと同じis-reveal) -->
+                <ChevronUp class:list={"works_scroll-arrow works_scroll-arrow-up is-reveal"} aria-hidden="true" />
                 <div class="decoration-works_box">
                     <ul class="works_ul is-reveal">
                         {works.map((item) => (
@@ -29,7 +29,7 @@ import { ChevronUp, ChevronDown } from "@lucide/astro";
                     <!-- View Transition用: ここまでパースされたら描画してよい目印(index.astroのrel="expect") -->
                     <div id="works-cards-end" hidden></div>
                 </div>
-                <ChevronDown class:list={"works_scroll-arrow works_scroll-arrow-down"} aria-hidden="true" />
+                <ChevronDown class:list={"works_scroll-arrow works_scroll-arrow-down is-reveal"} aria-hidden="true" />
             </div>
         </div>
     </div>

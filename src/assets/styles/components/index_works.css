@@ -152,17 +152,10 @@ section.works {
             top: 0;
         }
 
-        /* 矢印は、カードと同じく.works_containerにis-revealedが付いている間だけ表示する
-           (index.tsがトラックが画面に張り付いている間に付与。出し入れはtransition) */
+        /* 矢印の出し入れは、カードと同じis-revealのtransition(上の「カードの表示切り替え」) */
         .works_scroll-arrow {
             display: block;
-            opacity: 0;
-            transition: opacity 0.3s var(--ease-power2-out);
             animation: works-arrow-nudge 1.6s var(--ease-power1-out) infinite;
-        }
-
-        .works_container.is-revealed .works_scroll-arrow {
-            opacity: 1;
         }
 
         /* 上の矢印・カード・下の矢印をひとまとまりにして、タイトルの下の残りの高さの中央に置く */
