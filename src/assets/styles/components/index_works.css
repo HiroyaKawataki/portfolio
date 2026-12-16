@@ -245,6 +245,7 @@ section.works {
                     font-weight: 500;
                     background-color: rgb(253, 238, 104);
                     border-radius: 8px;
+                    white-space: nowrap;
                 }
 
                 .work_category_icons {
