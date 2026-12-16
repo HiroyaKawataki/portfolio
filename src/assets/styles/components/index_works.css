@@ -4,12 +4,25 @@ section.works {
     /* hiddenだとスクロールコンテナになりstickyが効かないためclip */
     overflow: clip;
     
-    /* カード幅・間隔(横スクロール量の計算にも使う) */
-    --works-li-w: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+    /* カード幅・間隔(横スクロール量の計算にも使う)
+       --works-li-wは、スマホを横にした時(下の「スマホ横向き」)は画面の高さに収まる幅に縮める */
+    --works-li-w-base: clamp(337.5px, 174.6479px + 43.4272vw, 800px);
+    --works-li-w: var(--works-li-w-base);
     --works-gap: clamp(40px, 18.8732px + 5.6338vw, 100px);
     --works-ul-padding-inline: 100px;
     /* ul全体の幅 = カード幅 × 枚数 + 間隔 × (枚数 - 1) + 左右padding */
     --works-ul-w: calc(var(--works-li-w) * var(--works-count, 1) + var(--works-gap) * (var(--works-count, 1) - 1) + var(--works-ul-padding-inline) * 2);
+
+    /* 縦の余白と、カードの中の大きさ(スマホ横向きでカードが収まる幅の計算にも使う) */
+    --works-title-pt: var(--vertical-margin);
+    --works-title-pb: var(--vertical-margin);
+    --works-ul-padding-block: 40px;
+    --works-arrow-h: clamp(1.8rem, 1.5183rem + 1.2019vw, 2.6rem);
+    --works-card-padding: clamp(15px, 9.7183px + 1.4085vw, 30px);
+    --works-category-font: clamp(0.6rem, 0.4592rem + 0.6009vw, 1rem);
+    --works-category-padding-y: clamp(5px, 4.2958px + 0.1878vw, 7px);
+    --works-icon-h: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
+    --works-card-title-font: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
 
     /* 背景: 常に画面に追従させ、セクションの見えている部分を覆う
        高さ(IndexWorks.astroのstyle属性)とmargin-bottomは同じ単位にして、場所を取らないようにする
@@ -39,7 +52,8 @@ section.works {
 
     .works_title {
         flex: none;
-        padding-top: var(--vertical-margin);
+        padding-top: var(--works-title-pt);
+        padding-bottom: var(--works-title-pb);
         color: var(--white);
     }
 
@@ -49,7 +63,7 @@ section.works {
         display: none;
         flex: none;
         align-self: center;
-        height: clamp(1.8rem, 1.5183rem + 1.2019vw, 2.6rem);
+        height: var(--works-arrow-h);
         width: unset;
         color: var(--white);
     }
@@ -78,7 +92,7 @@ section.works {
         width: max-content;
         height: fit-content;
         display: flex;
-        padding: 40px var(--works-ul-padding-inline);
+        padding: var(--works-ul-padding-block) var(--works-ul-padding-inline);
         gap: var(--works-gap);
         opacity: 1;
 
@@ -168,7 +182,7 @@ section.works {
         width: 100%;
         display: grid;
         place-items: center;
-        padding: clamp(15px, 9.7183px + 1.4085vw, 30px);
+        padding: var(--works-card-padding);
         background-color: color-mix(in srgb, var(--white) 80%, transparent);
         border-radius: initial;
 
@@ -187,8 +201,8 @@ section.works {
 
                 .works_category_text {
                     width: fit-content;
-                    padding: clamp(5px, 4.2958px + 0.1878vw, 7px) clamp(7px, 5.5915px + 0.3756vw, 11px);
-                    font-size: clamp(0.6rem, 0.4592rem + 0.6009vw, 1rem);
+                    padding: var(--works-category-padding-y) clamp(7px, 5.5915px + 0.3756vw, 11px);
+                    font-size: var(--works-category-font);
                     font-weight: 500;
                     background-color: rgb(253, 238, 104);
                     border-radius: 8px;
@@ -201,7 +215,7 @@ section.works {
                     gap: var(--gap);
 
                     .work_category_icon {
-                        height: clamp(1.4rem, 1.0831rem + 1.3521vw, 2.3rem);
+                        height: var(--works-icon-h);
                         width: unset;
                     }
                 }
@@ -214,8 +228,27 @@ section.works {
 
             .works_card_title {
                 font-family: var(--font-sub1);
-                font-size: clamp(1.2rem, 1.0592rem + 0.6009vw, 1.6rem);
+                font-size: var(--works-card-title-font);
             }
+        }
+    }
+
+    /* スマホ横向き: 画面の高さが低く、カードの下が画面からはみ出すため
+       矢印を消して縦の余白を詰め、カードの幅を画面の高さに収まる大きさにする */
+    @media (orientation: landscape) and (height <= 500px) {
+        --works-title-pt: 16px;
+        --works-title-pb: 12px;
+        --works-ul-padding-block: 12px;
+        /* カードに使える高さ = 画面の高さ - タイトル(行の高さを1.5で見積もり) - 一覧の上下の余白 */
+        --works-fit-h: calc(100svh - var(--works-title-pt) - var(--works-title-pb) - 2.5rem * 1.5 - var(--works-ul-padding-block) * 2);
+        /* カードの画像以外の高さ = カードの上下の余白 + カテゴリの行 + タイトルの行 + 間隔2つ(10px) + 少しのゆとり */
+        --works-card-other-h: calc(var(--works-card-padding) * 2 + max(var(--works-icon-h), var(--works-category-font) * 1.5 + var(--works-category-padding-y) * 2) + var(--works-card-title-font) * 1.5 + 10px * 2 + 8px);
+        /* 画像(16:9)の高さから幅を逆算し、カードの左右の余白と.works_linkの左右の余白(15px)を足す
+           元の幅より大きくはせず、小さくなりすぎないよう240pxを下限にする */
+        --works-li-w: min(var(--works-li-w-base), max(240px, (var(--works-fit-h) - var(--works-card-other-h)) * 16 / 9 + var(--works-card-padding) * 2 + 15px * 2));
+
+        .works_scroll-arrow {
+            display: none;
         }
     }
 }
