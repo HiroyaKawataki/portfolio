@@ -162,7 +162,8 @@
     }
 
     &.blur-reveal {
-        transition: opacity 0.4s var(--ease-power2-out), filter 0.4s var(--ease-power2-out);
+        --ani-time: 0.3s;
+        transition: opacity var(--ani-time) var(--ease-power2-out), filter var(--ani-time) var(--ease-power2-out);
     }
 
     &.skills_meter {

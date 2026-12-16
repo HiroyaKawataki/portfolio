@@ -36,10 +36,10 @@ const isInViewport = (element: Element) => {
 // 見た目と動きはCSS(.js-reveal / .is-inview)で定義
 const revealTargets: [selector: string, startPercent: number, skipIfInViewport: boolean][] = [
     // [セレクタ, 発火位置(画面上端から%), 読み込み時に画面内なら再生しない]
-    [".fade-up", 90, true], // フェードアップ
-    [".section_title", 90, true], // スライドイン
-    [".blur-reveal", 87, false], // テキストフェードイン
-    [".skills_meter", 88, true], // 横グラフアニメーション
+    [".fade-up", 95, true], // フェードアップ
+    [".section_title", 95, true], // スライドイン
+    [".blur-reveal", 90, false], // テキストフェードイン
+    [".skills_meter", 90, true], // 横グラフアニメーション
 ];
 
 revealTargets.forEach(([selector, startPercent, skipIfInViewport]) => {
