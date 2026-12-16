@@ -152,8 +152,8 @@ section.works {
             top: 0;
         }
 
-        /* 矢印は、Worksが画面に固定されて横に動いている間だけ表示する
-           (index.tsが固定されている間.works_containerにis-slidingを付与。出し入れはtransition) */
+        /* 矢印は、カードと同じく.works_containerにis-revealedが付いている間だけ表示する
+           (index.tsがトラックが画面に張り付いている間に付与。出し入れはtransition) */
         .works_scroll-arrow {
             display: block;
             opacity: 0;
@@ -161,7 +161,7 @@ section.works {
             animation: works-arrow-nudge 1.6s var(--ease-power1-out) infinite;
         }
 
-        .works_container.is-sliding .works_scroll-arrow {
+        .works_container.is-revealed .works_scroll-arrow {
             opacity: 1;
         }
 

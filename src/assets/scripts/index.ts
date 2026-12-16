@@ -143,12 +143,6 @@ if (worksTrack && worksContainer) {
             ? track.top <= 0 && track.bottom >= viewportHeight
             : track.top <= viewportHeight / 2 && track.bottom >= viewportHeight / 2;
         worksContainer.classList.toggle("is-revealed", isRevealed);
-
-        // 上下の矢印: 固定されて横に動いている間だけis-slidingを付与(出し入れはCSSのtransition)
-        // 固定される位置はCSSのtop(スマホ横向きは見出しの高さの分だけ上にずれる)
-        const stickyTop = parseFloat(getComputedStyle(worksContainer).top) || 0;
-        const isSliding = isScrollAnimation && track.top <= stickyTop && track.bottom >= viewportHeight;
-        worksContainer.classList.toggle("is-sliding", isSliding);
     };
 
     // スクロール・リサイズ時に1フレーム1回だけ判定
