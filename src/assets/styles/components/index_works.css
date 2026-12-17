@@ -161,12 +161,12 @@ section.works {
 
         /* 上の矢印・カード・下の矢印をひとまとまりにして、タイトルの下の残りの高さの中央に置く */
         .works_scroll-arrow-up {
-            --nudge: -10px;
+            --nudge: -6px;
             margin-top: auto;
         }
 
         .works_scroll-arrow-down {
-            --nudge: 10px;
+            --nudge: 6px;
             margin-bottom: auto;
         }
 
