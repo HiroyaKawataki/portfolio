@@ -3,19 +3,19 @@ section.about {
     --line-size: 1px;
     --line-gap: 50px;
 
-    --line-gap-harf: calc(var(--line-gap) / 2);
-    --line-gap-harf-and-line:calc(var(--line-gap-harf) + var(--line-size));
+    --line-gap-half: calc(var(--line-gap) / 2);
+    --line-gap-half-and-line:calc(var(--line-gap-half) + var(--line-size));
     --pattern-range: calc(var(--line-size) + var(--line-gap));
 
     background-image:
         repeating-linear-gradient(to bottom,
-            transparent 0 var(--line-gap-harf),
-            var(--line-color) var(--line-gap-harf) var(--line-gap-harf-and-line),
-            transparent var(--line-gap-harf-and-line) var(--pattern-range)),
+            transparent 0 var(--line-gap-half),
+            var(--line-color) var(--line-gap-half) var(--line-gap-half-and-line),
+            transparent var(--line-gap-half-and-line) var(--pattern-range)),
         repeating-linear-gradient(to right,
-            transparent 0 var(--line-gap-harf),
-            var(--line-color) var(--line-gap-harf) var(--line-gap-harf-and-line),
-            transparent var(--line-gap-harf-and-line) var(--pattern-range));
+            transparent 0 var(--line-gap-half),
+            var(--line-color) var(--line-gap-half) var(--line-gap-half-and-line),
+            transparent var(--line-gap-half-and-line) var(--pattern-range));
 
     .about_description_container {
         display: grid;

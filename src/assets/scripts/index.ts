@@ -160,4 +160,32 @@ if (worksTrack && worksContainer) {
     window.addEventListener("resize", requestUpdate);
     reducedMotionQuery.addEventListener("change", requestUpdate);
     update();
+
+    // キーボード(Tab)でカードに移った時、そのカードが画面に出る位置まで縦にスクロールする
+    // 横スクロールアニメーション中は、ブラウザが縦にスクロールしてもカードが横に動かず、
+    // 画面の外や非表示のカードにフォーカスが残ってしまうため
+    // (普通の横スクロールの時は、ブラウザが自動でカードを画面に入れるので何もしない)
+    const worksUl = worksContainer.querySelector<HTMLElement>(".works_ul");
+    worksUl?.addEventListener("focusin", (event) => {
+        const isScrollAnimation = supportsScrollTimeline && !reducedMotionQuery.matches;
+        const target = event.target as HTMLElement;
+        if (!isScrollAnimation || !target.matches(":focus-visible")) return;
+
+        const card = target.closest<HTMLElement>(".works_li");
+        const firstCard = worksUl.querySelector<HTMLElement>(".works_li");
+        if (!card || !firstCard) return;
+
+        // 横に動く量(CSSのworks-slide: 一覧の幅 - カード1枚の幅 - 70px)
+        const slideDistance = worksUl.offsetWidth - card.offsetWidth - 70;
+        // 縦スクロールで横に動く範囲(トラックの高さ - 固定する部分の高さ)と、その始まり
+        // (スマホ横向きは見出しの分だけ上で固定するので、その分遅れて動き出す)
+        const scrollRange = (worksTrack as HTMLElement).offsetHeight - (worksContainer as HTMLElement).offsetHeight;
+        const startOffset = -parseFloat(getComputedStyle(worksContainer).top) || 0;
+        if (slideDistance <= 0 || scrollRange <= 0) return;
+
+        // このカードを1枚目のカードの位置まで動かす割合(0〜1)
+        const progress = Math.min(1, Math.max(0, (card.offsetLeft - firstCard.offsetLeft) / slideDistance));
+        const trackTop = worksTrack.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: trackTop + startOffset + progress * scrollRange });
+    });
 }

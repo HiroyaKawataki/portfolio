@@ -1,6 +1,7 @@
 ---
-// Porps
-const { title, fontTitle = false } = Astro.props;
+// Props
+// description: 検索結果などに出るページの説明文(渡さない時は下の既定の文)
+const { title, fontTitle = false, description = "川瀧弘也のポートフォリオサイトです。" } = Astro.props;
 
 // Assets
 import { Font } from "astro:assets";
@@ -30,6 +31,7 @@ if (title) {
         <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
         <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.ico`} />
         <title>{siteTitle}</title>
+        <meta name="description" content={description} />
         <slot name="head" />
         <!-- 本文のフォント。英数字(latin)のファイルを先読みして、最初の表示に間に合わせる -->
         <Font cssVariable="--font-main" preload={[{ subset: "latin", style: "normal" }]} />

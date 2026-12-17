@@ -14,7 +14,7 @@ interface Props {
 const { title, sub, class: className, titleClass } = Astro.props;
 ---
 
-<div class:list={["description_cild", className]}>
+<div class:list={["description_child", className]}>
     <SectionTitle title={title} sub={sub} class={titleClass} />
     <slot />
 </div>
