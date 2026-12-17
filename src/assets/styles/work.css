@@ -6,40 +6,6 @@
         overflow-x: hidden;
     }
 
-    .work-header {
-        position: fixed;
-        top: 0;
-        height: var(--header-size);
-        width: 100%;
-        display: flex;
-        justify-content: flex-end;
-        z-index: 9999;
-
-        .work_back-btn {
-            margin: var(--header-icon-margin);
-            padding: 10px;
-            height: 100%;
-            aspect-ratio: 1 / 1;
-            display: grid;
-            place-items: center;
-            border-radius: 10px;
-            background-color: color-mix(in srgb, var(--white) 60%, transparent);
-
-            @media (width >=960px) {
-                margin: 10px;
-            }
-
-            .work_back-btn_icon {
-                height: 70%;
-                width: unset;
-            }
-
-            .work_back-btn_text {
-                font-size: 0.8rem;
-            }
-        }
-    }
-
     .work_top {
         position: relative;
         /* パーティクルが動き出すまでの間も白文字が読めるよう、パーティクルの背景と同じ色に */
@@ -96,20 +62,11 @@
 
     }
 
-    .work_head {
-        padding-block: 20px;
-        font-size: 1.5rem;
-    }
-
     .work_description {
         display: grid;
         gap: 50px;
         background-image: radial-gradient(#00000010 2px, transparent 2.5px);
         background-size: 20px 20px;
-
-        @media (width >=428px) {
-            padding-top: 0;
-        }
 
         .work_description_inner {
             gap: 40px;
@@ -130,7 +87,7 @@
             font-size: 1.1rem;
             transition: background-color 0.3s;
 
-            @media(width <= 480px){
+            @media (width <= 480px) {
                 width: 100%;
             }
 

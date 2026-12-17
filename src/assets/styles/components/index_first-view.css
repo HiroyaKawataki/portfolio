@@ -23,7 +23,7 @@ section.first-view {
         text-align: center;
         text-transform: uppercase;
 
-        .site-title_sub{
+        .site-title_sub {
             display: block;
             /* 副題(Portfolio)は書いたとおりの大文字・小文字で表示する */
             text-transform: none;

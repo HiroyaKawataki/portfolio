@@ -4,7 +4,7 @@ section.about {
     --line-gap: 50px;
 
     --line-gap-half: calc(var(--line-gap) / 2);
-    --line-gap-half-and-line:calc(var(--line-gap-half) + var(--line-size));
+    --line-gap-half-and-line: calc(var(--line-gap-half) + var(--line-size));
     --pattern-range: calc(var(--line-size) + var(--line-gap));
 
     background-image:

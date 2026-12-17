@@ -23,8 +23,21 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
   - ギャラリーの画像のフェードが重なる(`WorkLayout.astro`): li と img の両方に `fade-up` が付いていて、同時に動くので、透明度が掛け合わさって出だしが遅く、下から動く距離が 2 倍(60px)になる。直すなら img の `fade-up` を外す
   - メニューの開閉を HTML の `commandfor="main-menu"` と `command="show-modal"` / `command="close"` にして、`script.ts` の開閉の処理を消す(2026 年 1 月時点で主要ブラウザが対応。リンクを押した時に閉じる処理は JS のまま)
   - 使っていないコメントを消す: `index.astro` の Header、`index_works.css` の 60svh の計算(20rem に決まった)
+- CSS のネストの見直し(2026-12-17)で、今回は直さなかった候補:
+  1. `style.css` の `.section_title` が `.section_inner` の中にネストされていて、`.section_inner` の外に見出しを置くとスタイルが消える。同じ階層に出す
+  2. ネストが深い: `index_skills.css`(最大 6 段、`.skills_meter` が 3 か所)、`index_works.css` のカード(最大 6 段)、`header.css` のメニュー、`index_about.css`、`work.css`。クラス名が重ならないので、セクションの直下に 1 段で足りる
+  3. `index_works.css` の `@supports` と `@media` の字下げがずれていて、閉じかっこが 1 行に詰まっている
+  4. `index_works.css` で `@media` のあとに変数の宣言が続いている。`@media` より上にまとめる
+  - `index_works.css` の作品カードの中で、全体用の `--gap` と同じ名前の変数を上書きしている(持ち主の判断でそのまま)
+  - ビルド後もネストはそのまま出力される。2023 年ごろより前の Safari や Chrome ではネストした部分が効かない
 
 ## 2026-12-17
+
+### CSS の使っていない記述を消し、書き方の揺れを揃える(`claude/work`)
+
+- `work.css`: HTML で使っていない `.work-header`・`.work_back-btn`(作品ページ上部の戻るボタン用)と `.work_head` を消した。`.work_description` の `@media (width >= 428px) { padding-top: 0 }` は、もともと上の余白がなく効いていなかったので消した
+- メディアクエリを `(width >= 960px)` の形に揃えた(`index_skills.css` の `min-width: 1024px` も)。`@media(` や `{` の前のスペース抜け、`index_about.css` の `:calc` を直した。`.footer_Copyright` は HTML の class と同じなので大文字のまま
+- ビルドした CSS を比べ、変わったのは消したルールだけだった(見た目は変わらない)
 
 ### Chrome のリーディングモードでトップページが About までしか出ない件を調べた(コードの変更なし)
 - 持ち主の質問: Chrome のリーディングモードで About までしか表示されないのは正常か
