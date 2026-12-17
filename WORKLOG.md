@@ -18,12 +18,18 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 - 明日以降に持ち主とやること(2026-12-16 のサイトの見直しから):
   - 作品カードのリンクで名前が 2 回読まれる(`IndexWorksCard.astro`): カードの画像だけ `alt=""` にする
-  - ページの説明文(meta description)がない(`BaseLayout.astro`): ページごとに 1 文入れる
   - MDX の `<br/>` で余白を作っている(`IndexAboutIntroduction.mdx`、`portfolio.mdx`): CSS の margin に置き換える
   - ページタイトルの「||」が「縦線縦線」と読まれることがある(`BaseLayout.astro`): 「|」1 本か「-」にする
   - ギャラリーの画像が 2 回フェードする(`WorkLayout.astro`): li と img の両方に `fade-up` が付いている
   - メニューの開閉を HTML の `commandfor="main-menu"` と `command="show-modal"` / `command="close"` にして、`script.ts` の開閉の処理を消す(2026 年 1 月時点で主要ブラウザが対応。リンクを押した時に閉じる処理は JS のまま)
   - 使っていないコメントを消す: `index.astro` の Header、`index_works.css` の 60svh の計算(20rem に決まった)
+
+## 2026-12-17
+
+### ページの説明文(meta description)を追加する(`claude/work`、`main` には未プッシュ)
+- 持ち主の依頼: 2026-12-16 のサイトの見直しの 6(meta description がない)を直す
+- `BaseLayout.astro`: `<title>` のすぐ下に `<meta name="description">`。props の `description` で受け、渡さない時は既定の文「川瀧弘也のポートフォリオサイトです。」(仮の文。持ち主があとで決める)
+- 作品ページごとの説明はまだ渡していない(全ページが既定の文になる)。必要になったら WorkLayout から `description` を渡す
 
 ## 2026-12-16
 
