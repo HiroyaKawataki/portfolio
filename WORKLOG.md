@@ -19,8 +19,8 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 - 明日以降に持ち主とやること(2026-12-16 のサイトの見直しから):
   - 作品カードのリンクで名前が 2 回読まれる(`IndexWorksCard.astro`): カードの画像だけ `alt=""` にする
   - MDX の `<br/>` で余白を作っている(`IndexAboutIntroduction.mdx`、`portfolio.mdx`): CSS の margin に置き換える
-  - ページタイトルの「||」が「縦線縦線」と読まれることがある(`BaseLayout.astro`): 「|」1 本か「-」にする
-  - ギャラリーの画像が 2 回フェードする(`WorkLayout.astro`): li と img の両方に `fade-up` が付いている
+  - ページタイトルの「||」が「縦線縦線」と読まれることがある(`BaseLayout.astro`): 2026-12-17 に「-」を試したが、作品ページのタイトル(`Work -作品名-`)と合わせて「-」が 3 つ並ぶので、持ち主の判断で「||」に戻した
+  - ギャラリーの画像のフェードが重なる(`WorkLayout.astro`): li と img の両方に `fade-up` が付いていて、同時に動くので、透明度が掛け合わさって出だしが遅く、下から動く距離が 2 倍(60px)になる。直すなら img の `fade-up` を外す
   - メニューの開閉を HTML の `commandfor="main-menu"` と `command="show-modal"` / `command="close"` にして、`script.ts` の開閉の処理を消す(2026 年 1 月時点で主要ブラウザが対応。リンクを押した時に閉じる処理は JS のまま)
   - 使っていないコメントを消す: `index.astro` の Header、`index_works.css` の 60svh の計算(20rem に決まった)
 
