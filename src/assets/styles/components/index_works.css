@@ -216,7 +216,7 @@ section.works {
             .works_container {
                 /* 見出しの高さの分だけ上にはみ出した位置で固定し、残りの高さを画面いっぱいにする */
                 top: calc(var(--works-title-h) * -1);
-                height: calc(100svh + var(--works-title-h));
+                height: calc(100lvh + var(--works-title-h));
             }
 
             .works_ul {
