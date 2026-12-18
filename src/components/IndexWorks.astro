@@ -1,35 +1,36 @@
 ---
 import { getCollection } from "astro:content";
-
-const works = (await getCollection("works")).sort(
-    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
-);
 import IndexWorksCard from "@components/IndexWorksCard.astro";
 import SectionTitle from "@components/SectionTitle.astro";
 import { ChevronUp, ChevronDown } from "@lucide/astro";
+
+// 新しい作品から順に並べる
+const works = (await getCollection("works")).sort(
+    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
 ---
 
 <section class="works" id="works" style={`--works-count: ${works.length}`}>
-    <!-- tsParticlesは既存のstyle(width/height)を上書きしないので、ここで画面高さに固定する -->
+    {/* tsParticlesは既存のstyle(width/height)を上書きしないので、ここで画面高さに固定する */}
     <canvas aria-hidden="true" class="section_bg works_bg" style="width: 100%; height: 100lvh;"></canvas>
     <div class="section_inner works_inner">
-        <!-- スクロール駆動アニメーション対応ブラウザでは、このトラックの高さ分だけ横スクロールする -->
+        {/* スクロール駆動アニメーション対応ブラウザでは、このトラックの高さ分だけ横スクロールする */}
         <div class="works_track">
-            <!-- 横スクロール中はタイトルごと画面に固定する -->
+            {/* 横スクロール中はタイトルごと画面に固定する(スマホ横向きの時はタイトルは上へ流れ、矢印とカードだけ固定) */}
             <div class="works_container">
                 <SectionTitle title="Works" sub="作品" class="works_title" />
-                <!-- 縦スクロールで作品一覧が動くことを示す矢印(横スクロールのアニメーションが動く時だけ表示。出し入れはカードと同じis-reveal) -->
-                <ChevronUp class:list={"works_scroll-arrow works_scroll-arrow-up is-reveal"} aria-hidden="true" />
+                {/* 縦スクロールで作品一覧が動くことを示す矢印(横スクロールのアニメーションが動く時だけ表示し、スマホ横向きの時は出さない。出し入れはカードと同じis-reveal) */}
+                <ChevronUp class="works_scroll-arrow works_scroll-arrow-up is-reveal" aria-hidden="true" />
                 <div class="decoration-works_box">
                     <ul class="works_ul is-reveal">
                         {works.map((item) => (
                             <IndexWorksCard item={item} />
                         ))}
                     </ul>
-                    <!-- View Transition用: ここまでパースされたら描画してよい目印(index.astroのrel="expect") -->
+                    {/* View Transition用: ここまでパースされたら描画してよい目印(index.astroのrel="expect") */}
                     <div id="works-cards-end" hidden></div>
                 </div>
-                <ChevronDown class:list={"works_scroll-arrow works_scroll-arrow-down is-reveal"} aria-hidden="true" />
+                <ChevronDown class="works_scroll-arrow works_scroll-arrow-down is-reveal" aria-hidden="true" />
             </div>
         </div>
     </div>

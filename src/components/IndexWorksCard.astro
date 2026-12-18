@@ -12,7 +12,7 @@ import CategoryIcons from "@components/CategoryIcons.astro";
 ---
 
 <li class="works_li">
-    <article class="works_card card">
+    <article class="works_card">
         <a href={`${import.meta.env.BASE_URL}/work-${id}`} class="works_link">
             <div class="works_category">
                 <p class="works_category_text">{data.category1}</p>
@@ -21,7 +21,7 @@ import CategoryIcons from "@components/CategoryIcons.astro";
             <Image
                 src={data.thumbnail.url}
                 alt={data.thumbnail.alt}
-                class:list={"works_img"}
+                class="works_img"
                 style={`view-transition-name: works-${id}`}
                 widths={[400, 800, 1200, 1600]}
                 sizes="(max-width: 480px) 340px, (max-width: 960px) 600px, 800px"

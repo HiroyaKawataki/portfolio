@@ -33,6 +33,15 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 2026-12-18
 
+### トップページ Works の HTML を整理し、サイト全体の HTML コメントを `{/* */}` にする(`claude/work`、2026-12-18 に `main` へプッシュ)
+
+- `IndexWorksCard.astro`: `.works_card` の `card` クラスを外した。`.card` の余白・背景・角丸は全部 `.works_card` で上書きされていて効いていなかった。合わせて `index_works.css` の `border-radius: initial` も消した(角丸なしのまま)
+- 文字列 1 つだけの `class:list` を `class` にした(上下の矢印、カードの画像)
+- `IndexWorks.astro`: import を先頭にまとめ、スマホ横向きの動きに合わせてコメントを直した
+- ビルドした HTML と CSS を比べ、変わったのはコメント、`card` クラス、`border-radius: initial` だけだった
+- HTML コメント(`<!-- -->`)は公開ページにもそのまま出るので、持ち主の判断で Works の中は `{/* */}` に変えた(公開ページには出ない)
+- 続けて持ち主の依頼で、サイト全体の `.astro` の HTML コメントを `{/* */}` に変えた。CSS と JS はビルドで圧縮されてコメントが消えるので、公開ページにコメントは残らない。今後も `.astro` のコメントは `{/* */}` で書く
+
 ### スマホ横向きで Works の上下の矢印を消す(`claude/work`、2026-12-18 に `main` へプッシュ)
 
 - `index_works.css` のスマホ横向き(`(orientation: landscape) and (height <= 500px)`)で `.works_scroll-arrow` を `display: none` にした
