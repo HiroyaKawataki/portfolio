@@ -33,7 +33,7 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 2026-12-18
 
-### トップページ Works の HTML を整理する(`claude/work`)
+### トップページ Works の HTML を整理し、サイト全体の HTML コメントを `{/* */}` にする(`claude/work`、2026-12-18 に `main` へプッシュ)
 
 - `IndexWorksCard.astro`: `.works_card` の `card` クラスを外した。`.card` の余白・背景・角丸は全部 `.works_card` で上書きされていて効いていなかった。合わせて `index_works.css` の `border-radius: initial` も消した(角丸なしのまま)
 - 文字列 1 つだけの `class:list` を `class` にした(上下の矢印、カードの画像)
