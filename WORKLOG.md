@@ -33,7 +33,7 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 2026-12-18
 
-### スマホ横向きで Works の上下の矢印を消す(`claude/work`)
+### スマホ横向きで Works の上下の矢印を消す(`claude/work`、2026-12-18 に `main` へプッシュ)
 
 - `index_works.css` のスマホ横向き(`(orientation: landscape) and (height <= 500px)`)で `.works_scroll-arrow` を `display: none` にした
 - 矢印の `margin-top: auto` / `margin-bottom: auto` でカードを上下中央に置いていたので、代わりに `.decoration-works_box` に `margin-block: auto` を付けて、見出しの下の残りの高さの中央に置いた
