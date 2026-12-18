@@ -33,7 +33,7 @@ Claude が行った作業の記録。次の作業を始める前に読み、作�
 
 ## 2026-12-17
 
-### CSS の使っていない記述を消し、書き方の揺れを揃える(`claude/work`)
+### CSS の使っていない記述を消し、書き方の揺れを揃える(`claude/work`、2026-12-18 に `main` へプッシュ)
 
 - `work.css`: HTML で使っていない `.work-header`・`.work_back-btn`(作品ページ上部の戻るボタン用)と `.work_head` を消した。`.work_description` の `@media (width >= 428px) { padding-top: 0 }` は、もともと上の余白がなく効いていなかったので消した
 - メディアクエリを `(width >= 960px)` の形に揃えた(`index_skills.css` の `min-width: 1024px` も)。`@media(` や `{` の前のスペース抜け、`index_about.css` の `:calc` を直した。`.footer_Copyright` は HTML の class と同じなので大文字のまま
