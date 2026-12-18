@@ -232,7 +232,6 @@ section.works {
         place-items: center;
         padding: var(--works-card-padding);
         background-color: color-mix(in srgb, var(--white) 80%, transparent);
-        border-radius: initial;
 
         .works_link {
             width: 100%;
