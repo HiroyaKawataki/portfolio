@@ -203,6 +203,16 @@ section.works {
                 height: calc(100svh + var(--works-title-h) + var(--works-ul-w));
             }
 
+            /* 画面の高さが低いので、上下の矢印は出さない */
+            .works_scroll-arrow {
+                display: none;
+            }
+
+            /* 矢印の代わりに、カードを見出しの下の残りの高さの中央に置く */
+            .decoration-works_box {
+                margin-block: auto;
+            }
+
             .works_container {
                 /* 見出しの高さの分だけ上にはみ出した位置で固定し、残りの高さを画面いっぱいにする */
                 top: calc(var(--works-title-h) * -1);
