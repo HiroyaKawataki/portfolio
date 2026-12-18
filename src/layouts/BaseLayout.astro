@@ -33,16 +33,16 @@ if (title) {
         <title>{siteTitle}</title>
         <meta name="description" content={description} />
         <slot name="head" />
-        <!-- 本文のフォント。英数字(latin)のファイルを先読みして、最初の表示に間に合わせる -->
+        {/* 本文のフォント。英数字(latin)のファイルを先読みして、最初の表示に間に合わせる */}
         <Font cssVariable="--font-main" preload={[{ subset: "latin", style: "normal" }]} />
         <Font cssVariable="--font-sub1" />
         <Font cssVariable="--font-sub2" />
-        <!-- ファーストビューのタイトル用。英字・通常体だけなのでlatinの通常体ファイルを先読みして、最初の描画に間に合わせる -->
+        {/* ファーストビューのタイトル用。英字・通常体だけなのでlatinの通常体ファイルを先読みして、最初の描画に間に合わせる */}
         {fontTitle && <Font cssVariable="--font-title" preload={[{ subset: "latin", style: "normal" }]} />}
     </head>
     <body id="page-top">
         <Header type="open" />
-        <!-- ヘッダー等(名前なしのslot)はTabキーの順番がフッターより先になるよう、mainより前に置く -->
+        {/* ヘッダー等(名前なしのslot)はTabキーの順番がフッターより先になるよう、mainより前に置く */}
         <slot />
         <slot name="main" />
         <Footer />
