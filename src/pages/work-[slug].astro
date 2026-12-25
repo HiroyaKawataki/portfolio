@@ -29,20 +29,20 @@ const { Content } = await render(entry);
 
 <BaseLayout title={`Work -${data.title}-`}>
     <main>
-        <section class="pt-[calc(var(--spacing-header)+var(--spacing-fluid-m))] pb-[calc(var(--spacing-fluid-l)+var(--spacing-dome))]">
+        <section class="pt-header pb-[calc(var(--spacing-fluid-l)+var(--spacing-dome))]">
             <div class="container-page">
                 <div class="fade-up flex items-center gap-4">
                     <span>{data.category1}</span>
                     <CategoryIcons categories={data.category2} />
                 </div>
                 <h1 class="split-title mt-[0.4em] mb-[0.9em] text-title leading-[1.35] font-bold tracking-[-0.01em]"><SplitText text={data.title} /></h1>
-                <div class="aspect-video overflow-clip rounded-frame border bg-border" style={`view-transition-name: works-${id}`}>
+                <div class="mx-auto aspect-video max-w-220 overflow-clip rounded-frame border bg-border shadow-[0_18px_50px_rgb(14_16_20/0.16)]" style={`view-transition-name: works-${id}`}>
                     <Image
                         src={data.thumbnail.url}
                         alt={data.thumbnail.alt}
                         class="pan size-full object-cover"
                         widths={[640, 980, 1500, 1960]}
-                        sizes="100vw"
+                        sizes="(max-width: 960px) 100vw, 880px"
                         loading="eager"
                         fetchpriority="high"
                     />
