@@ -60,7 +60,7 @@
 
 - import は `@/` から始める(`@/components/...`、`@/assets/...`)
 - 色・文字の大きさ・余白は、`global.css` の値(`bg-surface`、`text-title`、`gap-fluid-m` など)を使う。ほかで使わない細かい値だけ `[]` で書いてよい
-- `global.css` で足した文字の大きさ(`text-body` など)を `cn()` に渡すと、色のクラスと間違えられて消えることがある。`text-[length:var(--text-body)]` と書く
+- `global.css` で足した文字の大きさ(`text-heading` など)を `cn()` に渡すと、色のクラスと間違えられて消えることがある。`text-[length:var(--text-heading)]` と書く
 - PC 表示への切り替えは `lg:`(960px)
 - コメントは日本語で、理由が分かりにくい所にだけ書く。`.astro` の HTML の中は `{/* */}` を使う(公開ページに残らない)
 - サイト内のリンクと `public/` のファイルは `${import.meta.env.BASE_URL}/...` の形で書く

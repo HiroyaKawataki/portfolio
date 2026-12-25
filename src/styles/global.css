@@ -68,14 +68,12 @@
     --color-audio-from: #d4ff3b;
     --color-audio-to: #00d967;
 
-    /* 文字の大きさ(画面幅に合わせて伸び縮みする) */
-    --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-    --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-    --text-heading: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
-    --text-subsection: clamp(1.9rem, 1.4rem + 1.8vw, 3.25rem);
-    --text-title: clamp(2rem, 1.2rem + 3.8vw, 5rem);
-    --text-display: clamp(2.75rem, 1.9rem + 4.2vw, 6.25rem);
-    --text-menu: clamp(3rem, 2rem + 5vw, 6rem);
+    /* 文字の大きさ(画面幅に合わせて少しだけ伸び縮みする)。本文はどのページも1rem */
+    --text-heading: clamp(1.5rem, 1.45rem + 0.25vw, 1.75rem);
+    --text-subsection: clamp(1.9rem, 1.8rem + 0.4vw, 2.25rem);
+    --text-title: clamp(2rem, 1.9rem + 0.8vw, 2.75rem);
+    --text-display: clamp(2.75rem, 2.5rem + 1.1vw, 3.75rem);
+    --text-menu: clamp(3rem, 2.8rem + 0.9vw, 4rem);
 
     /* 余白 */
     --spacing-gutter: clamp(20px, 6vw, 120px);
@@ -110,7 +108,8 @@
     }
 
     body {
-        @apply bg-background font-sans text-body text-foreground text-pretty;
+        @apply bg-background font-sans text-foreground text-pretty;
+        font-size: 1rem;
         line-height: 1.9;
         overflow-x: clip;
     }

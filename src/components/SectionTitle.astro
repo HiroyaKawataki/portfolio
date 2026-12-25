@@ -18,5 +18,5 @@ const { title, sub, small = false } = Astro.props;
     <span class:list={["block font-heading leading-none tracking-[-0.045em] whitespace-nowrap font-stretch-[118%]", small ? "text-subsection" : "text-display"]}>
         <SplitText text={title} />
     </span>
-    <span class="title-sub mt-[0.8em] block text-body leading-[1.4]">{sub}</span>
+    <span class="title-sub mt-[0.8em] block leading-[1.4]">{sub}</span>
 </h2>
