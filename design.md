@@ -100,7 +100,8 @@ Archivo は太字にし、横幅を広げて(`font-stretch-[118%]`)文字の間�
 | --- | --- | --- |
 | 見出し | `SectionTitle.astro` | 青い縦線、英字、日本語の副題。作品ページでは `small` を付ける |
 | メーター | `home/SkillMeter.astro` | 輪の長さと中央の数値で習得度を示す |
-| ボタン | `ui/button.tsx` | shadcn/ui。青が基本。作品ページの「Worksへ戻る」は常に黒で、ホバーで文字の間が少し広がる |
+| ボタン | `ui/button.tsx` | shadcn/ui。青が基本 |
+| 戻るリンク | `work-[slug].astro` | 黒い丸の矢印と文字。ホバーで矢印が左へ少し動き、文字の間が広がる |
 | 区切り線 | `ui/separator.tsx` | shadcn/ui |
 | メニュー | `SiteMenu.tsx` | shadcn/ui の Sheet を全画面で使う |
 
