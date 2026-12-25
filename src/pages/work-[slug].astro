@@ -31,11 +31,15 @@ const { Content } = await render(entry);
     <main>
         <section class="pt-header pb-[calc(var(--spacing-fluid-l)+var(--spacing-dome))]">
             <div class="container-page">
-                <div class="fade-up flex items-center gap-4">
-                    <span>{data.category1}</span>
-                    <CategoryIcons categories={data.category2} />
+                {/* 題名まわり。左端は下の画像に揃える */}
+                <div class="mx-auto mb-10 grid max-w-220 gap-1.5">
+                    <p class="fade-up leading-none font-medium">work details</p>
+                    <h1 class="split-title text-title leading-[1.35] font-semibold tracking-[-0.01em]"><SplitText text={data.title} /></h1>
+                    <p class="fade-up mb-1.5 leading-none font-medium">{data.category1}</p>
+                    <div class="fade-up">
+                        <CategoryIcons categories={data.category2} large />
+                    </div>
                 </div>
-                <h1 class="split-title mt-[0.4em] mb-[0.9em] text-title leading-[1.35] font-bold tracking-[-0.01em]"><SplitText text={data.title} /></h1>
                 <div class="mx-auto aspect-video max-w-220 overflow-clip rounded-frame border bg-border shadow-[0_18px_50px_rgb(14_16_20/0.16)]" style={`view-transition-name: works-${id}`}>
                     <Image
                         src={data.thumbnail.url}
@@ -81,7 +85,7 @@ const { Content } = await render(entry);
                 <a
                     href={sectionUrl("works")}
                     data-no-transition
-                    class={cn(buttonVariants(), "mx-auto mt-fluid-m flex h-auto w-fit gap-3 rounded-full px-11 py-4.5 text-base leading-normal font-bold duration-300 hover:bg-foreground focus-visible:ring-ring focus-visible:ring-offset-4 has-[>svg]:px-11")}
+                    class={cn(buttonVariants(), "mx-auto mt-fluid-m flex h-auto w-fit gap-3 rounded-full px-11 py-4.5 text-base leading-normal font-bold bg-foreground duration-300 hover:bg-foreground motion-safe:hover:tracking-[0.14em] focus-visible:ring-ring focus-visible:ring-offset-4 has-[>svg]:px-11")}
                 >
                     <Undo2 class="size-[1.3em]" aria-hidden="true" />
                     Worksへ戻る

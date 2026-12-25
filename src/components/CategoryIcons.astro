@@ -5,9 +5,11 @@ import { Brush, Code, Film, SixteenthNotes } from "@lucide/astro";
 
 interface Props {
     categories: string[];
+    // 作品ページの題名の下では大きく表示する
+    large?: boolean;
 }
 
-const { categories } = Astro.props;
+const { categories, large = false } = Astro.props;
 
 const categoryIcons: Record<string, { Icon: typeof Brush; label: string }> = {
     design: { Icon: Brush, label: "デザイン" },
@@ -24,9 +26,9 @@ const icons = [...new Set(categories)].map(
 ---
 
 {icons.length > 0 && (
-    <div class="flex gap-2.5">
+    <div class={large ? "flex gap-1" : "flex gap-2.5"}>
         {icons.map(({ Icon, label }) => (
-            <Icon class="size-[1.4em]" stroke-width={1.75} role="img" aria-label={label}>
+            <Icon class={large ? "size-[clamp(1.7rem,1.52rem+0.75vw,2.2rem)]" : "size-[1.4em]"} stroke-width={large ? 2 : 1.75} role="img" aria-label={label}>
                 <title>{label}</title>
             </Icon>
         ))}

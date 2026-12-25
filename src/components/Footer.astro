@@ -5,7 +5,7 @@ import { sections, sectionUrl } from "@/data/sections";
 <footer class="dome bg-foreground pt-[calc(var(--spacing-dome)+var(--spacing-fluid-m))] pb-8 text-background">
     <div class="container-page">
         <nav aria-label="フッターメニュー">
-            <ul class="footer-menu grid justify-items-center gap-2">
+            <ul class="footer-menu mx-auto grid w-fit justify-items-start gap-2">
                 {sections.map(({ id, main, sub }) => (
                     <li>
                         <a href={sectionUrl(id)} data-no-transition class="menu-link flex items-baseline gap-3.5 py-1 decoration-2 underline-offset-[0.3em] hover:underline focus-visible:outline-background">
