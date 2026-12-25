@@ -22,18 +22,8 @@
       画面の外へ出るとclassが外れ、戻ってくるたびに再生する
       .fade-up      下からフェードイン
       .split-title  左から1文字ずつ
-   2. 退場: 画面の上へ抜ける時に、要素ごとに違う速さ(--rise)で先に上がりながら消える
-   3. 視差: .pan(枠の中の画像)は、画面を通る間ずっとずれて動く
+   2. 視差: .pan(枠の中の画像)は、画面を通る間ずっとずれて動く
    視差効果を減らす設定の時は、どれも動かさない */
-/* 動く距離の倍率(スマホは控えめ) */
-:root {
-    --motion: 0.3;
-
-    @media (width >= 60rem) {
-        --motion: 0.55;
-    }
-}
-
 @media (prefers-reduced-motion: no-preference) {
     .js-reveal:not(.is-inview) {
         &.fade-up,
@@ -90,7 +80,6 @@
     .split-char,
     .title-sub {
         --in: none;
-        --rise: 70px;
         animation-name: var(--in);
         animation-duration: 0.9s;
         animation-timing-function: var(--ease-out);
@@ -117,7 +106,6 @@
     /* 見出しの縦線は、上から下へ伸びてから文字が出る */
     .title-bar {
         --in: none;
-        --rise: 30px;
         transform-origin: top;
         animation: var(--in) 0.7s var(--ease-out) backwards;
     }
@@ -141,11 +129,6 @@
         }
     }
 
-    /* 右の文字ほど速く上がり、見出しがほどけるように抜ける */
-    .split-char {
-        --rise: calc(30px + var(--i) * 24px);
-    }
-
     .pan {
         scale: 1.1;
     }
@@ -153,46 +136,6 @@
     /* 対応ブラウザ: スクロール駆動アニメーション
        (animationショートハンドにするとビルド時にtimelineと誤って結合されるため個別指定) */
     @supports (animation-timeline: view()) {
-        .split-title {
-            view-timeline-name: --title;
-            view-timeline-axis: block;
-            view-timeline-inset: 12svh 0;
-        }
-
-        .fade-up,
-        .split-char,
-        .title-sub {
-            animation-name: var(--in), drift-out;
-            animation-duration: 0.9s, auto;
-            animation-timing-function: var(--ease-out), linear;
-            animation-fill-mode: backwards, forwards;
-            animation-delay: var(--delay, 0s), 0s;
-            animation-timeline: auto, view(block 12svh 0);
-            animation-range: normal, exit 0% exit 100%;
-        }
-
-        .title-bar {
-            animation-name: var(--in), drift-out;
-            animation-duration: 0.7s, auto;
-            animation-timing-function: var(--ease-out), linear;
-            animation-fill-mode: backwards, forwards;
-            animation-timeline: auto, --title;
-            animation-range: normal, exit 0% exit 100%;
-        }
-
-        .split-char,
-        .title-sub {
-            animation-timeline: auto, --title;
-        }
-
-        /* 上から戻ってきた要素は、表示のアニメーションが終わるまで退場の動きを止める */
-        .is-back.fade-up,
-        .is-back .split-char,
-        .is-back .title-sub,
-        .is-back .title-bar {
-            animation-name: var(--in);
-        }
-
         .pan {
             animation-name: pan;
             animation-timing-function: linear;
@@ -201,25 +144,9 @@
         }
     }
 
-    /* 未対応ブラウザ: motion.tsが--exitと--coverを更新する */
-    .no-scroll-timeline {
-        .fade-up,
-        .split-char,
-        .title-sub {
-            translate: 0 calc(var(--exit, 0) * var(--rise) * var(--motion) * -1);
-        }
-
-        .is-inview.fade-up,
-        .fade-up:not(.js-reveal),
-        .is-inview .title-bar,
-        .is-inview .split-char,
-        .is-inview .title-sub {
-            opacity: calc(1 - var(--exit, 0));
-        }
-
-        .pan {
-            translate: 0 calc((var(--cover, 0.5) - 0.5) * 9%);
-        }
+    /* 未対応ブラウザ: motion.tsが--coverを更新する */
+    .no-scroll-timeline .pan {
+        translate: 0 calc((var(--cover, 0.5) - 0.5) * 9%);
     }
 }
 
@@ -234,13 +161,6 @@
     from {
         opacity: 0;
         translate: -0.12em 0.35em;
-    }
-}
-
-@keyframes drift-out {
-    to {
-        opacity: 0;
-        translate: 0 calc(var(--rise) * var(--motion) * -1);
     }
 }
 

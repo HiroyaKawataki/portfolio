@@ -51,7 +51,7 @@
 - `src/content/about/`: 自己紹介の文章
 - `src/data/`: `sections.ts`(メニューの項目)、`skills.ts`(スキルの一覧)
 - `src/scripts/`
-  - `motion.ts`: 表示・退場・視差の合図(全ページ)
+  - `motion.ts`: 表示・視差の合図(全ページ)
   - `page-transition.ts`: メニューから移動した時に、ページ切り替えの動きを止める(全ページ)
   - `hero-particles.ts`、`particles.ts`: ファーストビューの円(tsParticles)
 - `src/styles/`: `global.css`(Tailwind とデザインの値)、`motion.css`(動き)

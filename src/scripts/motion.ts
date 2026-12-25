@@ -1,4 +1,4 @@
-// 表示・退場・視差のアニメーション。見た目と動きはmotion.cssで定義し、ここではclassと変数だけを切り替える
+// 表示・視差のアニメーション。見た目と動きはmotion.cssで定義し、ここではclassと変数だけを切り替える
 // 表示は、画面の外へ出てから戻ってくるたびに再生する
 const revealTargets: [selector: string, startPercent: number][] = [
     // [セレクタ, 発火位置(画面上端から%)]
@@ -8,8 +8,16 @@ const revealTargets: [selector: string, startPercent: number][] = [
     [".footer-menu", 90], // フッターメニュー(ヘッダーメニューと同じ動き)
 ];
 
-// 退場が終わる線(画面上端からの割合)。motion.cssのview-timelineの12svhと合わせる
-const EXIT_LINE = 0.12;
+// 作品カードから来た時は、画像が変形して移る(View Transition)ので、data-appear のフェードインを重ねない
+const cameFromTop = () => {
+    const navigationApi = (window as { navigation?: { activation?: { from?: { url?: string } } } }).navigation;
+    const from = navigationApi?.activation?.from?.url ?? document.referrer;
+    const [navigationEntry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (!("onpagereveal" in window) || !from || navigationEntry?.type === "reload") return false;
+
+    const trimSlash = (path: string) => path.replace(/\/$/, "");
+    return trimSlash(new URL(from).pathname) === trimSlash(import.meta.env.BASE_URL);
+};
 
 const initMotion = () => {
     const hasScrollTimeline = CSS.supports("animation-timeline: view()");
@@ -46,15 +54,14 @@ const initMotion = () => {
 
     const update = () => {
         const viewport = window.innerHeight;
-        const line = viewport * EXIT_LINE;
 
         reveals.forEach((item) => {
-            const { classList, style } = item.element;
+            const { classList } = item.element;
             const top = item.top - window.scrollY;
             const bottom = top + item.height;
 
             if (item.isShown) {
-                const isAbove = bottom <= line;
+                const isAbove = bottom <= 0;
                 if (isAbove || top >= viewport) {
                     // 画面の外へ出たら隠し、次に戻ってきた時に備える
                     item.isShown = false;
@@ -63,25 +70,15 @@ const initMotion = () => {
                     classList.remove("is-inview");
                 }
             } else {
-                if (bottom <= line) item.isBack = true;
+                if (bottom <= 0) item.isBack = true;
                 else if (top >= viewport) item.isBack = false;
 
                 // 上から戻る時は、少し見えてから再生する
                 const margin = item.isBack ? Math.min(item.height / 2, 80) : 0;
-                if (top < viewport * item.start && bottom > line + margin) {
+                if (top < viewport * item.start && bottom > margin) {
                     item.isShown = true;
                     classList.add("is-inview");
                 }
-            }
-            // 退場の範囲から完全に抜けたら、退場の動きを元に戻す
-            if (item.isShown && top >= line) item.isBack = false;
-
-            // .is-backの間は退場の動きを止める(表示のアニメーションと重なるため)
-            classList.toggle("is-back", item.isBack);
-
-            if (!hasScrollTimeline) {
-                const exit = item.isBack ? 0 : clamp((line - top) / item.height);
-                style.setProperty("--exit", exit.toFixed(3));
             }
         });
 
@@ -91,12 +88,14 @@ const initMotion = () => {
         });
     };
 
+    const replayOnLoad = cameFromTop() ? ".split-title" : ".split-title, [data-appear]";
+
     measure();
     reveals.forEach((item) => {
         const top = item.top - window.scrollY;
-        // 読み込み時にもう見えている要素は、消してから出し直さない(1文字ずつの見出しは再生する)
+        // 読み込み時にもう見えている要素は、消してから出し直さない(1文字ずつの見出しと data-appear は再生する)
         const isVisible = top < window.innerHeight && top + item.height > 0;
-        if (isVisible && !item.element.matches(".split-title")) item.isShown = true;
+        if (isVisible && !item.element.matches(replayOnLoad)) item.isShown = true;
         else item.element.classList.add("js-reveal");
     });
     update();

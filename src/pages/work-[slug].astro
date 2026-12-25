@@ -38,16 +38,19 @@ const { Content } = await render(entry);
                         <CategoryIcons categories={data.category2} large />
                     </div>
                 </div>
-                <div class="mx-auto aspect-video max-w-220 overflow-clip rounded-frame border bg-border shadow-[0_18px_50px_rgb(14_16_20/0.16)]" style={`view-transition-name: works-${id}`}>
-                    <Image
-                        src={data.thumbnail.url}
-                        alt={data.thumbnail.alt}
-                        class="pan size-full object-cover"
-                        widths={[640, 980, 1500, 1960]}
-                        sizes="(max-width: 960px) 100vw, 880px"
-                        loading="eager"
-                        fetchpriority="high"
-                    />
+                {/* data-appear: 開いた時にも下からフェードインする(作品カードから来た時は、画像が変形して移る動きだけ) */}
+                <div class="fade-up" data-appear>
+                    <div class="mx-auto aspect-video max-w-220 overflow-clip rounded-frame border bg-border shadow-[0_18px_50px_rgb(14_16_20/0.16)]" style={`view-transition-name: works-${id}`}>
+                        <Image
+                            src={data.thumbnail.url}
+                            alt={data.thumbnail.alt}
+                            class="pan size-full object-cover"
+                            widths={[640, 980, 1500, 1960]}
+                            sizes="(max-width: 960px) 100vw, 880px"
+                            loading="eager"
+                            fetchpriority="high"
+                        />
+                    </div>
                 </div>
             </div>
         </section>
@@ -83,7 +86,7 @@ const { Content } = await render(entry);
                 <a
                     href={sectionUrl("works")}
                     data-no-transition
-                    class="group mx-auto mt-fluid-m flex w-fit items-center gap-4 rounded-full font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    class="fade-up group mx-auto mt-fluid-m flex w-fit items-center gap-4 rounded-full font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                     <span class="grid size-14 place-items-center rounded-full bg-foreground text-background transition-transform duration-300 motion-safe:group-hover:-translate-x-1.5">
                         <ArrowLeft class="size-6" aria-hidden="true" />
