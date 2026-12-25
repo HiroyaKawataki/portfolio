@@ -76,4 +76,4 @@
 ## 公開
 
 - `main` にプッシュすると `.github/workflows/deploy.yml` が動き、GitHub Pages に反映される
-- 公開先は `https://hiroyakawataki.github.io/Portfolio/`。`astro.config.mjs` の `base` は、リポジトリ名と大文字・小文字まで揃える
+- 公開先は `https://hiroyakawataki.github.io/portfolio/`。パスはリポジトリ名と大文字・小文字まで揃う必要があるので、公開時は `astro.config.mjs` が実際のリポジトリ名を自動で使う。リポジトリ名を変えたら、公開の処理をもう一度実行する

@@ -5,11 +5,14 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
+// GitHub PagesのURLは、リポジトリ名の大文字・小文字まで区別する。
+// 公開時(GitHub Actions)は実際のリポジトリ名を使い、手元では下の名前を使う
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'portfolio';
+
 // https://astro.build/config
 export default defineConfig({
     site: 'https://HiroyaKawataki.github.io',
-    // リポジトリ名と大文字・小文字まで揃える(GitHub PagesのURLは区別されるため)
-    base: '/Portfolio',
+    base: `/${repositoryName}`,
     devToolbar: {
         enabled: false
     },
