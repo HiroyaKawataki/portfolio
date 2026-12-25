@@ -1,0 +1,31 @@
+---
+import SectionTitle from "@/components/SectionTitle.astro";
+import SkillMeter from "@/components/home/SkillMeter.astro";
+import { Separator } from "@/components/ui/separator";
+import { skillCategories } from "@/data/skills";
+---
+
+<section id="skills" class="dome bg-background pt-[calc(var(--spacing-dome)+var(--spacing-fluid-m))] pb-[calc(var(--spacing-fluid-m)+var(--spacing-dome))]">
+    <div class="container-page">
+        <SectionTitle title="Skills" sub="習得技術" />
+        {skillCategories.map(({ id, Icon, title, skills }, index) => (
+            <>
+                {index > 0 && <Separator />}
+                <div
+                    class="grid gap-x-fluid-m gap-y-8 py-fluid-m lg:grid-cols-[1fr_2fr]"
+                    style={`--from: var(--color-${id}-from); --to: var(--color-${id}-to)`}
+                >
+                    <h3 class="fade-up flex h-fit items-center gap-[0.5em] font-heading text-heading leading-[1.2] font-bold tracking-[-0.02em] font-stretch-[112%]">
+                        <Icon class="size-[1em] flex-none text-(--to)" aria-hidden="true" />
+                        {title}
+                    </h3>
+                    <ul class="grid grid-cols-[repeat(auto-fill,minmax(clamp(68px,11vw,150px),1fr))] gap-x-[clamp(10px,1.4vw,20px)] gap-y-8">
+                        {skills.map(({ name, level }) => (
+                            <SkillMeter name={name} level={level} />
+                        ))}
+                    </ul>
+                </div>
+            </>
+        ))}
+    </div>
+</section>

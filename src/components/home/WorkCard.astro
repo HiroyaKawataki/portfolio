@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { ArrowRight } from "@lucide/astro";
+
+import CategoryIcons from "@/components/CategoryIcons.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+interface Props {
+    item: CollectionEntry<"works">;
+}
+
+const { data, id } = Astro.props.item;
+---
+
+{/* PC表示では、1件おきに画像と文字の左右を入れ替える */}
+<li class="group/item">
+    <a
+        href={`${import.meta.env.BASE_URL}/work-${id}`}
+        class="group grid gap-x-fluid-m gap-y-6 lg:grid-cols-[2fr_1fr] lg:items-end lg:group-even/item:grid-cols-[1fr_2fr]"
+    >
+        <div class="fade-up lg:group-even/item:order-1">
+            {/* 画像の説明は作品名と重なり2回読まれるので、altは空にする */}
+            <div class="aspect-16/10 overflow-clip rounded-frame bg-border" style={`view-transition-name: works-${id}`}>
+                <Image
+                    src={data.thumbnail.url}
+                    alt=""
+                    class="pan size-full object-cover"
+                    widths={[400, 800, 1200, 1600]}
+                    sizes="(max-width: 960px) 100vw, 66vw"
+                />
+            </div>
+        </div>
+        <div class="grid gap-4">
+            <div class="fade-up flex items-center gap-4">
+                <span>{data.category1}</span>
+                <CategoryIcons categories={data.category2} />
+            </div>
+            <h3 class="fade-up text-heading leading-[1.45] font-bold [word-break:auto-phrase] group-hover:text-primary">{data.title}</h3>
+            {/* カード全体がリンクなので、見た目だけボタンにする */}
+            <span aria-hidden="true" class={cn(buttonVariants({ size: "icon" }), "fade-up mt-2 size-16 rounded-full transition-none")}>
+                <ArrowRight class="size-6.5 transition-[translate] duration-400 ease-out group-hover:translate-x-1.5" />
+            </span>
+        </div>
+    </a>
+</li>

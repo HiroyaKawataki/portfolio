@@ -1,0 +1,16 @@
+---
+// 作品ページの説明ブロック(見出し + 中身)。中身はslotで渡す
+import SectionTitle from "@/components/SectionTitle.astro";
+
+interface Props {
+    title: string;
+    sub: string;
+}
+
+const { title, sub } = Astro.props;
+---
+
+<div class="grid gap-x-fluid-m gap-y-8 border-t py-fluid-m first:border-t-0 lg:grid-cols-[1fr_2fr]">
+    <SectionTitle title={title} sub={sub} small />
+    <div><slot /></div>
+</div>

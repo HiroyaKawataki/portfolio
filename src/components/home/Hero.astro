@@ -1,0 +1,18 @@
+---
+// ファーストビュー。背景の円は src/scripts/hero-particles.ts が描く
+---
+
+{/* 画面に張り付いたまま、後のセクションが上に重なる */}
+<section id="first-view" class="sticky top-0 -z-1 grid h-svh place-items-center overflow-x-hidden">
+    {/* タップを受け取る範囲(canvasの親)をファーストビュー全体に広げる */}
+    <div class="container-page grid h-full place-items-center">
+        {/* タイトルの上を押しても円が出るよう、タップは後ろの要素に受け取らせる */}
+        <h1 class="pointer-events-none text-center font-hero text-[2.8rem] font-normal uppercase" style="line-height: normal">
+            {/* 大文字はCSSで付ける。HTMLを大文字にすると、読み上げで1文字ずつ読まれることがある */}
+            Hiroya<br />
+            Kawataki<br />
+            <span class="mt-5 block text-[2rem] normal-case">Portfolio</span>
+        </h1>
+        <canvas aria-hidden="true" class="absolute top-0 left-0 -z-1"></canvas>
+    </div>
+</section>

@@ -1,0 +1,92 @@
+---
+// 作品ページ。本文は src/content/works/ のMDX
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import { Undo2 } from "@lucide/astro";
+
+import CategoryIcons from "@/components/CategoryIcons.astro";
+import FadeParagraph from "@/components/FadeParagraph.astro";
+import SplitText from "@/components/SplitText.astro";
+import { buttonVariants } from "@/components/ui/button";
+import WorkSection from "@/components/work/WorkSection.astro";
+import { sectionUrl } from "@/data/sections";
+import { cn } from "@/lib/utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+    const works = await getCollection("works");
+
+    return works.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { data, id } = entry;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`Work -${data.title}-`}>
+    <main>
+        <section class="pt-[calc(var(--spacing-header)+var(--spacing-fluid-m))] pb-[calc(var(--spacing-fluid-l)+var(--spacing-dome))]">
+            <div class="container-page">
+                <div class="fade-up flex items-center gap-4">
+                    <span>{data.category1}</span>
+                    <CategoryIcons categories={data.category2} />
+                </div>
+                <h1 class="split-title mt-[0.4em] mb-[0.9em] text-title leading-[1.35] font-bold tracking-[-0.01em]"><SplitText text={data.title} /></h1>
+                <div class="aspect-video overflow-clip rounded-frame border bg-border" style={`view-transition-name: works-${id}`}>
+                    <Image
+                        src={data.thumbnail.url}
+                        alt={data.thumbnail.alt}
+                        class="pan size-full object-cover"
+                        widths={[640, 980, 1500, 1960]}
+                        sizes="100vw"
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            </div>
+        </section>
+        <section class="dome bg-surface pt-dome pb-[calc(var(--spacing-fluid-l)+var(--spacing-dome))]">
+            <div class="container-page">
+                <Content components={{ p: FadeParagraph }} />
+                <WorkSection title="Tools" sub="使用技術">
+                    <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13em),1fr))] gap-x-fluid-s gap-y-2">
+                        {data.technologies.map((technology) => (
+                            <li class="fade-up">{technology}</li>
+                        ))}
+                    </ul>
+                </WorkSection>
+                <WorkSection title="Duration" sub="製作期間">
+                    <p class="fade-up">{data.duration}</p>
+                </WorkSection>
+                <WorkSection title="Gallery" sub="ギャラリー">
+                    <ul class="grid gap-fluid-m">
+                        {data.gallery.map((item) => (
+                            <li class="fade-up">
+                                <Image
+                                    src={item.url}
+                                    alt={item.alt}
+                                    widths={[640, 1280, 1920, 2560]}
+                                    sizes="(max-width: 960px) 100vw, 66vw"
+                                    class="h-auto w-full rounded-frame"
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                </WorkSection>
+                {/* トップページのWorksセクションへ戻るボタン */}
+                <a
+                    href={sectionUrl("works")}
+                    data-no-transition
+                    class={cn(buttonVariants(), "mx-auto mt-fluid-m flex h-auto w-fit gap-3 rounded-full px-11 py-4.5 text-[length:var(--text-body)] leading-normal font-bold duration-300 hover:bg-foreground focus-visible:ring-ring focus-visible:ring-offset-4 has-[>svg]:px-11")}
+                >
+                    <Undo2 class="size-[1.3em]" aria-hidden="true" />
+                    Worksへ戻る
+                </a>
+            </div>
+        </section>
+    </main>
+</BaseLayout>

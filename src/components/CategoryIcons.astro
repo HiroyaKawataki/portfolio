@@ -1,0 +1,34 @@
+---
+// 作品のカテゴリ(category2)をアイコンで表示する(作品カードと作品ページで共通)
+// アイコンには名前を付け、読み上げとマウスを乗せた時の表示に使う
+import { Brush, Code, Film, SixteenthNotes } from "@lucide/astro";
+
+interface Props {
+    categories: string[];
+}
+
+const { categories } = Astro.props;
+
+const categoryIcons: Record<string, { Icon: typeof Brush; label: string }> = {
+    design: { Icon: Brush, label: "デザイン" },
+    development: { Icon: Code, label: "開発" },
+    movie: { Icon: Film, label: "映像" },
+    music: { Icon: SixteenthNotes, label: "音楽" },
+};
+
+// 重複を除き、対応するアイコンと名前へ変換
+// (対応表にないカテゴリはBrushのアイコンで、カテゴリ名をそのまま名前にする)
+const icons = [...new Set(categories)].map(
+    (category) => categoryIcons[category] ?? { Icon: Brush, label: category },
+);
+---
+
+{icons.length > 0 && (
+    <div class="flex gap-2.5">
+        {icons.map(({ Icon, label }) => (
+            <Icon class="size-[1.4em]" stroke-width={1.75} role="img" aria-label={label}>
+                <title>{label}</title>
+            </Icon>
+        ))}
+    </div>
+)}

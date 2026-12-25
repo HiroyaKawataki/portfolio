@@ -1,0 +1,28 @@
+---
+// 習得度の輪1つ分。色は親の --from と --to を使う
+// levelはメーターの割合(0〜100)。見た目と読み上げの値の両方に使う
+interface Props {
+    name: string;
+    level: number;
+}
+
+const { name, level } = Astro.props;
+---
+
+<li class="fade-up grid content-start justify-items-center gap-3.5 text-center">
+    <div
+        class="meter relative grid aspect-square w-full max-w-[132px] place-items-center"
+        role="meter"
+        aria-label={`${name}習得度`}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={level}
+        aria-valuetext={`${level}%`}
+    >
+        <div class="meter-ring absolute inset-0" style={`--progress: ${level}`}></div>
+        <span class="font-heading text-[clamp(1.125rem,0.8rem+1.2vw,2rem)] leading-none font-bold tracking-[-0.03em] font-stretch-[112%]">
+            {level}<small class="ml-[0.1em] text-[0.5em]">%</small>
+        </span>
+    </div>
+    <span class="text-[clamp(0.8125rem,0.75rem+0.3vw,1rem)] leading-[1.4]">{name}</span>
+</li>

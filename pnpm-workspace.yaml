@@ -1,0 +1,3 @@
+# インストール時のスクリプトを実行しないパッケージ(古いパッケージとの重複を調べるだけで、動作には不要)
+ignoredBuiltDependencies:
+  - "@tsparticles/engine"

@@ -1,0 +1,23 @@
+---
+// 文字を左から1文字ずつ表示するための部品
+// 読み上げ用に元の文をそのまま置き、見た目用の1文字ずつのspanは読み上げの対象から外す
+interface Props {
+    text: string;
+}
+
+const { text } = Astro.props;
+
+// 単語の途中で改行されないよう、単語ごとにまとめてから文字に分ける
+const segmenter = new Intl.Segmenter("ja", { granularity: "word" });
+let index = 0;
+const words = Array.from(segmenter.segment(text), ({ segment }) =>
+    Array.from(segment, (char) => ({ char, index: index++ })),
+);
+---
+
+<span class="sr-only">{text}</span>
+<span aria-hidden="true">{words.map((chars) => (
+    chars.every(({ char }) => char.trim() === "")
+        ? " "
+        : <span class="inline-block">{chars.map(({ char, index }) => <span class="split-char inline-block" style={`--i: ${index}`}>{char}</span>)}</span>
+))}</span>

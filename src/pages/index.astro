@@ -1,0 +1,22 @@
+---
+import About from "@/components/home/About.astro";
+import Hero from "@/components/home/Hero.astro";
+import Skills from "@/components/home/Skills.astro";
+import Works from "@/components/home/Works.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout heroFont>
+    {/* 作品ページから戻る遷移で、カード画像が読み込まれるまで最初の描画を待つ */}
+    <link slot="head" rel="expect" href="#works-cards-end" blocking="render" />
+    {/* isolate: ファーストビュー(z-indexが負)がmainの後ろに隠れてタップが届かなくなるのを防ぐ */}
+    <main class="isolate">
+        <Hero />
+        <About />
+        <Skills />
+        <Works />
+    </main>
+    <script>
+        import "@/scripts/hero-particles";
+    </script>
+</BaseLayout>
